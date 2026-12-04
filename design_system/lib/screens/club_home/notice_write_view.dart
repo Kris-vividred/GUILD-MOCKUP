@@ -6,6 +6,7 @@ import '../../components/app_bar/fs_app_bar.dart';
 import '../../components/divider/fs_divider.dart';
 import '../../components/textfield/fs_textfield.dart';
 import '../../components/toggle/fs_toggle.dart';
+import '../../components/toast/fs_toast.dart';
 import '../../theme/fs_tokens.dart';
 
 /// 지난 공지 한 줄.
@@ -39,7 +40,11 @@ class NoticeWriteViewData {
     required this.pastTitleText,
     required this.pastNoticeList,
     this.openMenuIndex,
+    this.toastText,
   });
+
+  /// 아래 토스트 — '공지를 삭제했어요' (F5-X)
+  final String? toastText;
 
   final String titleText;
 
@@ -175,17 +180,32 @@ class NoticeWriteView extends StatelessWidget {
             onBtnText: onPostTap,
           ),
           Expanded(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.all(FsSpacing.paddingContentsXl),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  for (var i = 0; i < children.length; i++) ...[
-                    if (i > 0) const SizedBox(height: FsSpacing.gapContents2xl),
-                    children[i],
-                  ],
-                ],
-              ),
+            child: Stack(
+              children: [
+                Positioned.fill(
+                  child: SingleChildScrollView(
+                    padding: const EdgeInsets.all(FsSpacing.paddingContentsXl),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        for (var i = 0; i < children.length; i++) ...[
+                          if (i > 0)
+                            const SizedBox(height: FsSpacing.gapContents2xl),
+                          children[i],
+                        ],
+                      ],
+                    ),
+                  ),
+                ),
+                if (data.toastText != null)
+                  Positioned(
+                    // 허브 토스트 자리 — 아래 40 · 좌우 12
+                    left: FsSpacing.paddingContentsMd,
+                    right: FsSpacing.paddingContentsMd,
+                    bottom: FsSpacing.paddingScreenBottom,
+                    child: FsToast(textNotice: data.toastText!),
+                  ),
+              ],
             ),
           ),
         ],

@@ -568,12 +568,17 @@ final screenList = <ScreenEntry>[
     screen: 'club_home',
     viewName: 'ClubHomeView',
     nodeId: '18:130',
-    states: const ['default', 'member'],
+    // posted — B1-P 43:715 공지 올린 직후 (토스트)
+    states: const ['default', 'member', 'posted'],
     golden: 'test/golden/screens/club_home/goldens/club_home_view_default.png',
     builder: (context, state) => _stage(
       context,
       ClubHomeView(
-        data: state == 'member' ? ClubSamples.homeMember : ClubSamples.home,
+        data: switch (state) {
+          'member' => ClubSamples.homeMember,
+          'posted' => ClubSamples.homePosted,
+          _ => ClubSamples.home,
+        },
         onBackTap: () => Navigator.of(context).maybePop(),
         onAlarmTap: () =>
             Navigator.of(context).pushNamed('/common/notification_list'),
@@ -645,12 +650,15 @@ final screenList = <ScreenEntry>[
     screen: 'club_switch',
     viewName: 'ClubSwitchSheet',
     nodeId: '18:339',
-    states: const ['default'],
+    // reserved — B2-R 43:925 대표 클럽 변경 신청 중
+    states: const ['default', 'reserved'],
     golden:
         'test/golden/screens/club_home/goldens/club_switch_sheet_default.png',
-    builder: (context, _) => SheetStage(
+    builder: (context, state) => SheetStage(
       sheet: ClubSwitchSheet(
-        data: ClubSamples.clubSwitch,
+        data: state == 'reserved'
+            ? ClubSamples.clubSwitchReserved
+            : ClubSamples.clubSwitch,
         onCloseTap: () => Navigator.of(context).maybePop(),
       ),
     ),
@@ -662,15 +670,19 @@ final screenList = <ScreenEntry>[
     screen: 'notice_write',
     viewName: 'NoticeWriteView',
     nodeId: '18:394',
-    states: const ['default'],
+    // deleted — F5-X 43:870 공지를 지운 뒤 (토스트)
+    states: const ['default', 'deleted'],
     golden:
         'test/golden/screens/club_home/goldens/notice_write_view_default.png',
-    builder: (context, _) => _stage(
+    builder: (context, state) => _stage(
       context,
       NoticeWriteView(
-        data: ClubSamples.noticeWrite,
+        data: state == 'deleted'
+            ? ClubSamples.noticeWriteDeleted
+            : ClubSamples.noticeWrite,
         onBackTap: () => Navigator.of(context).maybePop(),
-        onPostTap: () => Navigator.of(context).maybePop(),
+        // 올리면 B1-P (공지를 올렸어요)
+        onPostTap: () => _replace(context, '/club_home/club_home?state=posted'),
         onMenuItemTap: (_, m) {
           // 마지막 칸 '삭제' → F5-D
           if (m !=
@@ -684,7 +696,10 @@ final screenList = <ScreenEntry>[
               child: NoticeDeletePopup(
                 data: ClubSamples.noticeDelete,
                 onCancelTap: () => Navigator.of(dialogContext).pop(),
-                onConfirmTap: () => Navigator.of(dialogContext).pop(),
+                onConfirmTap: () {
+                  Navigator.of(dialogContext).pop();
+                  _replace(context, '/club_home/notice_write?state=deleted');
+                },
               ),
             ),
           );

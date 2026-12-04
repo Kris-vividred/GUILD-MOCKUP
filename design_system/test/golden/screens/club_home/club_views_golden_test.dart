@@ -49,6 +49,30 @@ void main() {
         body: Center(child: NoticeDeletePopup(data: ClubSamples.noticeDelete)),
       ),
     ),
+    (
+      'club_home_view_posted',
+      '43:715',
+      1425,
+      const ClubHomeView(data: ClubSamples.homePosted),
+    ),
+    (
+      'notice_write_view_deleted',
+      '43:870',
+      860,
+      const NoticeWriteView(data: ClubSamples.noticeWriteDeleted),
+    ),
+    (
+      'club_switch_sheet_reserved',
+      '43:925',
+      812,
+      const Scaffold(
+        backgroundColor: FsColors.surfaceSecondary,
+        body: Align(
+          alignment: Alignment.bottomCenter,
+          child: ClubSwitchSheet(data: ClubSamples.clubSwitchReserved),
+        ),
+      ),
+    ),
   ];
   for (final (name, node, frameHeight, view) in cases) {
     testWidgets('$name — $node', (tester) async {

@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import '../../assets.dart';
 import '../../components/chips/fs_chips.dart';
 import '../../components/tab/fs_tab.dart';
+import '../../components/toast/fs_toast.dart';
 import '../../theme/fs_tokens.dart';
 import '../common/contents/club_bottom_navigation.dart';
 import 'contents/club_cover.dart';
@@ -80,7 +81,11 @@ class ClubHomeViewData {
     required this.activitySubText,
     required this.activityList,
     required this.navTextList,
+    this.toastText,
   });
+
+  /// 아래 토스트 — '공지를 올렸어요' (B1-P)
+  final String? toastText;
 
   final String clubName;
 
@@ -199,6 +204,14 @@ class ClubHomeView extends StatelessWidget {
               ],
             ),
           ),
+          if (data.toastText != null)
+            Positioned(
+              // 시안 토스트 — 하단 탭 위 · 좌우 12
+              left: FsSpacing.paddingContentsMd,
+              right: FsSpacing.paddingContentsMd,
+              bottom: FsSpacing.paddingScreenBottom + 58,
+              child: FsToast(textNotice: data.toastText!),
+            ),
           Positioned(
             left: 0,
             right: 0,

@@ -33,7 +33,11 @@ class ClubSwitchSheetData {
     this.changePrimaryText,
     required this.exploreText,
     required this.inviteCodeText,
+    this.reserveNoticeText,
   });
+
+  /// 대표 클럽 변경 신청 중 — '12월 1일부터 대표 클럽이 … 바뀌어요.' (B2-R)
+  final String? reserveNoticeText;
 
   /// '내 클럽 2/10'
   final String titleText;
@@ -91,6 +95,10 @@ class ClubSwitchSheet extends StatelessWidget {
                 onTap: onClubTap == null ? null : () => onClubTap!(i),
               ),
             ],
+            if (data.reserveNoticeText != null) ...[
+              const SizedBox(height: FsSpacing.gapContentsXl),
+              _ReserveNotice(text: data.reserveNoticeText!),
+            ],
             const SizedBox(height: FsSpacing.gapContentsXl),
             const FsDivider(type: FsDividerType.thin),
             if (changePrimaryText != null) ...[
@@ -103,6 +111,49 @@ class ClubSwitchSheet extends StatelessWidget {
             _MenuRow(text: data.inviteCodeText, onTap: onInviteCodeTap),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// 변경 예정 안내 — 회색 상자 · 달력 자리 16 · 회색 글 (시안 210:6050).
+class _ReserveNotice extends StatelessWidget {
+  const _ReserveNotice({required this.text});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(
+        horizontal: FsSpacing.paddingContentsMd,
+        vertical: FsSpacing.paddingContentsSm,
+      ),
+      decoration: BoxDecoration(
+        color: FsColors.contentsMuted,
+        borderRadius: BorderRadius.circular(FsRadius.md),
+      ),
+      child: Row(
+        children: [
+          Container(
+            // 시안 '달력' 아이콘 자리 16 (아이콘 대기)
+            width: 16,
+            height: 16,
+            decoration: BoxDecoration(
+              color: FsColors.borderSecondary,
+              borderRadius: BorderRadius.circular(FsRadius.sm),
+            ),
+          ),
+          const SizedBox(width: FsSpacing.gapContentsLg),
+          Expanded(
+            child: Text(
+              text,
+              style: FsTypography.mediumC1.copyWith(
+                color: FsColors.contentsSecondary,
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
