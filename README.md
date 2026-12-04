@@ -1,6 +1,5 @@
 # GUILD-MOCKUP
-
-FRIENDS SCREEN 클럽(길드) 앱 퍼블 결과물입니다.
+클럽(길드) 앱 퍼블 결과물입니다.
 
 - 시안: Figma GUILD · Wireframe (2:8)
 - 기준: 2027 Library · 라이브러리 허브 · design-publish 문서
