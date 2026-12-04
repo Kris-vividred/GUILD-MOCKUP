@@ -1,3 +1,6 @@
+import '../../assets.dart';
+import '../../theme/fs_tokens.dart';
+import 'club_create_view.dart';
 import 'club_detail_view.dart';
 import 'club_join_sheets.dart';
 import 'club_map_view.dart';
@@ -244,5 +247,94 @@ class ExploreSamples {
     titleText: '가입 신청을 취소할까요?',
     cancelText: '취소',
     confirmText: '신청 취소',
+  );
+
+  static const _colors = [
+    ColorSwatchData(nameText: '빨강'),
+    ColorSwatchData(nameText: '주황'),
+    ColorSwatchData(nameText: '노랑'),
+    ColorSwatchData(nameText: '초록'),
+    ColorSwatchData(nameText: '청록'),
+    ColorSwatchData(nameText: '파랑'),
+    ColorSwatchData(nameText: '남색', swatchColor: FsRawColors.grey800),
+    ColorSwatchData(nameText: '보라'),
+    ColorSwatchData(nameText: '분홍'),
+    ColorSwatchData(nameText: '회청'),
+    ColorSwatchData(nameText: '검정', swatchColor: FsRawColors.grey800),
+    ColorSwatchData(nameText: '흰색', swatchColor: FsColors.surfacePrimary),
+  ];
+
+  /// 28:112 A3 클럽 만들기
+  static const clubCreate = ClubCreateViewData(
+    titleText: '클럽 만들기',
+    eligibilityText: '최근 90일 완주 라운드 12회 · 클럽을 만들 수 있어요',
+    emblemGuideText: '틀·심볼·색을 골라 엠블럼을 만들어요. 사진은 올릴 수 없어요.',
+    emblemPreviewText: '클',
+    emblemDescText: '원 틀 · 글자 “클” · 남색 바탕 · 흰 글자',
+    shuffleText: '다른 조합 보기',
+    frameTitleText: '틀',
+    frameSubText: '12종',
+    frameIconList: [
+      FsAssets.emblemCircle,
+      FsAssets.emblemShield,
+      FsAssets.emblemStar,
+      FsAssets.emblemHexagon,
+      FsAssets.emblemRhombus,
+      FsAssets.emblemSquare,
+      FsAssets.emblemSquare,
+      FsAssets.emblemPentagon,
+      FsAssets.emblemOctagon,
+      FsAssets.emblemFlag,
+      FsAssets.emblemAward,
+      FsAssets.emblemCrown,
+    ],
+    symbolTitleText: '심볼',
+    symbolSubText: '40종 · 또는 클럽명 1~2글자',
+    symbolTextChipText: '✓ 글자',
+    symbolList: [
+      SymbolCellData(iconAsset: FsAssets.emblemGolfBall),
+      SymbolCellData(iconAsset: FsAssets.emblemGolfClub),
+      SymbolCellData(labelText: '독수리'),
+      SymbolCellData(labelText: '알바트로스'),
+      SymbolCellData(iconAsset: FsAssets.trophy3),
+      SymbolCellData(labelText: '호랑이'),
+      SymbolCellData(labelText: '부엉이'),
+      SymbolCellData(iconAsset: FsAssets.emblemRhombus),
+      SymbolCellData(labelText: '클로버'),
+      SymbolCellData(),
+      SymbolCellData(),
+      SymbolCellData(),
+      SymbolCellData(),
+      SymbolCellData(),
+    ],
+    symbolInputText: '클',
+    backgroundColorTitleText: '바탕색',
+    backgroundColorSubText: '클럽 대표 색이 돼요',
+    colorList: _colors,
+    selectedBackgroundIndex: 6,
+    symbolColorTitleText: '심볼색',
+    selectedSymbolColorIndex: 11,
+    nameTitleText: '클럽 이름 2~12자',
+    namePlaceholderText: '버디사냥단',
+    introTitleText: '소개',
+    introPlaceholderText: '판교 직장인 위주 주중 저녁 모임이에요.',
+    regionLabelText: '지역',
+    regionValueText: '경남',
+    capacityTitleText: '정원 5~100명',
+    capacityText: '50명',
+    joinTypeTitleText: '가입 방식',
+    joinTypeList: [
+      JoinTypeOptionData(
+        titleText: '누구나 바로 가입 (기본)',
+        descText: '아지트 대회에 참가하는 사람은 입장할 때 동의하고 멤버가 돼요',
+      ),
+      JoinTypeOptionData(titleText: '운영진 승인 후 가입'),
+      JoinTypeOptionData(titleText: '초대 코드로만 가입'),
+    ],
+    footnoteText: '아지트는 만든 뒤 설정에서 등록할 수 있어요.',
+    submitText: '클럽 만들기',
+    blockedIconText: '골프공',
+    blockedText: '최근 90일 안에 라운드를 1회 이상 완주하면 클럽을 만들 수 있어요',
+    browseText: '클럽 둘러보기',
   );
 }

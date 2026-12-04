@@ -250,6 +250,8 @@ final screenList = <ScreenEntry>[
         },
         onAlarmTap: () =>
             Navigator.of(context).pushNamed('/common/notification_list'),
+        onCreateClubTap: () =>
+            Navigator.of(context).pushNamed('/explore/club_create'),
         onChangeStoreTap: () => _showSheet(
           context,
           (sheetContext) => StoreSelectSheet(
@@ -489,6 +491,27 @@ final screenList = <ScreenEntry>[
         data: ExploreSamples.cancelRequest,
         onCancelTap: () => Navigator.of(context).maybePop(),
         onConfirmTap: () => Navigator.of(context).maybePop(),
+      ),
+    ),
+  ),
+  ScreenEntry(
+    number: 'A3',
+    name: '클럽 만들기',
+    menu: 'explore',
+    screen: 'club_create',
+    viewName: 'ClubCreateView',
+    nodeId: '28:112',
+    states: const ['default', 'blocked'],
+    golden: 'test/golden/screens/explore/goldens/club_create_view_default.png',
+    builder: (context, state) => _stage(
+      context,
+      ClubCreateView(
+        data: ExploreSamples.clubCreate,
+        state: state == 'blocked'
+            ? ClubCreateState.blocked
+            : ClubCreateState.default_,
+        onBackTap: () => Navigator.of(context).maybePop(),
+        onBrowseTap: () => _replace(context, '/explore/explore_list'),
       ),
     ),
   ),

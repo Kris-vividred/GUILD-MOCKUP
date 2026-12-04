@@ -90,6 +90,21 @@ void main() {
         ),
       ),
     ),
+    (
+      'club_create_view_default',
+      '28:112',
+      1515,
+      const ClubCreateView(data: ExploreSamples.clubCreate),
+    ),
+    (
+      'club_create_view_blocked',
+      '28:306',
+      852,
+      const ClubCreateView(
+        data: ExploreSamples.clubCreate,
+        state: ClubCreateState.blocked,
+      ),
+    ),
   ];
   for (final (name, node, frameHeight, view) in cases) {
     testWidgets('$name — $node', (tester) async {

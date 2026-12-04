@@ -65,6 +65,23 @@ class FsAssets {
   static const trophy3 = '$_fs/icons/trophy3.svg';
   static const inboxThin = '$_fs/icons/inboxThin.svg';
 
+  /// iconmonstr — A3 엠블럼 틀 · 심볼 · 정원 −/+ (시안 28:112, 토큰 대기)
+  static const emblemCircle = '$_fs/icons/emblem/circleLined.svg';
+  static const emblemShield = '$_fs/icons/emblem/shield1Thin.svg';
+  static const emblemStar = '$_fs/icons/emblem/starThin.svg';
+  static const emblemHexagon = '$_fs/icons/emblem/hexagonLined.svg';
+  static const emblemRhombus = '$_fs/icons/emblem/rhombusLined.svg';
+  static const emblemSquare = '$_fs/icons/emblem/squareLined.svg';
+  static const emblemPentagon = '$_fs/icons/emblem/pentagonLined.svg';
+  static const emblemOctagon = '$_fs/icons/emblem/octagonLined.svg';
+  static const emblemFlag = '$_fs/icons/emblem/flagThin.svg';
+  static const emblemAward = '$_fs/icons/emblem/award6.svg';
+  static const emblemCrown = '$_fs/icons/emblem/crownThin.svg';
+  static const emblemGolfBall = '$_fs/icons/emblem/golf1.svg';
+  static const emblemGolfClub = '$_fs/icons/emblem/golf2.svg';
+  static const plusThin = '$_fs/icons/emblem/plusThin.svg';
+  static const minusThin = '$_fs/icons/emblem/minusThin.svg';
+
   // scorecard
   static const filledDown = '$_fs/scorecard/filledDown.svg';
   static const me = '$_fs/scorecard/me.svg';

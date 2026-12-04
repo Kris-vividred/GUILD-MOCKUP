@@ -22,6 +22,7 @@ flutter:
     - assets/fs/appbar/
     - assets/fs/arrow/
     - assets/fs/icons/
+    - assets/fs/icons/emblem/
     - assets/fs/main/
     - assets/fs/nav/
     - assets/fs/scorecard/
