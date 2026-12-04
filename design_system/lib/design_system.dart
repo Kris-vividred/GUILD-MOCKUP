@@ -63,6 +63,7 @@ export 'screens/competition/competition_create_confirm_view.dart';
 export 'screens/competition/competition_create_view.dart';
 export 'screens/competition/competition_detail_view.dart';
 export 'screens/competition/competition_list_view.dart';
+export 'screens/competition/competition_overlays.dart';
 export 'screens/competition/competition_result_view.dart';
 export 'screens/competition/contents/competition_parts.dart';
 export 'screens/competition/competition_samples.dart';

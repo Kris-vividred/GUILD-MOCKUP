@@ -40,13 +40,18 @@ class CompetitionDetailViewData {
     required this.titleText,
     required this.badgeTextList,
     required this.infoRowList,
+    this.hasMenu = true,
     required this.leaderboardTitleText,
-    required this.leaderboardSubText,
+    this.leaderboardSubText,
     required this.leaderboardList,
-    required this.noticeText,
+    this.noticeText,
     required this.myRankTitleText,
     this.myRank,
+    this.myRankEmptyText,
   });
+
+  /// 운영진 이상 — 앱바 오른쪽 목록(관리) 아이콘. 일반 멤버는 공유만 (D2-M)
+  final bool hasMenu;
 
   /// 앱바 — 대회 이름
   final String titleText;
@@ -61,17 +66,20 @@ class CompetitionDetailViewData {
   final String leaderboardTitleText;
 
   /// '실시간'
-  final String leaderboardSubText;
+  final String? leaderboardSubText;
   final List<LeaderboardRowData> leaderboardList;
 
   /// '멤버 라운드만 집계해요. …'
-  final String noticeText;
+  final String? noticeText;
 
   /// 아래 고정 — '내 순위 · 1회 더 칠 수 있어요'
   final String myRankTitleText;
 
-  /// 아래 고정 내 줄 — 참가 전이면 null (아래 고정 없음)
+  /// 아래 고정 내 줄 — 아직 안 쳤으면 null
   final LeaderboardRowData? myRank;
+
+  /// 아직 안 쳤을 때 아래 고정 글 — '아직 안 쳤어요' (D2-M)
+  final String? myRankEmptyText;
 }
 
 /// D2 대회 상세 — 시안 Wireframe 19:408.
@@ -123,12 +131,13 @@ class CompetitionDetailView extends StatelessWidget {
           ],
         ],
       ),
-      Text(
-        data.noticeText,
-        style: FsTypography.mediumC1.copyWith(
-          color: FsColors.contentsSecondary,
+      if (data.noticeText != null)
+        Text(
+          data.noticeText!,
+          style: FsTypography.mediumC1.copyWith(
+            color: FsColors.contentsSecondary,
+          ),
         ),
-      ),
     ];
 
     final myRank = data.myRank;
@@ -139,6 +148,7 @@ class CompetitionDetailView extends StatelessWidget {
           FsAppBar(
             state: FsAppBarState.center,
             titleText: data.titleText,
+            hasIconRight2nd: data.hasMenu,
             iconRight1st: FsAssets.appbarShare,
             iconRight2nd: FsAssets.appbarList,
             onIconLeft: onBackTap,
@@ -159,7 +169,7 @@ class CompetitionDetailView extends StatelessWidget {
               ),
             ),
           ),
-          if (myRank != null)
+          if (myRank != null || data.myRankEmptyText != null)
             CompetitionBottomBar(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -171,7 +181,15 @@ class CompetitionDetailView extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: FsSpacing.gapContentsLg),
-                  LeaderboardRow(data: myRank),
+                  if (myRank != null)
+                    LeaderboardRow(data: myRank)
+                  else
+                    Text(
+                      data.myRankEmptyText!,
+                      style: FsTypography.regularH8.copyWith(
+                        color: FsColors.contentsSecondary,
+                      ),
+                    ),
                 ],
               ),
             ),

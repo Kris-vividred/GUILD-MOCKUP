@@ -45,6 +45,77 @@ void main() {
         data: CompetitionSamples.createConfirm,
       ),
     ),
+    (
+      'competition_detail_view_member',
+      '37:264',
+      858,
+      const CompetitionDetailView(data: CompetitionSamples.detailMember),
+    ),
+    (
+      'competition_cancel_popup_default',
+      '37:349',
+      858,
+      const Scaffold(
+        backgroundColor: FsColors.surfaceSecondary,
+        body: Center(
+          child: CompetitionCancelPopup(data: CompetitionSamples.cancel),
+        ),
+      ),
+    ),
+    (
+      'competition_share_sheet_default',
+      '37:441',
+      860,
+      const Scaffold(
+        backgroundColor: FsColors.surfaceSecondary,
+        body: Align(
+          alignment: Alignment.bottomCenter,
+          child: CompetitionShareSheet(data: CompetitionSamples.share),
+        ),
+      ),
+    ),
+    (
+      'competition_date_picker_default',
+      '37:577',
+      852,
+      const Scaffold(
+        backgroundColor: FsColors.surfaceSecondary,
+        body: Center(
+          child: CompetitionDatePicker(data: CompetitionSamples.datePicker),
+        ),
+      ),
+    ),
+    (
+      'competition_option_menu_course',
+      '37:841',
+      852,
+      const Scaffold(
+        backgroundColor: FsColors.surfaceSecondary,
+        body: Padding(
+          // 시안 위치 — 코스 드롭다운 바로 아래 (x 18 · y 470, 상태바 40 뺌)
+          padding: EdgeInsets.fromLTRB(18, 430, 16, 0),
+          child: Align(
+            alignment: Alignment.topCenter,
+            child: CompetitionOptionMenu(
+              optionList: CompetitionSamples.courseOptionList,
+              selectedIndex: 0,
+            ),
+          ),
+        ),
+      ),
+    ),
+    (
+      'competition_store_sheet_default',
+      '37:981',
+      852,
+      const Scaffold(
+        backgroundColor: FsColors.surfaceSecondary,
+        body: Align(
+          alignment: Alignment.bottomCenter,
+          child: CompetitionStoreSheet(data: CompetitionSamples.storeSheet),
+        ),
+      ),
+    ),
   ];
   for (final (name, node, frameHeight, view) in cases) {
     testWidgets('$name — $node', (tester) async {

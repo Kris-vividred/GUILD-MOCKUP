@@ -67,6 +67,9 @@ class FsAssets {
   /// 시안 icon/award-12 (14) — 대회 리더보드 · 순위 이름 옆 훈장
   static const award12 = '$_fs/icons/award12.svg';
 
+  /// 시안 icon/pencil-thin (20) — D4-P 날짜 직접 입력
+  static const pencilThin = '$_fs/icons/pencilThin.svg';
+
   /// 시안 icon/download-thin — D3 결과 CSV 내려받기 (운영진+)
   static const downloadThin = '$_fs/icons/downloadThin.svg';
 

@@ -3,6 +3,7 @@ import 'competition_create_confirm_view.dart';
 import 'competition_create_view.dart';
 import 'competition_detail_view.dart';
 import 'competition_list_view.dart';
+import 'competition_overlays.dart';
 import 'competition_result_view.dart';
 
 /// 대회 메뉴 샘플 — 시안 문구 그대로 (골든 · 미리보기용).
@@ -263,5 +264,121 @@ class CompetitionSamples {
     noticeText: '대회가 시작되기 전까지는 개설자와 마스터가 수정할 수 있어요.\n시작 전에 취소하면 개설 횟수에서 빠져요.',
     editText: '수정',
     confirmText: '대회 개설',
+  );
+
+  /// 37:264 D2-M 대회 상세 — 일반 멤버 참가 전
+  static const detailMember = CompetitionDetailViewData(
+    titleText: '가을 정기전',
+    badgeTextList: ['진행 중 · D-18', '스트로크'],
+    infoRowList: [
+      InfoRowData(labelText: '기간', valueText: '11/1(일) ~ 11/30(월)'),
+      InfoRowData(labelText: '코스', valueText: '레이크 코스 · 18홀'),
+      InfoRowData(labelText: '참가 횟수', valueText: '1인 3회 · 베스트 1개만 반영'),
+      InfoRowData(labelText: '매장', valueText: '모든 매장'),
+      InfoRowData(labelText: '환경', valueText: '바람 보통 · 그린 보통 · 멀리건 없음'),
+      InfoRowData(labelText: '시상', valueText: '메달리스트'),
+      InfoRowData(labelText: '개설자', valueText: '운영진박'),
+    ],
+    hasMenu: false,
+    leaderboardTitleText: '리더보드',
+    leaderboardList: [
+      LeaderboardRowData(
+        rankText: '1',
+        name: '운영진박',
+        playCountText: '3회',
+        scoreText: '65타',
+      ),
+      LeaderboardRowData(
+        rankText: '10',
+        name: '홀인원꿈나무',
+        hasAward: false,
+        playCountText: '1회',
+        scoreText: '83타',
+      ),
+    ],
+    myRankTitleText: '내 순위 · 3회 더 칠 수 있어요',
+    myRankEmptyText: '아직 안 쳤어요',
+  );
+
+  /// 37:349 D2-C 대회 취소 확인
+  static const cancel = CompetitionCancelPopupData(
+    titleText: '대회를 취소할까요?',
+    descriptionText: '참가 기록은 일반 라운드로 남아요. 시작한 뒤에 취소하면 이번 달 개설 횟수에 들어가요.',
+    cancelText: '취소',
+    confirmText: '대회 취소',
+  );
+
+  /// 37:441 D3-S 대회 결과 공유 시트
+  static const share = CompetitionShareSheetData(
+    titleText: '공유하기',
+    cardTitleText: '11월 주중 번개',
+    cardSubText: '11/11 결과 확정',
+    copyLinkText: '링크 복사',
+    linkText: 'http://10.230.100.107:8088/#/share/competition/90003',
+    inviteLinkText: '초대 링크 만들기',
+    noticeText: '멤버가 아닌 사람이 열면 리더보드 대신 클럽 소개가 보여요',
+  );
+
+  /// 37:577 D4-P 날짜 선택기 — 2026년 11월 · 12일 오늘 · 13일 고름
+  static const datePicker = CompetitionDatePickerData(
+    captionText: '날짜 선택',
+    dateText: '11월 13일 (금)',
+    monthText: '2026년 11월 ▾',
+    weekLabelList: ['일', '월', '화', '수', '목', '금', '토'],
+    leadingBlankCount: 0,
+    dayStateList: [
+      CompetitionDayState.disabled,
+      CompetitionDayState.disabled,
+      CompetitionDayState.disabled,
+      CompetitionDayState.disabled,
+      CompetitionDayState.disabled,
+      CompetitionDayState.disabled,
+      CompetitionDayState.disabled,
+      CompetitionDayState.disabled,
+      CompetitionDayState.disabled,
+      CompetitionDayState.disabled,
+      CompetitionDayState.disabled,
+      CompetitionDayState.today,
+      CompetitionDayState.selected,
+      CompetitionDayState.default_,
+      CompetitionDayState.default_,
+      CompetitionDayState.default_,
+      CompetitionDayState.default_,
+      CompetitionDayState.default_,
+      CompetitionDayState.default_,
+      CompetitionDayState.default_,
+      CompetitionDayState.default_,
+      CompetitionDayState.default_,
+      CompetitionDayState.default_,
+      CompetitionDayState.default_,
+      CompetitionDayState.default_,
+      CompetitionDayState.default_,
+      CompetitionDayState.default_,
+      CompetitionDayState.default_,
+      CompetitionDayState.default_,
+      CompetitionDayState.default_,
+    ],
+    cancelText: '취소',
+    confirmText: '확인',
+  );
+
+  /// 37:841 D4-M 코스 드롭다운 목록
+  static const courseOptionList = ['레이크 코스', '마운틴 코스', '오션 코스', '밸리 코스'];
+
+  /// 37:981 D4-S 매장 고르기 시트
+  static const storeSheet = CompetitionStoreSheetData(
+    titleText: '매장 선택',
+    searchPlaceholderText: '매장 이름이나 지역으로 찾기',
+    placeholderText: '매장',
+    storeList: [
+      CompetitionStoreOptionData(nameText: '가야스크린골프', regionText: '경남'),
+      CompetitionStoreOptionData(nameText: '고정할부 매장C', regionText: '경기'),
+      CompetitionStoreOptionData(nameText: '고정할부 매장F', regionText: '경기'),
+      CompetitionStoreOptionData(nameText: '고정할부 매장H', regionText: '경기'),
+      CompetitionStoreOptionData(nameText: '기술지원', regionText: '경기'),
+      CompetitionStoreOptionData(nameText: '논현', regionText: '서울'),
+      CompetitionStoreOptionData(nameText: '뉴마음골프', regionText: '경기'),
+      CompetitionStoreOptionData(nameText: '더미매장1', regionText: '대전'),
+    ],
   );
 }

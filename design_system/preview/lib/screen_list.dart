@@ -762,14 +762,45 @@ final screenList = <ScreenEntry>[
     screen: 'competition_detail',
     viewName: 'CompetitionDetailView',
     nodeId: '19:408',
-    states: const ['default'],
+    states: const ['default', 'member'],
     golden:
         'test/golden/screens/competition/goldens/competition_detail_view_default.png',
-    builder: (context, _) => _stage(
+    builder: (context, state) => _stage(
       context,
       CompetitionDetailView(
-        data: CompetitionSamples.detail,
+        // member — D2-M 37:264 일반 멤버 참가 전
+        data: state == 'member'
+            ? CompetitionSamples.detailMember
+            : CompetitionSamples.detail,
         onBackTap: () => Navigator.of(context).maybePop(),
+        onMenuTap: () => showDialog<void>(
+          context: context,
+          builder: (dialogContext) => Center(
+            child: CompetitionCancelPopup(
+              data: CompetitionSamples.cancel,
+              onCancelTap: () => Navigator.of(dialogContext).pop(),
+              onConfirmTap: () => Navigator.of(dialogContext).pop(),
+            ),
+          ),
+        ),
+      ),
+    ),
+  ),
+  ScreenEntry(
+    number: 'D2-C',
+    name: '대회 취소 확인',
+    menu: 'competition',
+    screen: 'competition_cancel',
+    viewName: 'CompetitionCancelPopup',
+    nodeId: '37:349',
+    states: const ['default'],
+    golden:
+        'test/golden/screens/competition/goldens/competition_cancel_popup_default.png',
+    builder: (context, _) => PopupStage(
+      popup: CompetitionCancelPopup(
+        data: CompetitionSamples.cancel,
+        onCancelTap: () => Navigator.of(context).maybePop(),
+        onConfirmTap: () => Navigator.of(context).maybePop(),
       ),
     ),
   ),
@@ -788,6 +819,30 @@ final screenList = <ScreenEntry>[
       CompetitionResultView(
         data: CompetitionSamples.result,
         onBackTap: () => Navigator.of(context).maybePop(),
+        onShareTap: () => _showSheet(
+          context,
+          (sheetContext) => CompetitionShareSheet(
+            data: CompetitionSamples.share,
+            onCloseTap: () => Navigator.of(sheetContext).pop(),
+          ),
+        ),
+      ),
+    ),
+  ),
+  ScreenEntry(
+    number: 'D3-S',
+    name: '대회 결과 공유 시트',
+    menu: 'competition',
+    screen: 'competition_share',
+    viewName: 'CompetitionShareSheet',
+    nodeId: '37:441',
+    states: const ['default'],
+    golden:
+        'test/golden/screens/competition/goldens/competition_share_sheet_default.png',
+    builder: (context, _) => SheetStage(
+      sheet: CompetitionShareSheet(
+        data: CompetitionSamples.share,
+        onCloseTap: () => Navigator.of(context).maybePop(),
       ),
     ),
   ),
@@ -806,10 +861,92 @@ final screenList = <ScreenEntry>[
       CompetitionCreateView(
         data: CompetitionSamples.create,
         onBackTap: () => Navigator.of(context).maybePop(),
+        onStartDateTap: () => _showDatePicker(context),
+        onEndDateTap: () => _showDatePicker(context),
+        onCourseTap: () => showDialog<void>(
+          context: context,
+          barrierColor: Colors.transparent,
+          builder: (dialogContext) => Padding(
+            padding: const EdgeInsets.fromLTRB(18, 470, 16, 0),
+            child: Align(
+              alignment: Alignment.topCenter,
+              child: CompetitionOptionMenu(
+                optionList: CompetitionSamples.courseOptionList,
+                selectedIndex: 0,
+                onOptionTap: (_) => Navigator.of(dialogContext).pop(),
+              ),
+            ),
+          ),
+        ),
+        onStoreTap: (i) {
+          // '다른 매장 선택' (1번 칸) → D4-S
+          if (i != 1) return;
+          _showSheet(
+            context,
+            (sheetContext) => CompetitionStoreSheet(
+              data: CompetitionSamples.storeSheet,
+              onCloseTap: () => Navigator.of(sheetContext).pop(),
+              onStoreTap: (_) => Navigator.of(sheetContext).pop(),
+            ),
+          );
+        },
         // 시안 상태는 '다음' 비활성 — 다 채운 상태가 오면 D5로 넘어간다
         onNextTap: () => Navigator.of(
           context,
         ).pushNamed('/competition/competition_create_confirm'),
+      ),
+    ),
+  ),
+  ScreenEntry(
+    number: 'D4-P',
+    name: '날짜 선택',
+    menu: 'competition',
+    screen: 'competition_date_picker',
+    viewName: 'CompetitionDatePicker',
+    nodeId: '37:577',
+    states: const ['default'],
+    golden:
+        'test/golden/screens/competition/goldens/competition_date_picker_default.png',
+    builder: (context, _) => PopupStage(
+      popup: CompetitionDatePicker(
+        data: CompetitionSamples.datePicker,
+        onCancelTap: () => Navigator.of(context).maybePop(),
+        onConfirmTap: () => Navigator.of(context).maybePop(),
+      ),
+    ),
+  ),
+  ScreenEntry(
+    number: 'D4-M',
+    name: '코스 드롭다운',
+    menu: 'competition',
+    screen: 'competition_course_menu',
+    viewName: 'CompetitionOptionMenu',
+    nodeId: '37:841',
+    states: const ['default'],
+    golden:
+        'test/golden/screens/competition/goldens/competition_option_menu_course.png',
+    builder: (context, _) => PopupStage(
+      popup: CompetitionOptionMenu(
+        optionList: CompetitionSamples.courseOptionList,
+        selectedIndex: 0,
+        onOptionTap: (_) => Navigator.of(context).maybePop(),
+      ),
+    ),
+  ),
+  ScreenEntry(
+    number: 'D4-S',
+    name: '매장 고르기 시트',
+    menu: 'competition',
+    screen: 'competition_store',
+    viewName: 'CompetitionStoreSheet',
+    nodeId: '37:981',
+    states: const ['default'],
+    golden:
+        'test/golden/screens/competition/goldens/competition_store_sheet_default.png',
+    builder: (context, _) => SheetStage(
+      sheet: CompetitionStoreSheet(
+        data: CompetitionSamples.storeSheet,
+        onCloseTap: () => Navigator.of(context).maybePop(),
       ),
     ),
   ),
@@ -956,6 +1093,17 @@ class _ReportSheetDemoState extends State<_ReportSheetDemo> {
 }
 
 /// 바텀시트 화면 뷰를 화면 위에 띄운다 (딤은 시스템 바텀시트 것).
+void _showDatePicker(BuildContext context) => showDialog<void>(
+  context: context,
+  builder: (dialogContext) => Center(
+    child: CompetitionDatePicker(
+      data: CompetitionSamples.datePicker,
+      onCancelTap: () => Navigator.of(dialogContext).pop(),
+      onConfirmTap: () => Navigator.of(dialogContext).pop(),
+    ),
+  ),
+);
+
 void _showSheet(BuildContext context, WidgetBuilder builder) =>
     showModalBottomSheet<void>(
       context: context,
