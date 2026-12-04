@@ -8,6 +8,7 @@ import 'contents/club_detail_parts.dart';
 import 'contents/explore_parts.dart';
 import 'explore_list_view.dart';
 import 'explore_sheets.dart';
+import 'invite_code_sheet.dart';
 
 /// 탐색 메뉴 샘플 — 시안 문구 그대로 (골든 · 미리보기용).
 class ExploreSamples {
@@ -247,6 +248,28 @@ class ExploreSamples {
     titleText: '가입 신청을 취소할까요?',
     cancelText: '취소',
     confirmText: '신청 취소',
+  );
+
+  /// 28:320 A4 초대 코드로 가입 시트
+  static const inviteCode = InviteCodeSheetData(
+    titleText: '초대 코드 입력',
+    guideText: '운영진에게 받은 초대 코드를 입력해 주세요.',
+    codePlaceholderText: 'GNBD-4821',
+    confirmText: '확인',
+    noticeText: '코드가 맞으면 클럽을 먼저 보여 드려요.\n누르면 승인 없이 바로 가입돼요.',
+  );
+
+  /// 28:371 A4-L 초대 링크로 진입 — 이미 가입한 클럽
+  static const inviteLink = InviteCodeSheetData(
+    titleText: '초대 코드 입력',
+    guideText: '운영진에게 받은 초대 코드를 입력해 주세요.',
+    codePlaceholderText: 'GNBD-4821',
+    confirmText: '확인',
+    preview: InviteClubPreviewData(
+      clubName: '강남 버디클럽',
+      infoText: '경남 · 멤버 16/50 · 아지트 가야스크린골프',
+    ),
+    primaryText: '이미 가입한 클럽이에요 · 홈으로',
   );
 
   static const _colors = [

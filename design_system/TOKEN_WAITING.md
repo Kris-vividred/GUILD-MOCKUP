@@ -317,3 +317,13 @@
 | G2-1 · 정보 표 | '이번 달 전국 순위' 라벨이 칸 80 에서 두 줄 | 시안 그대로 두 줄 | 라벨 폭 또는 문구 (결정 필요) |
 | G2-1 · 정보 표 카드 | 행 사이 gap 6 | gap 없음 (A2 InfoTable 재사용) | 남은 차이 |
 | G2 · G2-1 · 소개 글 | '—'(em dash) | 골든 서체에 글리프 없음 — 빈칸 | A2 와 같은 결정 |
+
+## 클럽(길드) · 탐색 · 초대 코드 (lib/screens/explore/invite_code_sheet.dart)
+
+| 화면 · 파일 | 시안 값 | 지금 쓴 것 | 요청할 토큰 |
+|---|---|---|---|
+| A4 · A4-L · 시트 contents | 위 20 · 아래 30 (허브 bottomsheet contents 슬롯) | 화면 쪽에서 Padding (paddingContainerSm · Md) — 허브 FsBottomSheet 에는 없음 | 허브 시트에 넣을지 (A2-1 · G1 · G2 도 같은 차이) |
+| A4 · A4-L · 배경 | A1 탐색 화면 위 딤 | 골든은 회색 무대 · 미리보기는 A1 에서 '초대 코드 입력' 탭 → 시트 | 남은 차이 |
+| A4-L · 아래 버튼 | '이미 가입한 클럽이에요 · 홈으로' (가입한 클럽 상태만 그림) | 시안 그대로 · 아직 가입 안 한 클럽의 버튼 문구는 시안 없음 | 문구 정하기 (결정 필요) |
+| A4 · 입력란 | 코드 'GNBD-4821' 이 placeholder 색 | FsInputDefault placeholder 로 둠 | 남은 차이 |
+| A4-L · 미리보기 카드 | gray/200 테두리 · 엠블럼 44 | borderSecondary · EmblemPlaceholder(44) — G2 카드와 같은 생김 | 공통 카드로 묶을지 |

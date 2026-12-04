@@ -91,6 +91,18 @@ void main() {
       ),
     ),
     (
+      'invite_code_sheet_default',
+      '28:320',
+      852,
+      _sheet(const InviteCodeSheet(data: ExploreSamples.inviteCode)),
+    ),
+    (
+      'invite_code_sheet_link',
+      '28:371',
+      852,
+      _sheet(const InviteCodeSheet(data: ExploreSamples.inviteLink)),
+    ),
+    (
       'club_create_view_default',
       '28:112',
       1515,

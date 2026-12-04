@@ -252,6 +252,10 @@ final screenList = <ScreenEntry>[
             Navigator.of(context).pushNamed('/common/notification_list'),
         onCreateClubTap: () =>
             Navigator.of(context).pushNamed('/explore/club_create'),
+        onInviteCodeTap: () => _showSheet(
+          context,
+          (sheetContext) => _InviteCodeDemo(sheetContext: sheetContext),
+        ),
         onChangeStoreTap: () => _showSheet(
           context,
           (sheetContext) => StoreSelectSheet(
@@ -495,6 +499,42 @@ final screenList = <ScreenEntry>[
     ),
   ),
   ScreenEntry(
+    number: 'A4',
+    name: '초대 코드로 가입 시트',
+    menu: 'explore',
+    screen: 'invite_code',
+    viewName: 'InviteCodeSheet',
+    nodeId: '28:320',
+    states: const ['default', 'link'],
+    golden: 'test/golden/screens/explore/goldens/invite_code_sheet_default.png',
+    builder: (context, state) => SheetStage(
+      sheet: InviteCodeSheet(
+        data: state == 'link'
+            ? ExploreSamples.inviteLink
+            : ExploreSamples.inviteCode,
+        onCloseTap: () => Navigator.of(context).maybePop(),
+        onPrimaryTap: () => Navigator.of(context).maybePop(),
+      ),
+    ),
+  ),
+  ScreenEntry(
+    number: 'A4-L',
+    name: '초대 링크로 진입',
+    menu: 'explore',
+    screen: 'invite_link',
+    viewName: 'InviteCodeSheet',
+    nodeId: '28:371',
+    states: const ['default'],
+    golden: 'test/golden/screens/explore/goldens/invite_code_sheet_link.png',
+    builder: (context, _) => SheetStage(
+      sheet: InviteCodeSheet(
+        data: ExploreSamples.inviteLink,
+        onCloseTap: () => Navigator.of(context).maybePop(),
+        onPrimaryTap: () => Navigator.of(context).maybePop(),
+      ),
+    ),
+  ),
+  ScreenEntry(
     number: 'A3',
     name: '클럽 만들기',
     menu: 'explore',
@@ -677,6 +717,30 @@ class ReportStage extends StatelessWidget {
       backgroundColor: FsColors.surfacePrimary,
       appBar: AppBar(backgroundColor: FsColors.surfacePrimary),
       body: SingleChildScrollView(child: section),
+    );
+  }
+}
+
+/// A4 데모 — '확인'을 누르면 A4-L 처럼 클럽 미리보기가 붙는다.
+class _InviteCodeDemo extends StatefulWidget {
+  const _InviteCodeDemo({required this.sheetContext});
+
+  final BuildContext sheetContext;
+
+  @override
+  State<_InviteCodeDemo> createState() => _InviteCodeDemoState();
+}
+
+class _InviteCodeDemoState extends State<_InviteCodeDemo> {
+  bool _checked = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return InviteCodeSheet(
+      data: _checked ? ExploreSamples.inviteLink : ExploreSamples.inviteCode,
+      onCloseTap: () => Navigator.of(widget.sheetContext).pop(),
+      onConfirmTap: () => setState(() => _checked = true),
+      onPrimaryTap: () => Navigator.of(widget.sheetContext).pop(),
     );
   }
 }

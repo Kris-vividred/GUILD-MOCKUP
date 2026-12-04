@@ -58,6 +58,7 @@ export 'screens/ranking/score_criteria_popup.dart';
 export 'screens/explore/club_create_view.dart';
 export 'screens/explore/club_detail_view.dart';
 export 'screens/explore/club_join_sheets.dart';
+export 'screens/explore/invite_code_sheet.dart';
 export 'screens/explore/club_map_view.dart';
 export 'screens/explore/contents/club_detail_parts.dart';
 export 'screens/explore/contents/explore_parts.dart';
