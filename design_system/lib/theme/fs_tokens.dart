@@ -22,6 +22,7 @@ class FsColors {
   static const contentsTertiary = Color(0xFFADB9C2);
   static const contentsWhite = Color(0xFFFFFFFF);
   static const contentsError = Color(0xFFFA5E4C);
+  static const contentsMuted = Color(0xFFECEFF1); // 자리 표시 · 비활성 면
 
   // ── border/* — 선 · 테두리 ──
   static const borderPrimary = Color(0xFFECEFF1);
@@ -133,6 +134,16 @@ class FsStroke {
   static const divider = 1.0; // 구분선
   static const thick = 2.0;
   static const space = 12.0; // space 띠 (divider space)
+}
+
+/// Effect 스타일 — 라이브러리 shadow/*
+class FsShadow {
+  FsShadow._();
+
+  /// shadow/floating — 떠 있는 내비 · 버튼 (0, 2) blur 15, #000000 15%
+  static const floating = [
+    BoxShadow(color: Color(0x26000000), offset: Offset(0, 2), blurRadius: 15),
+  ];
 }
 
 /// Foundation motion — Motion & Easings 페이지 값 (콘솔 theme/fsMotion.ts 와 동일)
@@ -262,6 +273,15 @@ class FsTypography {
     fontWeight: FontWeight.w400,
     height: 20 / 16,
     letterSpacing: -0.3,
+  );
+
+  /// 가이드 bold/h12 (13 · Bold · 18) — 캡션 굵게
+  static const boldH12 = TextStyle(
+    fontFamily: family,
+    fontSize: 13,
+    fontWeight: FontWeight.w700,
+    height: 18 / 13,
+    letterSpacing: -0.2,
   );
 
   static const regularH11 = TextStyle(

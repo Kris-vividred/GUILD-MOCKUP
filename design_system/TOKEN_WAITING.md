@@ -224,3 +224,13 @@
 | 닉네임 `_nicknameMaxWidth` | max-w 150 | 숫자 150 | Size — 닉네임 최대 폭 |
 | 행운 아이콘 `_iconSize` | 16 | 숫자 16 | Size — 아이콘 16 |
 | separatorDot `_dotSize` | 2 | 숫자 2 | Size — 구분 점 2 |
+
+## 클럽(길드) · 공통 홈 (lib/screens/common/)
+
+| 화면 · 파일 | 시안 값 | 지금 쓴 것 | 요청할 토큰 |
+|---|---|---|---|
+| H1 · contents/common_home_cards.dart PodiumCard | 1위 카드 테두리 gray/800 (Primitive) | FsRawColors.grey800 | Color — 강조 테두리 Semantic (border/inverse 등) |
+| H1 · 글자 전반 | 보조 글자 gray/600 #555F67 (Primitive 연결) | FsColors.contentsSecondary (#6C7883) | 시안을 contents/secondary 로 정리하거나 Semantic 추가 |
+| H1 · contents/club_bottom_navigation.dart | 뒤로 원 50 · 탭 바 58 · 탭 폭 56 · 아이콘 24 | 숫자 | Size — 클럽 앱 하단 탭 (허브 Bottom Navigation 변형 결정 필요) |
+| H1 · contents/common_home_cards.dart | 엠블럼 48 · 40, 시상대 카드 폭 110, 순위 원 20, 자리 표시 16 | 숫자 | Size — 엠블럼 · 카드 폭 |
+| H1 · contents/club_bottom_navigation.dart | 탭 라벨 bold/c2 행간 100% (높이 11) | FsTypography.boldC2L13 (행간 13) | Typography — bold/c2 행간 100% |

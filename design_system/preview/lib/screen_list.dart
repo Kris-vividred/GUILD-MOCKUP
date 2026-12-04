@@ -48,7 +48,6 @@ class ScreenEntry {
   String get path => '/$menu/$screen';
 }
 
-
 /// ?state= 값 → 화면 상태.
 ViewState viewStateOf(String state) =>
     state == 'empty' ? ViewState.empty : ViewState.loaded;
@@ -68,7 +67,27 @@ const menuTitles = <String, String>{
 
 /// 퍼블한 화면 뷰 — 화면 하나당 한 줄.
 /// 화면 뷰를 퍼블하면 여기에 추가한다 (/publish-screen 6단계).
-final screenList = <ScreenEntry>[];
+final screenList = <ScreenEntry>[
+  ScreenEntry(
+    number: 'H1',
+    name: '공통 홈',
+    menu: 'common',
+    screen: 'common_home',
+    viewName: 'CommonHomeView',
+    nodeId: '18:2035',
+    states: const ['default', 'no_club'],
+    golden: 'test/golden/screens/common/goldens/common_home_view_default.png',
+    builder: (context, state) => Scaffold(
+      body: SafeArea(
+        bottom: false,
+        child: CommonHomeView(
+          data: state == 'no_club' ? CommonSamples.noClub : CommonSamples.home,
+          onBackTap: () => Navigator.of(context).maybePop(),
+        ),
+      ),
+    ),
+  ),
+];
 
 /// 바텀시트 화면 뷰를 보여 주는 무대 — 회색 바탕 아래쪽에 시트를 붙인다.
 /// 뒤로 가기는 미리보기 앱에서만 연결한다 (화면 뷰 안에는 이동 코드 없음).

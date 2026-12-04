@@ -15,6 +15,22 @@ class FsAssets {
   static const appbarClose = '$_fs/appbar/appbarClose.svg';
   static const appbarSetting = '$_fs/appbar/appbarSetting.svg';
 
+  /// 허브 Icons appbar/appbarBookmark (별) — 클럽 앱 하단 탭 '클럽' · 'MY 클럽'
+  static const appbarBookmark = '$_fs/appbar/appbarBookmark.svg';
+
+  // main
+  /// 허브 Icons main/alert (color=Solid, 16) — 클럽 앱 헤더 벨
+  static const alertSolid = '$_fs/main/alertSolid.svg';
+
+  /// 허브 Icons main/club (color=Color) — 클럽 앱 하단 탭 '랭킹'
+  static const clubColor = '$_fs/main/clubColor.svg';
+
+  // nav
+  static const pinDefault = '$_fs/nav/pinDefault.svg';
+
+  /// 클럽 앱 하단 탭 왼쪽 뒤로 (시안 iconArea — 허브 이름 없음, 결정 필요)
+  static const navArrowBack = '$_fs/nav/navArrowBack.svg';
+
   // arrow
   static const titleForward = '$_fs/arrow/titleForward.svg';
 

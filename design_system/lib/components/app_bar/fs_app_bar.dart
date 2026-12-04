@@ -40,7 +40,9 @@ class FsAppBar extends StatelessWidget {
     this.hasCoupon = true,
     this.monthText = '12월',
     this.placeholderText = 'Placeholder text',
+    this.iconRight1st = 'assets/fs/appbar/appbarSetting.svg',
     // ── 개발 추가 ──
+    this.iconRight1stColor,
     this.onIconLeft,
     this.onIconRight1st,
     this.onIconRight2nd,
@@ -67,6 +69,13 @@ class FsAppBar extends StatelessWidget {
   final String monthText;
   final String placeholderText;
 
+  /// 디자인 콘솔 `iconRight1st` (Instance Swap) — 오른쪽 첫 아이콘 에셋 경로.
+  /// 기본은 appbarSetting. 클럽 앱 헤더는 main/alert(벨).
+  final String iconRight1st;
+
+  /// 개발 추가 — 오른쪽 첫 아이콘 색. null 이면 앱바 글자색.
+  final Color? iconRight1stColor;
+
   final VoidCallback? onIconLeft;
   final VoidCallback? onIconRight1st;
   final VoidCallback? onIconRight2nd;
@@ -83,12 +92,15 @@ class FsAppBar extends StatelessWidget {
       ? FsColors.contentsWhite
       : FsColors.contentsPrimary;
 
+  /// 아이콘 자리(24) 가운데에 SVG 원래 크기로 둔다 — 16 아이콘(main/alert)도 커지지 않게.
   Widget _svg(String asset, Color color, {double size = 24}) => SizedBox(
     width: size,
     height: size,
-    child: SvgPicture.asset(
-      asset,
-      colorFilter: ColorFilter.mode(color, BlendMode.srcIn),
+    child: Center(
+      child: SvgPicture.asset(
+        asset,
+        colorFilter: ColorFilter.mode(color, BlendMode.srcIn),
+      ),
     ),
   );
 
@@ -304,7 +316,7 @@ class FsAppBar extends StatelessWidget {
                   // right action — gap 20
                   if (hasIconRight1st) ...[
                     _iconButton(
-                      _svg('assets/fs/appbar/appbarSetting.svg', fg),
+                      _svg(iconRight1st, iconRight1stColor ?? fg),
                       onIconRight1st,
                     ),
                   ],
