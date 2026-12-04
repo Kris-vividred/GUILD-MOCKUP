@@ -253,3 +253,21 @@
 | H2 · 빈 상태 시계 아이콘 | iconmonstr clock-thin 28 | assets/fs/icons/clockThin.svg | 허브 Icons 등록 또는 허브 아이콘으로 교체 (결정 필요) |
 | H2 · 시안 파란 메모 | '… 총 30행' 설명 글 | 그리지 않음 — 샘플 행만 | 남은 차이 |
 | H2 · 우리 클럽 고정 바 | 본문 맨 끝에 놓임 | 스크롤 밖 아래에 고정 | 시안 의도(고정 바) 대로 — 짧은 목록에서 위쪽에 빈 칸이 생김 (남은 차이) |
+
+## 클럽(길드) · 탐색 (lib/screens/explore/)
+
+| 화면 · 파일 | 시안 값 | 지금 쓴 것 | 요청할 토큰 |
+|---|---|---|---|
+| A1 · A1-1 · contents/explore_parts.dart ExploreHeader | 앱 헤더 높이 52 · 목록/지도 세그먼트 칩 | 높이 52 숫자 · FsFilter 칩 | Size — 헤더 높이 (허브 FsAppBar 60 과 다름), 세그먼트 칸이 있는 앱바 허브 컴포넌트 (결정 필요) |
+| A1 · ExploreHeader | 뒤로 '<' 글자 | 허브 뒤로 아이콘 appbarArrowBack | 남은 차이 |
+| A1 · ExploreHeader | 제목 가운데 정렬 (375 폭) | 360 폭에서 넘쳐서 뒤로 아이콘 ~ 오른쪽 묶음 사이 가운데 | 남은 차이 |
+| A1 · contents/explore_parts.dart ClubCard | 내 클럽 테두리 gray/800 | FsRawColors.grey800 | Color — 강조 테두리 Semantic (H1 · C3-1 과 같은 요청) |
+| A1 · 정렬 칩 | 시안 프레임 h28 에 칩이 잘림 | 칩을 다 그림 | 남은 차이 |
+| A1 · A1-1 · 새 아이콘 | iconmonstr refresh(초록) · user-male-thin · shop-3 | assets/fs/icons/refresh.svg · userMaleThin.svg · shop3.svg | 허브 Icons 등록 또는 허브 아이콘으로 교체 (결정 필요) |
+| A1-1 · club_map_view.dart | 지도 | 자리 표시(contents/muted 바탕 + '지도') — 실제 지도 SDK 는 앱에서 | 남은 차이 |
+| A1-1 · club_map_view.dart _StoreMarker | 마커 테두리 gray/800 · gray/400, 고른 마커 테두리 3 | FsRawColors.grey800 · grey400, 숫자 3 | Color — 마커 테두리 Semantic, Stroke — 굵은 테두리 3 |
+| A1-1 · club_map_view.dart _RegionMarker · _Hint | 시·도 원 · 검은 말풍선 gray/800 | FsRawColors.grey800 | Color — 진한 바탕 Semantic |
+| A1-1 · 떠 있는 칩 · 마커 | 위치는 시안 좌표 ÷ 지도 375 × 760 | 비율로 배치 | 남은 차이 (지도 SDK 붙이면 실제 좌표) |
+| A1-1 · 시안 파란 메모 | 동작 설명 글 | 그리지 않음 | 남은 차이 |
+| A1-S · A1-1a/b/c · explore_sheets.dart | 시트 뒤 딤 | 골든에는 딤 없음 (미리보기는 시스템 바텀시트 딤) | 남은 차이 |
+| A1-1b · RegionInfoSheet | 지역 행 앞 동그라미 아이콘 | 그리지 않음 | 아이콘 정해지면 추가 (결정 필요) |

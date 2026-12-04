@@ -53,6 +53,9 @@ class FsAssets {
   /// 받는 알림 체크 14 — 시안 icon/check-mark-thin (iconmonstr, 허브 Icons 없음 · 결정 필요)
   static const checkMarkThin = '$_fs/icons/checkMarkThin.svg';
   static const clockThin = '$_fs/icons/clockThin.svg';
+  static const refresh = '$_fs/icons/refresh.svg';
+  static const userMaleThin = '$_fs/icons/userMaleThin.svg';
+  static const shop3 = '$_fs/icons/shop3.svg';
 
   // scorecard
   static const filledDown = '$_fs/scorecard/filledDown.svg';

@@ -269,12 +269,14 @@ class RankingView extends StatelessWidget {
               ),
           ],
         ),
-      if (summary != null) _MyClubSummaryCard(data: summary, onTap: onMyClubTap),
+      if (summary != null)
+        _MyClubSummaryCard(data: summary, onTap: onMyClubTap),
       if (data.updateTitleText != null) ...[
         SectionHeader(titleText: data.updateTitleText!),
         _UpdateRows(updateList: data.updateList),
       ],
-      if (data.rankTitleText != null) SectionHeader(titleText: data.rankTitleText!),
+      if (data.rankTitleText != null)
+        SectionHeader(titleText: data.rankTitleText!),
       if (data.rankList.isNotEmpty)
         Column(
           children: [

@@ -231,6 +231,158 @@ final screenList = <ScreenEntry>[
       ),
     ),
   ),
+  ScreenEntry(
+    number: 'A1',
+    name: '클럽 탐색',
+    menu: 'explore',
+    screen: 'explore_list',
+    viewName: 'ExploreListView',
+    nodeId: '25:8',
+    states: const ['default'],
+    golden: 'test/golden/screens/explore/goldens/explore_list_view_default.png',
+    builder: (context, _) => _stage(
+      context,
+      ExploreListView(
+        data: ExploreSamples.list,
+        onBackTap: () => Navigator.of(context).maybePop(),
+        onSegmentTap: (i) {
+          if (i == 1) _replace(context, '/explore/club_map?state=nation');
+        },
+        onAlarmTap: () =>
+            Navigator.of(context).pushNamed('/common/notification_list'),
+        onChangeStoreTap: () => _showSheet(
+          context,
+          (sheetContext) => StoreSelectSheet(
+            data: ExploreSamples.storeSelect,
+            onCloseTap: () => Navigator.of(sheetContext).pop(),
+            onStoreTap: (_) => Navigator.of(sheetContext).pop(),
+          ),
+        ),
+        onNavBackTap: () => Navigator.of(context).maybePop(),
+      ),
+    ),
+  ),
+  ScreenEntry(
+    number: 'A1-S',
+    name: '기준 매장 바꾸기 시트',
+    menu: 'explore',
+    screen: 'store_select',
+    viewName: 'StoreSelectSheet',
+    nodeId: '25:128',
+    states: const ['default'],
+    golden:
+        'test/golden/screens/explore/goldens/store_select_sheet_default.png',
+    builder: (context, _) => SheetStage(
+      sheet: StoreSelectSheet(
+        data: ExploreSamples.storeSelect,
+        onCloseTap: () => Navigator.of(context).maybePop(),
+      ),
+    ),
+  ),
+  ScreenEntry(
+    number: 'A1-1',
+    name: '클럽 지도',
+    menu: 'explore',
+    screen: 'club_map',
+    viewName: 'ClubMapView',
+    nodeId: '25:200',
+    states: const ['region', 'nation'],
+    golden: 'test/golden/screens/explore/goldens/club_map_view_region.png',
+    builder: (context, state) {
+      final isNation = state == 'nation';
+      return _stage(
+        context,
+        ClubMapView(
+          data: isNation ? ExploreSamples.mapNation : ExploreSamples.mapRegion,
+          onBackTap: () => Navigator.of(context).maybePop(),
+          onSegmentTap: (i) {
+            if (i == 0) _replace(context, '/explore/explore_list');
+          },
+          onTopChipTap: (i) {
+            if (isNation && i == 1) {
+              _showSheet(
+                context,
+                (sheetContext) => NoAgitClubSheet(
+                  data: ExploreSamples.noAgitClub,
+                  onCloseTap: () => Navigator.of(sheetContext).pop(),
+                ),
+              );
+            } else if (isNation) {
+              _replace(context, '/explore/club_map?state=region');
+            } else if (i == 1) {
+              _replace(context, '/explore/club_map?state=nation');
+            } else {
+              _showSheet(
+                context,
+                (sheetContext) => RegionInfoSheet(
+                  data: ExploreSamples.regionInfo,
+                  onCloseTap: () => Navigator.of(sheetContext).pop(),
+                ),
+              );
+            }
+          },
+          onStoreMarkerTap: (_) => _showSheet(
+            context,
+            (sheetContext) => StoreClubSheet(
+              data: ExploreSamples.storeClub,
+              onCloseTap: () => Navigator.of(sheetContext).pop(),
+            ),
+          ),
+          onRegionMarkerTap: (_) =>
+              _replace(context, '/explore/club_map?state=region'),
+        ),
+      );
+    },
+  ),
+  ScreenEntry(
+    number: 'A1-1a',
+    name: '매장 클럽 시트',
+    menu: 'explore',
+    screen: 'store_club',
+    viewName: 'StoreClubSheet',
+    nodeId: '25:326',
+    states: const ['default'],
+    golden: 'test/golden/screens/explore/goldens/store_club_sheet_default.png',
+    builder: (context, _) => SheetStage(
+      sheet: StoreClubSheet(
+        data: ExploreSamples.storeClub,
+        onCloseTap: () => Navigator.of(context).maybePop(),
+      ),
+    ),
+  ),
+  ScreenEntry(
+    number: 'A1-1b',
+    name: '지역 정보 시트',
+    menu: 'explore',
+    screen: 'region_info',
+    viewName: 'RegionInfoSheet',
+    nodeId: '25:394',
+    states: const ['default'],
+    golden: 'test/golden/screens/explore/goldens/region_info_sheet_default.png',
+    builder: (context, _) => SheetStage(
+      sheet: RegionInfoSheet(
+        data: ExploreSamples.regionInfo,
+        onCloseTap: () => Navigator.of(context).maybePop(),
+      ),
+    ),
+  ),
+  ScreenEntry(
+    number: 'A1-1c',
+    name: '아지트 없는 클럽 시트',
+    menu: 'explore',
+    screen: 'no_agit_club',
+    viewName: 'NoAgitClubSheet',
+    nodeId: '27:8',
+    states: const ['default'],
+    golden:
+        'test/golden/screens/explore/goldens/no_agit_club_sheet_default.png',
+    builder: (context, _) => SheetStage(
+      sheet: NoAgitClubSheet(
+        data: ExploreSamples.noAgitClub,
+        onCloseTap: () => Navigator.of(context).maybePop(),
+      ),
+    ),
+  ),
 ];
 
 /// 탭 · 칩 이동 — 같은 메뉴 안에서는 쌓지 않고 바꾼다.
@@ -247,6 +399,15 @@ void _showScoreCriteria(BuildContext context) => showDialog<void>(
     ),
   ),
 );
+
+/// 바텀시트 화면 뷰를 화면 위에 띄운다 (딤은 시스템 바텀시트 것).
+void _showSheet(BuildContext context, WidgetBuilder builder) =>
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: builder,
+    );
 
 /// 화면 뷰를 상태바 아래에 놓는 무대 (하단 inset 은 화면 뷰 규칙대로 비움).
 Widget _stage(BuildContext context, Widget view) =>
