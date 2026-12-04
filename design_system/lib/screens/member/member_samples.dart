@@ -1,6 +1,8 @@
+import '../share/share_sheets.dart';
 import 'contents/member_parts.dart';
 import 'join_request_view.dart';
 import 'member_list_view.dart';
+import 'member_overlays.dart';
 import 'member_sheets.dart';
 
 /// 멤버 미리보기 · 골든 데모 값 — 시안 문구 그대로.
@@ -210,5 +212,50 @@ class MemberSamples {
     ],
     rejectText: '거절',
     approveText: '승인',
+  );
+
+  /// 18:1779 E3-K 강퇴 확인
+  static const kick = MemberConfirmPopupData(
+    titleText: '새벽골퍼님을 강퇴할까요?',
+    descriptionText: '30일 동안 이 클럽에 다시 가입할 수 없어요. 지난 기록은 클럽에 남아요.',
+    cancelText: '취소',
+    confirmText: '강퇴하기',
+  );
+
+  /// 18:1908 E3-M 마스터 넘기기 확인
+  static const transferMaster = MemberConfirmPopupData(
+    titleText: '새벽골퍼님에게 마스터를 넘길까요?',
+    descriptionText: '넘기면 바로 적용돼요. 되돌리려면 새 마스터가 다시 넘겨야 해요.',
+    cancelText: '취소',
+    confirmText: '마스터 넘기기',
+  );
+
+  /// 36:131 E3-A 운영진 임명 확인
+  static const appoint = MemberConfirmPopupData(
+    titleText: '새벽골퍼님을 운영진으로 임명할까요?',
+    descriptionText: '운영진은 가입 신청 처리, 공지 쓰기, 대회 개설, 멤버 강퇴를 할 수 있어요.',
+    cancelText: '취소',
+    confirmText: '임명하기',
+  );
+
+  /// 36:264 E3-D 운영진 해임 확인
+  static const dismiss = MemberConfirmPopupData(
+    titleText: '운영진박님을 운영진에서 해임할까요?',
+    descriptionText: '일반 멤버로 바뀌어요.',
+    cancelText: '취소',
+    confirmText: '해임하기',
+  );
+
+  /// 36:397 G1-M 신고하기 — 멤버 대상 (G1 시트 · 대상 줄 · 글자 수)
+  static const report = ReportSheetData(
+    titleText: '신고하기',
+    targetText: '대상: 새벽골퍼 (멤버)',
+    questionText: '신고 이유를 골라 주세요',
+    reasonList: ['욕설·비하', '광고·도배', '사칭', '기타'],
+    inputPlaceholderText: '한 줄로 알려 주세요 (선택)',
+    inputMaxLength: 60,
+    noticeText: '신고한 사실은 상대에게 알리지 않아요.',
+    cancelText: '취소',
+    confirmText: '신고하기',
   );
 }

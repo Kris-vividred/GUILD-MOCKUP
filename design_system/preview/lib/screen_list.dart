@@ -1123,7 +1123,13 @@ final screenList = <ScreenEntry>[
         onCloseTap: () => Navigator.of(context).maybePop(),
         onCompetitionTap: (_) =>
             Navigator.of(context).pushNamed('/competition/competition_detail'),
-        onReportTap: () => Navigator.of(context).pushNamed('/share/report'),
+        onMasterActionTap: (i) => Navigator.of(context).pushNamed(
+          i == 0 ? '/member/member_dismiss' : '/member/member_transfer',
+        ),
+        onDangerTap: () =>
+            Navigator.of(context).pushNamed('/member/member_kick'),
+        onReportTap: () =>
+            Navigator.of(context).pushNamed('/member/member_report'),
       ),
     ),
   ),
@@ -1158,6 +1164,99 @@ final screenList = <ScreenEntry>[
       sheet: MemberManageSheet(
         data: MemberSamples.manage,
         onCloseTap: () => Navigator.of(context).maybePop(),
+        onActionTap: (i) => Navigator.of(context).pushNamed(switch (i) {
+          0 => '/member/member_appoint',
+          1 => '/member/member_transfer',
+          _ => '/member/member_kick',
+        }),
+      ),
+    ),
+  ),
+  ScreenEntry(
+    number: 'E3-K',
+    name: '강퇴 확인',
+    menu: 'member',
+    screen: 'member_kick',
+    viewName: 'MemberConfirmPopup',
+    nodeId: '18:1779',
+    states: const ['default'],
+    golden: 'test/golden/screens/member/goldens/member_kick_popup_default.png',
+    builder: (context, _) => PopupStage(
+      popup: MemberConfirmPopup(
+        data: MemberSamples.kick,
+        onCancelTap: () => Navigator.of(context).maybePop(),
+        onConfirmTap: () => Navigator.of(context).maybePop(),
+      ),
+    ),
+  ),
+  ScreenEntry(
+    number: 'E3-M',
+    name: '마스터 넘기기 확인',
+    menu: 'member',
+    screen: 'member_transfer',
+    viewName: 'MemberConfirmPopup',
+    nodeId: '18:1908',
+    states: const ['default'],
+    golden:
+        'test/golden/screens/member/goldens/member_transfer_popup_default.png',
+    builder: (context, _) => PopupStage(
+      popup: MemberConfirmPopup(
+        data: MemberSamples.transferMaster,
+        onCancelTap: () => Navigator.of(context).maybePop(),
+        onConfirmTap: () => Navigator.of(context).maybePop(),
+      ),
+    ),
+  ),
+  ScreenEntry(
+    number: 'E3-A',
+    name: '운영진 임명 확인',
+    menu: 'member',
+    screen: 'member_appoint',
+    viewName: 'MemberConfirmPopup',
+    nodeId: '36:131',
+    states: const ['default'],
+    golden:
+        'test/golden/screens/member/goldens/member_appoint_popup_default.png',
+    builder: (context, _) => PopupStage(
+      popup: MemberConfirmPopup(
+        data: MemberSamples.appoint,
+        onCancelTap: () => Navigator.of(context).maybePop(),
+        onConfirmTap: () => Navigator.of(context).maybePop(),
+      ),
+    ),
+  ),
+  ScreenEntry(
+    number: 'E3-D',
+    name: '운영진 해임 확인',
+    menu: 'member',
+    screen: 'member_dismiss',
+    viewName: 'MemberConfirmPopup',
+    nodeId: '36:264',
+    states: const ['default'],
+    golden:
+        'test/golden/screens/member/goldens/member_dismiss_popup_default.png',
+    builder: (context, _) => PopupStage(
+      popup: MemberConfirmPopup(
+        data: MemberSamples.dismiss,
+        onCancelTap: () => Navigator.of(context).maybePop(),
+        onConfirmTap: () => Navigator.of(context).maybePop(),
+      ),
+    ),
+  ),
+  ScreenEntry(
+    number: 'G1-M',
+    name: '신고하기 · 멤버',
+    menu: 'member',
+    screen: 'member_report',
+    viewName: 'ReportSheet',
+    nodeId: '36:397',
+    states: const ['default'],
+    golden:
+        'test/golden/screens/member/goldens/member_report_sheet_default.png',
+    builder: (context, _) => SheetStage(
+      sheet: _ReportSheetDemo(
+        data: MemberSamples.report,
+        onClose: () => Navigator.of(context).maybePop(),
       ),
     ),
   ),

@@ -16,6 +16,7 @@ class ReportSheetData {
     required this.reasonList,
     this.selectedReasonIndex,
     required this.inputPlaceholderText,
+    this.inputMaxLength,
     required this.noticeText,
     required this.cancelText,
     required this.confirmText,
@@ -33,6 +34,9 @@ class ReportSheetData {
   /// null — 아직 고르지 않음
   final int? selectedReasonIndex;
   final String inputPlaceholderText;
+
+  /// G1-M — 입력란 아래 '0/60' 글자 수. null이면 글자 수 없음 (G1 · G1-N)
+  final int? inputMaxLength;
   final String noticeText;
   final String cancelText;
   final String confirmText;
@@ -115,7 +119,12 @@ class ReportSheet extends StatelessWidget {
             hasLabel: false,
             textPlaceholder: data.inputPlaceholderText,
             hasErase: false,
-            hasFoot: false,
+            hasFoot: data.inputMaxLength != null,
+            hasMessage: false,
+            maxLength: data.inputMaxLength ?? 12,
+            count: data.inputMaxLength == null
+                ? null
+                : '0/${data.inputMaxLength}',
           ),
           const SizedBox(height: FsSpacing.gapContentsXl),
           Text(

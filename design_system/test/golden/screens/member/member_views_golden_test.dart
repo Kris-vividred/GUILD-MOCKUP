@@ -66,6 +66,56 @@ void main() {
         ),
       ),
     ),
+    (
+      'member_kick_popup_default',
+      '18:1779',
+      852,
+      const Scaffold(
+        backgroundColor: FsColors.surfaceSecondary,
+        body: Center(child: MemberConfirmPopup(data: MemberSamples.kick)),
+      ),
+    ),
+    (
+      'member_transfer_popup_default',
+      '18:1908',
+      852,
+      const Scaffold(
+        backgroundColor: FsColors.surfaceSecondary,
+        body: Center(
+          child: MemberConfirmPopup(data: MemberSamples.transferMaster),
+        ),
+      ),
+    ),
+    (
+      'member_appoint_popup_default',
+      '36:131',
+      852,
+      const Scaffold(
+        backgroundColor: FsColors.surfaceSecondary,
+        body: Center(child: MemberConfirmPopup(data: MemberSamples.appoint)),
+      ),
+    ),
+    (
+      'member_dismiss_popup_default',
+      '36:264',
+      852,
+      const Scaffold(
+        backgroundColor: FsColors.surfaceSecondary,
+        body: Center(child: MemberConfirmPopup(data: MemberSamples.dismiss)),
+      ),
+    ),
+    (
+      'member_report_sheet_default',
+      '36:397',
+      852,
+      const Scaffold(
+        backgroundColor: FsColors.surfaceSecondary,
+        body: Align(
+          alignment: Alignment.bottomCenter,
+          child: ReportSheet(data: MemberSamples.report),
+        ),
+      ),
+    ),
   ];
   for (final (name, node, frameHeight, view) in cases) {
     testWidgets('$name — $node', (tester) async {
