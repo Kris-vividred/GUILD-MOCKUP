@@ -717,15 +717,19 @@ final screenList = <ScreenEntry>[
     screen: 'competition_list',
     viewName: 'CompetitionListView',
     nodeId: '19:749',
-    states: const ['ongoing', 'ended'],
+    // upcoming — D1-U 42:927 진행 예정 · canceled — D1-C 42:1027 취소한 뒤 토스트
+    states: const ['ongoing', 'ended', 'upcoming', 'canceled'],
     golden:
         'test/golden/screens/competition/goldens/competition_list_view_ongoing.png',
     builder: (context, state) => _stage(
       context,
       CompetitionListView(
-        data: state == 'ended'
-            ? CompetitionSamples.listEnded
-            : CompetitionSamples.listOngoing,
+        data: switch (state) {
+          'ended' => CompetitionSamples.listEnded,
+          'upcoming' => CompetitionSamples.listUpcoming,
+          'canceled' => CompetitionSamples.listCanceled,
+          _ => CompetitionSamples.listOngoing,
+        },
         onBackTap: () => Navigator.of(context).maybePop(),
         onAlarmTap: () =>
             Navigator.of(context).pushNamed('/common/notification_list'),
@@ -764,27 +768,22 @@ final screenList = <ScreenEntry>[
     screen: 'competition_detail',
     viewName: 'CompetitionDetailView',
     nodeId: '19:408',
-    states: const ['default', 'member'],
+    // member — D2-M 37:264 · upcoming — D2-U 42:700 진행 예정 · canceled — D2-X 42:1129 취소됨
+    states: const ['default', 'member', 'upcoming', 'canceled'],
     golden:
         'test/golden/screens/competition/goldens/competition_detail_view_default.png',
     builder: (context, state) => _stage(
       context,
       CompetitionDetailView(
         // member — D2-M 37:264 일반 멤버 참가 전
-        data: state == 'member'
-            ? CompetitionSamples.detailMember
-            : CompetitionSamples.detail,
+        data: switch (state) {
+          'member' => CompetitionSamples.detailMember,
+          'upcoming' => CompetitionSamples.detailUpcoming,
+          'canceled' => CompetitionSamples.detailCanceled,
+          _ => CompetitionSamples.detail,
+        },
         onBackTap: () => Navigator.of(context).maybePop(),
-        onMenuTap: () => showDialog<void>(
-          context: context,
-          builder: (dialogContext) => Center(
-            child: CompetitionCancelPopup(
-              data: CompetitionSamples.cancel,
-              onCancelTap: () => Navigator.of(dialogContext).pop(),
-              onConfirmTap: () => Navigator.of(dialogContext).pop(),
-            ),
-          ),
-        ),
+        onMenuTap: () => _showCompetitionMenu(context),
       ),
     ),
   ),
@@ -855,13 +854,16 @@ final screenList = <ScreenEntry>[
     screen: 'competition_create',
     viewName: 'CompetitionCreateView',
     nodeId: '19:611',
-    states: const ['default'],
+    // edit — D4-E 42:798 대회 수정
+    states: const ['default', 'edit'],
     golden:
         'test/golden/screens/competition/goldens/competition_create_view_default.png',
-    builder: (context, _) => _stage(
+    builder: (context, state) => _stage(
       context,
       CompetitionCreateView(
-        data: CompetitionSamples.create,
+        data: state == 'edit'
+            ? CompetitionSamples.edit
+            : CompetitionSamples.create,
         onBackTap: () => Navigator.of(context).maybePop(),
         onStartDateTap: () => _showDatePicker(context),
         onEndDateTap: () => _showDatePicker(context),
@@ -968,7 +970,8 @@ final screenList = <ScreenEntry>[
         data: CompetitionSamples.createConfirm,
         onBackTap: () => Navigator.of(context).maybePop(),
         onEditTap: () => Navigator.of(context).maybePop(),
-        onConfirmTap: () => _replace(context, '/competition/competition_list'),
+        onConfirmTap: () =>
+            _replace(context, '/competition/competition_detail?state=upcoming'),
       ),
     ),
   ),
@@ -1182,6 +1185,48 @@ class _ReportSheetDemoState extends State<_ReportSheetDemo> {
 }
 
 /// 바텀시트 화면 뷰를 화면 위에 띄운다 (딤은 시스템 바텀시트 것).
+/// D2 앱바 '목록' → 작은 메뉴 (D2-U 42:785). 수정 → D4-E · 취소 → D2-C → D1-C.
+void _showCompetitionMenu(BuildContext context) => showDialog<void>(
+  context: context,
+  barrierColor: Colors.transparent,
+  builder: (dialogContext) => Stack(
+    children: [
+      Positioned(
+        right: 16,
+        top: MediaQuery.paddingOf(dialogContext).top + 55.5,
+        child: CompetitionMenuPopover(
+          itemList: CompetitionSamples.upcomingMenuList,
+          onItemTap: (i) {
+            Navigator.of(dialogContext).pop();
+            if (i == 0) {
+              Navigator.of(
+                context,
+              ).pushNamed('/competition/competition_create?state=edit');
+              return;
+            }
+            showDialog<void>(
+              context: context,
+              builder: (popupContext) => Center(
+                child: CompetitionCancelPopup(
+                  data: CompetitionSamples.cancel,
+                  onCancelTap: () => Navigator.of(popupContext).pop(),
+                  onConfirmTap: () {
+                    Navigator.of(popupContext).pop();
+                    _replace(
+                      context,
+                      '/competition/competition_list?state=canceled',
+                    );
+                  },
+                ),
+              ),
+            );
+          },
+        ),
+      ),
+    ],
+  ),
+);
+
 void _showDatePicker(BuildContext context) => showDialog<void>(
   context: context,
   builder: (dialogContext) => Center(

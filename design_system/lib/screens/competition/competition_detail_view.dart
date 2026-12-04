@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../assets.dart';
 import '../../components/app_bar/fs_app_bar.dart';
 import '../../components/chips/fs_chips.dart';
+import '../../components/toast/fs_toast.dart';
 import '../../theme/fs_tokens.dart';
 import '../explore/contents/club_detail_parts.dart' show InfoRowData;
 import 'contents/competition_parts.dart';
@@ -48,7 +49,19 @@ class CompetitionDetailViewData {
     required this.myRankTitleText,
     this.myRank,
     this.myRankEmptyText,
+    this.isFirstBadgeDark = true,
+    this.leaderboardEmptyText,
+    this.toastText,
   });
+
+  /// 첫 배지(상태)를 진하게 — 진행 중 · 종료. 진행 예정(D2-U) · 취소됨(D2-X)은 연하게
+  final bool isFirstBadgeDark;
+
+  /// 리더보드가 비었을 때 — '아직 완주한 멤버가 없어요' (D2-U · D2-X)
+  final String? leaderboardEmptyText;
+
+  /// 아래 토스트 — '대회를 개설했어요' (D2-U)
+  final String? toastText;
 
   /// 운영진 이상 — 앱바 오른쪽 목록(관리) 아이콘. 일반 멤버는 공유만 (D2-M)
   final bool hasMenu;
@@ -108,7 +121,9 @@ class CompetitionDetailView extends StatelessWidget {
         children: [
           for (var i = 0; i < data.badgeTextList.length; i++)
             FsBadge(
-              color: i == 0 ? FsBadgeColor.grey900 : FsBadgeColor.grey300,
+              color: i == 0 && data.isFirstBadgeDark
+                  ? FsBadgeColor.grey900
+                  : FsBadgeColor.grey300,
               text: data.badgeTextList[i],
             ),
         ],
@@ -118,19 +133,22 @@ class CompetitionDetailView extends StatelessWidget {
         titleText: data.leaderboardTitleText,
         subText: data.leaderboardSubText,
       ),
-      Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          for (var i = 0; i < data.leaderboardList.length; i++) ...[
-            if (i > 0) const SizedBox(height: FsSpacing.gapContentsXs),
-            GestureDetector(
-              onTap: onRowTap == null ? null : () => onRowTap!(i),
-              behavior: HitTestBehavior.opaque,
-              child: LeaderboardRow(data: data.leaderboardList[i]),
-            ),
+      if (data.leaderboardList.isEmpty && data.leaderboardEmptyText != null)
+        CompetitionEmptyState(text: data.leaderboardEmptyText!)
+      else
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            for (var i = 0; i < data.leaderboardList.length; i++) ...[
+              if (i > 0) const SizedBox(height: FsSpacing.gapContentsXs),
+              GestureDetector(
+                onTap: onRowTap == null ? null : () => onRowTap!(i),
+                behavior: HitTestBehavior.opaque,
+                child: LeaderboardRow(data: data.leaderboardList[i]),
+              ),
+            ],
           ],
-        ],
-      ),
+        ),
       if (data.noticeText != null)
         Text(
           data.noticeText!,
@@ -156,17 +174,32 @@ class CompetitionDetailView extends StatelessWidget {
             onIconRight2nd: onMenuTap,
           ),
           Expanded(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.all(FsSpacing.paddingContentsXl),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  for (var i = 0; i < children.length; i++) ...[
-                    if (i > 0) const SizedBox(height: FsSpacing.gapContents2xl),
-                    children[i],
-                  ],
-                ],
-              ),
+            child: Stack(
+              children: [
+                Positioned.fill(
+                  child: SingleChildScrollView(
+                    padding: const EdgeInsets.all(FsSpacing.paddingContentsXl),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        for (var i = 0; i < children.length; i++) ...[
+                          if (i > 0)
+                            const SizedBox(height: FsSpacing.gapContents2xl),
+                          children[i],
+                        ],
+                      ],
+                    ),
+                  ),
+                ),
+                if (data.toastText != null)
+                  Positioned(
+                    // 시안 토스트 — 아래 고정 영역 바로 위 8 · 좌우 16
+                    left: FsSpacing.paddingContentsXl,
+                    right: FsSpacing.paddingContentsXl,
+                    bottom: FsSpacing.paddingContentsXs,
+                    child: FsToast(textNotice: data.toastText!),
+                  ),
+              ],
             ),
           ),
           if (myRank != null || data.myRankEmptyText != null)

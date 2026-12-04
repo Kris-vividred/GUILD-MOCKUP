@@ -73,6 +73,9 @@ class FsAssets {
   /// 시안 icon/download-thin — D3 결과 CSV 내려받기 (운영진+)
   static const downloadThin = '$_fs/icons/downloadThin.svg';
 
+  /// 빈 목록 42 — 시안 empty/list (D2-U 리더보드 빈 상태, 허브 아이콘 대기)
+  static const emptyList = '$_fs/icons/emptyList.svg';
+
   /// 시안 icon/location-pin-thin (24) — B1 고정 공지 핀
   static const locationPinThin = '$_fs/icons/locationPinThin.svg';
 

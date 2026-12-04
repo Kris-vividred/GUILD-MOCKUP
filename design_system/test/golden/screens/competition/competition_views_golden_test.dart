@@ -116,6 +116,48 @@ void main() {
         ),
       ),
     ),
+    (
+      'competition_list_view_upcoming',
+      '42:927',
+      987,
+      const CompetitionListView(data: CompetitionSamples.listUpcoming),
+    ),
+    (
+      'competition_list_view_canceled',
+      '42:1027',
+      987,
+      const CompetitionListView(data: CompetitionSamples.listCanceled),
+    ),
+    (
+      'competition_detail_view_upcoming',
+      '42:700',
+      844,
+      const Stack(
+        children: [
+          CompetitionDetailView(data: CompetitionSamples.detailUpcoming),
+          Positioned(
+            // 시안 메뉴 자리 — 오른쪽 16 · 위 55.5 (상태바 40 뺌)
+            right: 16,
+            top: 55.5,
+            child: CompetitionMenuPopover(
+              itemList: CompetitionSamples.upcomingMenuList,
+            ),
+          ),
+        ],
+      ),
+    ),
+    (
+      'competition_detail_view_canceled',
+      '42:1129',
+      812,
+      const CompetitionDetailView(data: CompetitionSamples.detailCanceled),
+    ),
+    (
+      'competition_create_view_edit',
+      '42:798',
+      1367,
+      const CompetitionCreateView(data: CompetitionSamples.edit),
+    ),
   ];
   for (final (name, node, frameHeight, view) in cases) {
     testWidgets('$name — $node', (tester) async {

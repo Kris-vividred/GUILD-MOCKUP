@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../components/button/fs_button.dart';
 import '../../components/chips/fs_chips.dart';
 import '../../components/tab/fs_tab.dart';
+import '../../components/toast/fs_toast.dart';
 import '../../theme/fs_tokens.dart';
 import '../club_home/contents/club_cover.dart';
 
@@ -61,7 +62,11 @@ class CompetitionListViewData {
     required this.selectedFilterIndex,
     required this.competitionList,
     required this.guideText,
+    this.toastText,
   });
+
+  /// 아래 토스트 — '대회를 취소했어요. …' (D1-C)
+  final String? toastText;
 
   final String clubName;
   final String? primaryBadgeText;
@@ -157,39 +162,56 @@ class CompetitionListView extends StatelessWidget {
 
     return Material(
       color: FsColors.backgroundPrimary,
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.only(bottom: FsSpacing.paddingScreenBottom),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            ClubCover(
-              clubName: data.clubName,
-              primaryBadgeText: data.primaryBadgeText,
-              onBackTap: onBackTap,
-              onClubSwitchTap: onClubSwitchTap,
-              onAlarmTap: onAlarmTap,
-              onSettingTap: onSettingTap,
-            ),
-            FsTabCombination(
-              type: FsTabCombinationType.normal,
-              tabs: data.tabTextList,
-              selectedIndex: data.selectedTabIndex,
-              onChange: onTabTap,
-            ),
-            Padding(
-              padding: const EdgeInsets.all(FsSpacing.paddingContentsXl),
+      child: Stack(
+        children: [
+          Positioned.fill(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.only(
+                bottom: FsSpacing.paddingScreenBottom,
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  for (var i = 0; i < children.length; i++) ...[
-                    if (i > 0) const SizedBox(height: FsSpacing.gapContents2xl),
-                    children[i],
-                  ],
+                  ClubCover(
+                    clubName: data.clubName,
+                    primaryBadgeText: data.primaryBadgeText,
+                    onBackTap: onBackTap,
+                    onClubSwitchTap: onClubSwitchTap,
+                    onAlarmTap: onAlarmTap,
+                    onSettingTap: onSettingTap,
+                  ),
+                  FsTabCombination(
+                    type: FsTabCombinationType.normal,
+                    tabs: data.tabTextList,
+                    selectedIndex: data.selectedTabIndex,
+                    onChange: onTabTap,
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.all(FsSpacing.paddingContentsXl),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        for (var i = 0; i < children.length; i++) ...[
+                          if (i > 0)
+                            const SizedBox(height: FsSpacing.gapContents2xl),
+                          children[i],
+                        ],
+                      ],
+                    ),
+                  ),
                 ],
               ),
             ),
-          ],
-        ),
+          ),
+          if (data.toastText != null)
+            Positioned(
+              // 허브 토스트 자리 — 아래 40 · 좌우 12
+              left: FsSpacing.paddingContentsMd,
+              right: FsSpacing.paddingContentsMd,
+              bottom: FsSpacing.paddingScreenBottom,
+              child: FsToast(textNotice: data.toastText!),
+            ),
+        ],
       ),
     );
   }

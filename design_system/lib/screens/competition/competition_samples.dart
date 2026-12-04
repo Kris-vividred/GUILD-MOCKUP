@@ -381,4 +381,156 @@ class CompetitionSamples {
       CompetitionStoreOptionData(nameText: '더미매장1', regionText: '대전'),
     ],
   );
+
+  /// 42:927 D1-U 대회 목록 — 진행 예정 필터 (방금 개설한 대회)
+  static const listUpcoming = CompetitionListViewData(
+    clubName: '강남 버디클럽',
+    primaryBadgeText: '대표',
+    tabTextList: _tabs,
+    isStaff: true,
+    quotaText: '이번 달 일반 대회 3/4회',
+    quotaSubText: '아지트 대회 1/4회 · 별도 집계',
+    openText: '+ 대회 개설',
+    filterTextList: _filters,
+    selectedFilterIndex: 1,
+    competitionList: [
+      CompetitionListItemData(
+        typeBadgeText: '신페리오',
+        placeBadgeText: '모든 매장',
+        titleText: '[강남 버디클럽] 테스트(지울 예정)',
+        holeText: '18홀',
+        statusText: '진행 예정',
+        isOngoing: true,
+        periodText: '11/13~11/19',
+        resultText: '참가 0명',
+      ),
+    ],
+    guideText: _guide,
+  );
+
+  /// 42:1027 D1-C 대회 목록 — 취소한 뒤 (토스트)
+  static const listCanceled = CompetitionListViewData(
+    clubName: '강남 버디클럽',
+    primaryBadgeText: '대표',
+    tabTextList: _tabs,
+    isStaff: true,
+    quotaText: '이번 달 일반 대회 2/4회',
+    quotaSubText: '아지트 대회 1/4회 · 별도 집계',
+    openText: '+ 대회 개설',
+    filterTextList: _filters,
+    selectedFilterIndex: 0,
+    competitionList: [
+      CompetitionListItemData(
+        typeBadgeText: '스트로크',
+        placeBadgeText: '모든 매장',
+        titleText: '가을 정기전',
+        holeText: '18홀',
+        statusText: '진행 중',
+        isOngoing: true,
+        dDayText: 'D-18',
+        periodText: '11/1~11/30',
+        resultText: '참가 10명 · 9위',
+      ),
+      CompetitionListItemData(
+        typeBadgeText: '스트로크',
+        placeBadgeText: '아지트',
+        titleText: '11월 월례회',
+        holeText: '18홀',
+        statusText: '진행 중',
+        isOngoing: true,
+        dDayText: 'D-18',
+        periodText: '11/1~11/30',
+        resultText: '참가 15명 · 9위',
+      ),
+    ],
+    guideText: _guide,
+    toastText: '대회를 취소했어요. 개설 횟수에서도 빠졌어요.',
+  );
+
+  static const _upcomingInfoRowList = [
+    InfoRowData(labelText: '기간', valueText: '11/13(금) ~ 11/19(목)'),
+    InfoRowData(labelText: '코스', valueText: '레이크 코스 · 18홀'),
+    InfoRowData(labelText: '참가 횟수', valueText: '1인 3회 · 베스트 1개만 반영'),
+    InfoRowData(labelText: '매장', valueText: '모든 매장'),
+    InfoRowData(labelText: '환경', valueText: '바람 없음 · 그린 쉬움 · 멀리건 없음'),
+    InfoRowData(labelText: '개설자', valueText: '김마스터'),
+  ];
+
+  /// 42:700 D2-U 대회 상세 — 진행 예정 · 방금 개설 (토스트)
+  static const detailUpcoming = CompetitionDetailViewData(
+    titleText: '[강남 버디클럽] 테스트(지울 예정)',
+    badgeTextList: ['진행 예정', '신페리오'],
+    isFirstBadgeDark: false,
+    infoRowList: _upcomingInfoRowList,
+    leaderboardTitleText: '리더보드',
+    leaderboardSubText: '11월 12일 17:10 기준',
+    leaderboardList: [],
+    leaderboardEmptyText: '아직 완주한 멤버가 없어요',
+    noticeText: '멤버 라운드만 집계해요. 여러 번 쳐도 개인 베스트 1개만 반영돼요.',
+    myRankTitleText: '내 순위 · 3회 더 칠 수 있어요',
+    myRankEmptyText: '아직 안 쳤어요',
+    toastText: '대회를 개설했어요',
+  );
+
+  /// 42:785 D2-U 앱바 '목록' 메뉴 — 진행 예정 상태
+  static const upcomingMenuList = ['대회 수정', '대회 취소'];
+
+  /// 42:1129 D2-X 대회 상세 — 취소됨
+  static const detailCanceled = CompetitionDetailViewData(
+    titleText: '[강남 버디클럽] 테스트(지울 예정)',
+    badgeTextList: ['취소됨', '신페리오'],
+    isFirstBadgeDark: false,
+    infoRowList: _upcomingInfoRowList,
+    hasMenu: false,
+    leaderboardTitleText: '리더보드',
+    leaderboardSubText: '11월 12일 17:10 기준',
+    leaderboardList: [],
+    leaderboardEmptyText: '아직 완주한 멤버가 없어요',
+    noticeText: '멤버 라운드만 집계해요. 여러 번 쳐도 개인 베스트 1개만 반영돼요.',
+    myRankTitleText: '내 순위',
+  );
+
+  /// 42:798 D4-E 대회 수정 — 모든 매장 · 시상 안 함
+  static const edit = CompetitionCreateViewData(
+    titleText: '대회 수정',
+    quotaText: '이번 달 일반 대회 3/4회 · 아지트 대회 1/4회 개설했어요',
+    nameTitleText: '대회 이름',
+    nameSubText: '목록에서 잘리지 않게 짧게 지어 주세요',
+    namePlaceholderText: '[강남 버디클럽] 테스트(지울 예정)',
+    nameCountText: '10/20',
+    periodTitleText: '기간',
+    periodSubText: '같은 달 안에서 1일~4주까지 정할 수 있어요',
+    startDateText: '11/13 (금)',
+    endDateText: '11/19 (목)',
+    courseTitleText: '코스',
+    courseText: '레이크 코스',
+    holeList: ['9홀', '18홀'],
+    selectedHoleIndex: 1,
+    modeTitleText: '경기 방식',
+    modeList: ['스트로크', '신페리오'],
+    selectedModeIndex: 1,
+    envTitleText: '환경',
+    envList: [
+      CompetitionOptionData(labelText: '바람', valueText: '바람 없음'),
+      CompetitionOptionData(labelText: '그린 난이도', valueText: '쉬움'),
+      CompetitionOptionData(labelText: '멀리건', valueText: '없음'),
+    ],
+    playCountTitleText: '참가 횟수',
+    playCountSubText: '베스트 1개만 반영돼요',
+    playCountText: '3회',
+    storeTitleText: '매장 지정',
+    storeSubText: '정한 매장에서 친 라운드만 인정해요',
+    storeList: [
+      CompetitionStoreData(nameText: '가야스크린골프', badgeText: '아지트'),
+      CompetitionStoreData(nameText: '다른 매장 선택'),
+      CompetitionStoreData(nameText: '모든 매장'),
+    ],
+    selectedStoreIndex: 2,
+    storeGuideText: '일반 대회 1회를 써서 이번 달 일반 대회는 4/4회가 돼요.',
+    awardTitleText: '시상',
+    awardList: ['메달리스트', '롱기스트', '니어리스트'],
+    targetTitleText: '참가 대상',
+    targetText: '클럽 멤버 전체',
+    nextText: '다음',
+  );
 }

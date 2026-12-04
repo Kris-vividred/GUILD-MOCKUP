@@ -59,13 +59,13 @@ class CompetitionCreateViewData {
     required this.storeList,
     required this.selectedStoreIndex,
     this.storeGuideText,
-    required this.storeNoticeText,
+    this.storeNoticeText,
     required this.awardTitleText,
     required this.awardList,
     this.selectedAwardIndexList = const [],
     required this.targetTitleText,
     required this.targetText,
-    required this.targetNoticeText,
+    this.targetNoticeText,
     required this.nextText,
     this.isNextEnabled = false,
   });
@@ -119,8 +119,8 @@ class CompetitionCreateViewData {
   /// 아지트를 고르면 보이는 회색 안내 (없으면 null)
   final String? storeGuideText;
 
-  /// '참가하는 사람은 입장할 때 동의하고 …'
-  final String storeNoticeText;
+  /// '참가하는 사람은 입장할 때 동의하고 …' — 대회 수정(D4-E)은 없음
+  final String? storeNoticeText;
 
   final String awardTitleText;
 
@@ -130,7 +130,9 @@ class CompetitionCreateViewData {
 
   final String targetTitleText;
   final String targetText;
-  final String targetNoticeText;
+
+  /// 참가 대상 아래 회색 안내 — 대회 수정(D4-E)은 없음
+  final String? targetNoticeText;
 
   /// 아래 '다음'
   final String nextText;
@@ -280,13 +282,15 @@ class CompetitionCreateView extends StatelessWidget {
               const SizedBox(height: FsSpacing.gapContentsSm),
               CompetitionGuideBox(text: data.storeGuideText!),
             ],
-            const SizedBox(height: FsSpacing.gapContentsSm),
-            Text(
-              data.storeNoticeText,
-              style: FsTypography.boldC0L12.copyWith(
-                color: FsColors.contentsPrimary,
+            if (data.storeNoticeText != null) ...[
+              const SizedBox(height: FsSpacing.gapContentsSm),
+              Text(
+                data.storeNoticeText!,
+                style: FsTypography.boldC0L12.copyWith(
+                  color: FsColors.contentsPrimary,
+                ),
               ),
-            ),
+            ],
           ],
         ),
       ),
@@ -305,13 +309,15 @@ class CompetitionCreateView extends StatelessWidget {
                 color: FsColors.contentsPrimary,
               ),
             ),
-            const SizedBox(height: FsSpacing.gapContentsLg),
-            Text(
-              data.targetNoticeText,
-              style: FsTypography.mediumC1.copyWith(
-                color: FsColors.contentsSecondary,
+            if (data.targetNoticeText != null) ...[
+              const SizedBox(height: FsSpacing.gapContentsLg),
+              Text(
+                data.targetNoticeText!,
+                style: FsTypography.mediumC1.copyWith(
+                  color: FsColors.contentsSecondary,
+                ),
               ),
-            ),
+            ],
           ],
         ),
       ),

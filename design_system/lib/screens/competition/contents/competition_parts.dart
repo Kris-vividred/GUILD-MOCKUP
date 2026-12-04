@@ -247,3 +247,90 @@ class CompetitionGuideBox extends StatelessWidget {
     );
   }
 }
+
+/// 빈 상태 — 빈 목록 아이콘 42 · 회색 글 (시안 42:780 리더보드 빈 상태).
+class CompetitionEmptyState extends StatelessWidget {
+  const CompetitionEmptyState({super.key, required this.text});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(
+        vertical: FsSpacing.paddingContentsMd,
+      ),
+      child: Column(
+        children: [
+          SvgPicture.asset(FsAssets.emptyList, width: 42, height: 42),
+          const SizedBox(height: FsSpacing.gapContentsMd),
+          Text(
+            text,
+            textAlign: TextAlign.center,
+            style: FsTypography.mediumC1.copyWith(
+              color: FsColors.contentsSecondary,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// 앱바 '목록' 아이콘 아래 뜨는 작은 메뉴 — 흰 바탕 · 회색 테두리 · 줄 13 글자 (시안 42:785).
+class CompetitionMenuPopover extends StatelessWidget {
+  const CompetitionMenuPopover({
+    super.key,
+    required this.itemList,
+    this.onItemTap,
+  });
+
+  /// '대회 수정' · '대회 취소'
+  final List<String> itemList;
+  final ValueChanged<int>? onItemTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: Colors.transparent,
+      child: Container(
+        // 시안 메뉴 폭 140 (토큰 대기)
+        width: 140,
+        padding: const EdgeInsets.symmetric(
+          vertical: FsSpacing.paddingContents3xs,
+        ),
+        decoration: BoxDecoration(
+          color: FsColors.surfacePrimary,
+          border: Border.all(
+            color: FsColors.contentsSecondary,
+            width: FsStroke.default_,
+          ),
+          borderRadius: BorderRadius.circular(FsRadius.md),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            for (var i = 0; i < itemList.length; i++)
+              GestureDetector(
+                onTap: onItemTap == null ? null : () => onItemTap!(i),
+                behavior: HitTestBehavior.opaque,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: FsSpacing.paddingContentsMd,
+                    vertical: FsSpacing.paddingContentsXs,
+                  ),
+                  child: Text(
+                    itemList[i],
+                    style: FsTypography.regularH11.copyWith(
+                      color: FsColors.contentsPrimary,
+                    ),
+                  ),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
