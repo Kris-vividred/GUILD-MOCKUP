@@ -64,6 +64,11 @@ export 'screens/explore/explore_list_view.dart';
 export 'screens/explore/explore_samples.dart';
 export 'screens/explore/explore_sheets.dart';
 
+// 화면 뷰 — share (공유 · 신고)
+export 'screens/share/share_preview_view.dart';
+export 'screens/share/share_samples.dart';
+export 'screens/share/share_sheets.dart';
+
 // 화면 뷰 — bottom_sheet
 
 // 화면 뷰 — popup

@@ -406,6 +406,22 @@ final screenList = <ScreenEntry>[
           _ => ExploreSamples.clubDetailJoin,
         },
         onBackTap: () => Navigator.of(context).maybePop(),
+        onShareTap: () => _showSheet(
+          context,
+          (sheetContext) => ShareSheet(
+            data: ShareSamples.share,
+            onCloseTap: () => Navigator.of(sheetContext).pop(),
+            onCopyLinkTap: () {
+              Navigator.of(sheetContext).pop();
+              Navigator.of(context).pushNamed('/share/share_preview');
+            },
+          ),
+        ),
+        onMenuTap: () => _showSheet(
+          context,
+          (sheetContext) =>
+              _ReportSheetDemo(onClose: () => Navigator.of(sheetContext).pop()),
+        ),
         onPrimaryTap: switch (state) {
           'member' => () => Navigator.of(
             context,
@@ -476,6 +492,55 @@ final screenList = <ScreenEntry>[
       ),
     ),
   ),
+  ScreenEntry(
+    number: 'G1',
+    name: '신고하기 시트',
+    menu: 'share',
+    screen: 'report',
+    viewName: 'ReportSheet',
+    nodeId: '27:370',
+    states: const ['default'],
+    golden: 'test/golden/screens/share/goldens/report_sheet_default.png',
+    builder: (context, _) => SheetStage(
+      sheet: _ReportSheetDemo(onClose: () => Navigator.of(context).maybePop()),
+    ),
+  ),
+  ScreenEntry(
+    number: 'G2',
+    name: '공유 시트',
+    menu: 'share',
+    screen: 'share',
+    viewName: 'ShareSheet',
+    nodeId: '28:8',
+    states: const ['default'],
+    golden: 'test/golden/screens/share/goldens/share_sheet_default.png',
+    builder: (context, _) => SheetStage(
+      sheet: ShareSheet(
+        data: ShareSamples.share,
+        onCloseTap: () => Navigator.of(context).maybePop(),
+        onCopyLinkTap: () =>
+            Navigator.of(context).pushNamed('/share/share_preview'),
+      ),
+    ),
+  ),
+  ScreenEntry(
+    number: 'G2-1',
+    name: '링크 미리보기',
+    menu: 'share',
+    screen: 'share_preview',
+    viewName: 'SharePreviewView',
+    nodeId: '28:84',
+    states: const ['default'],
+    golden: 'test/golden/screens/share/goldens/share_preview_view_default.png',
+    builder: (context, _) => _stage(
+      context,
+      SharePreviewView(
+        data: ShareSamples.preview,
+        onOpenAppTap: () =>
+            Navigator.of(context).pushNamed('/explore/club_detail'),
+      ),
+    ),
+  ),
 ];
 
 /// 탭 · 칩 이동 — 같은 메뉴 안에서는 쌓지 않고 바꾼다.
@@ -492,6 +557,42 @@ void _showScoreCriteria(BuildContext context) => showDialog<void>(
     ),
   ),
 );
+
+/// G1 신고 시트 — 이유를 누르면 라디오가 켜지게 미리보기에서만 상태를 든다.
+class _ReportSheetDemo extends StatefulWidget {
+  const _ReportSheetDemo({required this.onClose});
+
+  final VoidCallback onClose;
+
+  @override
+  State<_ReportSheetDemo> createState() => _ReportSheetDemoState();
+}
+
+class _ReportSheetDemoState extends State<_ReportSheetDemo> {
+  int? _selected;
+
+  @override
+  Widget build(BuildContext context) {
+    const d = ShareSamples.report;
+    return ReportSheet(
+      data: ReportSheetData(
+        titleText: d.titleText,
+        targetText: d.targetText,
+        questionText: d.questionText,
+        reasonList: d.reasonList,
+        selectedReasonIndex: _selected,
+        inputPlaceholderText: d.inputPlaceholderText,
+        noticeText: d.noticeText,
+        cancelText: d.cancelText,
+        confirmText: d.confirmText,
+      ),
+      onCloseTap: widget.onClose,
+      onCancelTap: widget.onClose,
+      onConfirmTap: widget.onClose,
+      onReasonTap: (i) => setState(() => _selected = i),
+    );
+  }
+}
 
 /// 바텀시트 화면 뷰를 화면 위에 띄운다 (딤은 시스템 바텀시트 것).
 void _showSheet(BuildContext context, WidgetBuilder builder) =>
