@@ -1,0 +1,122 @@
+import 'package:design_system/design_system.dart';
+import 'package:flutter/material.dart';
+
+/// 화면 뷰 리스트의 한 줄 (03 folder-rules 7장).
+///
+/// 번호_화면명 · 화면 뷰 · 상태 · Figma 노드 id · 프로토타입 경로 · 골든.
+class ScreenEntry {
+  const ScreenEntry({
+    required this.number,
+    required this.name,
+    required this.menu,
+    required this.screen,
+    required this.viewName,
+    required this.nodeId,
+    required this.states,
+    required this.builder,
+    this.golden,
+  });
+
+  /// 번호 — 시안 프레임 번호. 시안에 번호가 없으면 메뉴 안 순서.
+  final String number;
+
+  /// 화면명 — 시안 프레임 이름 (없으면 APS 메뉴 제목).
+  final String name;
+
+  /// 메뉴 (snake_case) — 경로 #/{menu}/{screen}
+  final String menu;
+
+  /// 화면 (snake_case) — 경로 #/{menu}/{screen}
+  final String screen;
+
+  /// 화면 뷰 클래스 이름 (예: TimeSelectView)
+  final String viewName;
+
+  /// Figma 노드 id (FRIENDS-SCREEN-GUILD · Wireframe 2:8)
+  final String nodeId;
+
+  /// 그릴 수 있는 상태 — 첫 값이 기본. ?state= 로 연다.
+  final List<String> states;
+
+  /// 상태 이름으로 화면을 만든다.
+  final Widget Function(BuildContext context, String state) builder;
+
+  /// 골든 기준 이미지 경로 (없으면 null)
+  final String? golden;
+
+  String get title => '${number}_$name';
+  String get path => '/$menu/$screen';
+}
+
+
+/// ?state= 값 → 화면 상태.
+ViewState viewStateOf(String state) =>
+    state == 'empty' ? ViewState.empty : ViewState.loaded;
+
+/// 메뉴 표시 이름 (클럽 앱 IA 기준).
+const menuTitles = <String, String>{
+  'common': '공통 · 홈',
+  'ranking': '랭킹',
+  'explore': '탐색 · 가입',
+  'club_home': '내 클럽 홈',
+  'competition': '대회',
+  'club_ranking': '내부 랭킹',
+  'member': '멤버',
+  'settings': '설정',
+  'share': '공유 · 신고',
+};
+
+/// 퍼블한 화면 뷰 — 화면 하나당 한 줄.
+/// 화면 뷰를 퍼블하면 여기에 추가한다 (/publish-screen 6단계).
+final screenList = <ScreenEntry>[];
+
+/// 바텀시트 화면 뷰를 보여 주는 무대 — 회색 바탕 아래쪽에 시트를 붙인다.
+/// 뒤로 가기는 미리보기 앱에서만 연결한다 (화면 뷰 안에는 이동 코드 없음).
+class SheetStage extends StatelessWidget {
+  const SheetStage({super.key, required this.sheet});
+
+  final Widget sheet;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: FsColors.surfaceSecondary,
+      appBar: AppBar(backgroundColor: FsColors.surfaceSecondary),
+      body: Align(alignment: Alignment.bottomCenter, child: sheet),
+    );
+  }
+}
+
+/// 팝업 화면 뷰를 보여 주는 무대 — 회색 바탕 가운데에 팝업을 둔다.
+/// 취소 · 확인은 미리보기 앱에서만 뒤로 가기로 연결한다 (화면 뷰 안에는 이동 코드 없음).
+class PopupStage extends StatelessWidget {
+  const PopupStage({super.key, required this.popup});
+
+  final Widget popup;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: FsColors.surfaceSecondary,
+      appBar: AppBar(backgroundColor: FsColors.surfaceSecondary),
+      body: Center(child: popup),
+    );
+  }
+}
+
+/// 리포트 섹션 화면 뷰를 보여 주는 무대 — 흰 바탕에 세로 스크롤.
+/// 카드 · 전체보기 탭은 시안에 동작이 없어 연결하지 않는다.
+class ReportStage extends StatelessWidget {
+  const ReportStage({super.key, required this.section});
+
+  final Widget section;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: FsColors.surfacePrimary,
+      appBar: AppBar(backgroundColor: FsColors.surfacePrimary),
+      body: SingleChildScrollView(child: section),
+    );
+  }
+}

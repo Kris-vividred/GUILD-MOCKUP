@@ -1,0 +1,33 @@
+name: design_system_preview
+description: "design_system 미리보기 앱 · Flutter Web 프로토타입 (#/screens)"
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.11.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+  design_system:
+    path: ../
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  # 허브 FsTypography.family 와 같은 이름으로 패키지 폰트를 등록한다.
+  fonts:
+    - family: SpoqaHanSansNeo
+      fonts:
+        - asset: packages/design_system/fonts/SpoqaHanSansNeo-Light.otf
+          weight: 300
+        - asset: packages/design_system/fonts/SpoqaHanSansNeo-Regular.otf
+          weight: 400
+        - asset: packages/design_system/fonts/SpoqaHanSansNeo-Medium.otf
+          weight: 500
+        - asset: packages/design_system/fonts/SpoqaHanSansNeo-Bold.otf
+          weight: 700

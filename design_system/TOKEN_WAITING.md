@@ -1,0 +1,226 @@
+# 토큰 대기 목록
+
+/token-request 로 넘길 목록입니다. 시안 값에 맞는 토큰이 없어서 코드에서 임시 값을 쓰거나, 시안에서 변수 연결이 빠진 항목입니다.
+토큰이 생기면 코드의 `토큰 대기` 주석을 찾아 바꾸고, 이 표에서 줄을 지웁니다.
+
+## 바텀시트 (lib/screens/bottom_sheet/)
+
+| 화면 · 파일:줄 | 시안 값 | 지금 쓴 것 | 요청할 토큰 |
+|---|---|---|---|
+| 국가 선택 · contents/country_row.dart:30 | 국번 칸 폭 60 | 숫자 60 | Size — 국번 칸 폭 60 |
+| 국가 선택 · contents/country_row.dart:34 | 국번 색 gray/400 #87929C | FsColors.contentsSecondary (#6C7883) | Color — contents 계열 #87929C |
+| 국가 선택 · contents/country_row.dart:44 | 국가명 mid/h9 (16 · Medium · 22) | FsTypography.boldH4 (16 · Bold) | Typography — mid/h9 |
+| 국가 선택 · contents/country_row.dart:52 | 국가명 ↔ 체크 간격 17 | FsSpacing.gapContents3xl (16) | Spacing — gap 17 또는 시안을 16 으로 정리 |
+| 국가 선택 · country_select_view.dart:58 | 간격 26 | FsSpacing.gapContainerSm (20) | Spacing — gap 26 또는 시안 정리 |
+| 등급 리스트 · grade_list_view.dart:34 | 행 높이 48 | 허브 FsCheckListContent 의 rowHeight 에 숫자 48 (허브 기본값은 46) | Size — 리스트 행 높이 48 |
+| 캘린더 시트 · contents/calendar_legend.dart:26 | 범례 두 쌍 사이 간격 14 | FsSpacing.paddingContentsLg (14) | Spacing — gap 14 |
+| 캘린더 시트 · contents/calendar_legend.dart:46 | 범례 점 8 | FsSpacing.paddingContentsXs (8) — 여백 토큰을 크기에 씀 | Size — 범례 점 8 |
+| 캘린더 시트 · calendar_select_view.dart:115 | 달력 ↔ 범례 18 | FsSpacing.paddingGlobal (18) | Spacing — gap 18 |
+| 캘린더 시트 · calendar_select_view.dart:96 | 콘텐츠 위아래 30 (변수 연결 없는 숫자) | FsSpacing.paddingContainerMd (30) | 시안에 변수 연결 (924:3015 전체가 변수 미연결 옛 시안) |
+
+## 팝업 (lib/screens/popup/) — 코드에는 숫자를 넣지 않았고, 시안에서 변수 연결이 빠진 것
+
+| 화면 · 파일:줄 | 시안 값 | 지금 쓴 것 | 요청할 토큰 |
+|---|---|---|---|
+| 팝업 6종 (1483:65226 · 1194:*) · 허브 FsPopup | Text Container gap 10 (변수 없음) | 허브 FsSpacing.gapContentsXl | 시안에 gap/contents/xl 연결 |
+| PopupDefault 1483:65226 · message_popup_view.dart:8 | 빈 Contents 슬롯 높이 96 | 그리지 않음 (남은 차이) | Size — 팝업 Contents 기본 높이 96 |
+| 이용권 스크롤 1194:59454 · ticket_list_popup_view.dart:9 | 스크롤바 6×60, x 282 | 그리지 않음 (남은 차이) | Size — 스크롤바 폭 · 길이 |
+| PopupProgress 1483:65227 · 허브 FsPopupProgress | py 기본 토큰 s-40, 글자 크기 · 행간 · 자간 변수 없음 | 허브 FsSpacing.paddingScreenBottom · boldH2 · regularH8 | 시안에 의미 토큰 · 글자 스타일 연결 |
+| 팝업 버튼 (1194:* 인스턴스, 1483:65226) | padding/900 · padding/100, `padding/contents/3sx` (3xs 오타) | 허브 paddingContents3xl · paddingContents3xs | 시안 변수 이름 정리 |
+| Title + Info rows 1194:59353 · info_popup_view.dart:8 | 값 영역 gap 4 (숫자), 행간 normal | 허브 FsPopupInfoRow (regularH5 행간 20) | Spacing gap 4 연결, 행간 기준 확정 |
+
+## 리포트 (lib/screens/report/)
+
+| 화면 · 파일:줄 | 시안 값 | 지금 쓴 것 | 요청할 토큰 |
+|---|---|---|---|
+| 스코어카드 카드 · contents/screen_list_card.dart:54 | padding/card/md 16 · card/xs 12 | FsSpacing.paddingContentsXl (16) · paddingContentsMd (12) | Spacing — padding/card/md · card/xs |
+| 클럽 측정 카드 · contents/training_list_card.dart:43 | padding/card/md 16 · card/sm 14 | FsSpacing.paddingContentsXl (16) · paddingContentsLg (14) | Spacing — padding/card/md · card/sm |
+| 스코어카드 · 클럽 측정 카드 | 카드 min-h 88 | 뺌 (내용 높이) | Size — 카드 최소 높이 88 |
+| 스코어카드 점수 · screen_list_card.dart:121 / 클럽 거리 · training_list_card.dart:80 | bold/s1 (24 · Bold · 행간 1.3) | FsTypography.boldH2 (18) — 크기 차이 큼 | Typography — bold/s1 |
+| 스코어카드 인원 ↔ 홀 세로선 · screen_list_card.dart:88 | 높이 9, 선 색 변수 없음(이미지) | FsSpacing.gapContentsXl (10) · FsColors.borderTertiary | Size 9 또는 시안 정리, 선 색 변수 연결 |
+| 기록분석 카드 · record_analysis_view.dart:35 | 행 간격이 기본 토큰 s-20 에 연결 | FsSpacing.gapContainerSm (20) | 시안에 의미 토큰 연결 |
+| 라운드분석 표 · 허브 FsRoundTableRow | 행 위 여백이 기본 토큰 padding/100 에 연결 | 허브 그대로 (4) | 시안에 의미 토큰 연결 |
+
+## 리포트 4차 (lib/screens/report/ — 클럽 측정 기록 · 트레이닝 · 클럽 측정 상세)
+
+| 화면 · 파일                                                                                                                                                 | 시안 값                                                                                                                | 지금 쓴 것                                                                | 요청할 토큰                                                  |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- | ------------------------------------------------------- |
+| 빈 상태 흐림 · club_record_list_view.dart `_dimOpacity` · report_training_view.dart · report_training_recent_club.dart · club_measure_view.dart `dimOpacity` | opacity 50% (1690:43540 · 1693:47511)                                                                               | 숫자 0.5                                                                | Opacity — 빈 상태(가상 샘플) 투명도                               |
+| 클럽 정보 거리 · contents/report_club_info.dart                                                                                                               | bold/h1 (20 · Bold · 30)                                                                                            | FsTypography.boldH2 (18 · 26)                                         | Typography — bold/h1                                    |
+| 클럽 정보 거리 (빈 상태) · contents/report_club_info.dart                                                                                                        | contents/dimed #D0D7DC                                                                                              | FsColors.borderSecondary (#D0D7DC, 의미는 테두리)                           | Color — contents/dimed                                  |
+| 클럽 정보 등급 · contents/report_icons.dart `lgSize`                                                                                                          | flGrade size lg 36                                                                                                  | Md SVG 를 36 으로 키움                                                     | Icons — flaGradeLevel…Lg (S · A · B · C) · D · E 아이콘 등록 |
+| 빈 상태 안내 · contents/report_info_text.dart                                                                                                                | mid/h7 (14 · 행간 100%)                                                                                               | FsTypography.mediumH7L14 (허브 전용 스타일)                                  | Typography — mid/h7 행간 기준 확정                            |
+| 누적 연습 라벨 · report_training_recent_club.dart `_Stat`                                                                                                     | mid/h7 (행간 normal, 칸 18)                                                                                            | FsTypography.mediumH7L18                                              | 〃                                                       |
+| 누적 카드 세로선 · report_training_recent_club.dart `_dividerLength`                                                                                           | 길이 24                                                                                                               | FsSpacing.paddingContents3xl (24, 의미는 여백)                             | Size — 구분선 길이 24                                        |
+| 월 묶음 카드 간격 · club_record_list_view.dart `_MonthGroup`                                                                                                   | gap/contents/card 10                                                                                                | FsSpacing.gapContentsXl (10)                                          | Spacing — gap/contents/card                             |
+| 상세 9칸 ↔ 버튼 · club_record_detail_view.dart                                                                                                               | gap 10                                                                                                              | FsSpacing.gapContentsXl (10)                                          | 시안 변수 연결 확인                                             |
+| 상세 clubInfo 좌우 · club_record_detail_view.dart                                                                                                           | px 24 (변수 연결 없는 숫자)                                                                                                 | FsSpacing.paddingContents3xl (24)                                     | 시안에 spacing 변수 연결                                       |
+| 광고 배너 · report_training_view.dart `_adHeight`                                                                                                           | 339 × 90, 그라데이션 #FF6B00→#FF9900 · 글자 16.741px                                                                       | 이미지 한 장 (결정 7) · 높이 숫자 90                                             | 배너 이미지 규격 확정 (변수 대상 아님)                                 |
+| 샷 분포도 · contents/report_shot_dispersion.dart                                                                                                            | 가이드 251.136 × 250 · 점 r 2.27 · 점선 3.43/4.58 · 대각선 · 타원 30% · 글자 묶음 left/right 24 · top 36 · 글자 칸 12 · 18            | 숫자 (차트 스펙)                                                            | Chart — 분포도 스펙 · 투명도 토큰                                 |
+| 목표 적중률 · contents/report_target_rate.dart                                                                                                               | 캡슐 280 × 240 (띠 50 · 막대 80) · 원 230 (r 115 · 75 · 35) · 글자 위치 · #22BB5F 30% · Grey(backup)/100 · /300 · 글자 18 변수 없음 | 숫자 (차트 스펙) · borderPrimary · contentsTertiary · boldH2 / regularH3L18 | 시안에 의미 색 · 글자 스타일 연결, Chart 스펙                          |
+
+## 리포트 4차 묶음 B (lib/screens/report/ — 클럽별 통계 · 샷 데이터 내기록 · 평균기록 비교)
+
+09_tokens 에는 있지만 fs_tokens.dart 에 아직 생성되지 않은 토큰이 많다 (contents/brand · contents/brand-disabled · light/s3 · gap/contents/card · padding/card/*). fs_tokens.dart 는 고치지 않고 같은 값 · 가까운 토큰을 임시로 쓴다.
+
+| 화면 · 파일 | 시안 값 | 지금 쓴 것 | 요청할 토큰 |
+|---|---|---|---|
+| 그래프 최고 글자 · 범례 · '평균보다 +' · contents/club_stats_chart.dart `_label` · club_stats_view.dart `_LegendItem` · contents/shot_compare_row.dart | contents/brand #22BB5F | FsColors.actionPrimary | Color — contents/brand 생성 |
+| 음수 범례 · '평균보다 −' · club_stats_view.dart `_LegendItem` · contents/shot_compare_row.dart | functional/S1 #FF9D88 | FsColors.scoreEagle (의미 다름) | Color — 그래프 음수 · 평균 이하 의미 토큰 |
+| 음수 막대 · contents/club_stats_chart.dart `_ChartPainter` | functional/S2 #FFD9D0 | FsColors.scoreBirdie (의미 다름) | Color — 그래프 음수 막대 의미 토큰 |
+| 양수 막대 · contents/club_stats_chart.dart `_positiveBarAlpha` | primary green/300 #A7E4BF (Primitive 직접 연결) | actionPrimary + 투명도 숫자 0.4 (흰 바탕 위 같은 색) | Color — contents/brand-disabled 생성 또는 그래프 막대 의미 토큰, 시안에 의미 토큰 연결 |
+| 그래프 날짜 · contents/club_stats_chart.dart `_dateOpacity` | opacity 80% | 숫자 0.8 | Opacity — 그래프 축 글자 |
+| 빈 상태 흐림 · club_stats_view.dart `_dimOpacity` | opacity 50% | 숫자 0.5 | (위 묶음 A 와 같은 항목) |
+| 타일 값↔단위 · contents/statistics_card.dart · 비교 값↔단위 · contents/shot_compare_row.dart | gap/contents/valueText 1 | FsStroke.default_ (1, 의미는 선) | Spacing — gap/contents/valueText 생성 |
+| 타일 격자 간격 · club_stats_view.dart `_tiles` | gap 10 (gap/contents/card) | FsSpacing.gapContentsXl (10) | Spacing — gap/contents/card 생성 |
+| 칩 사이 · club_stats_view.dart `_chipArea` | gap/contents/sort 10 | FsSpacing.gapContentsXl (10) | Spacing — gap/contents/sort 생성 |
+| 타일 안쪽 · contents/statistics_card.dart | padding/card/xs 12 | FsSpacing.paddingContentsMd (12) | Spacing — padding/card/xs 생성 |
+| 비교 카드 위아래 · shot_compare_view.dart | padding/card/2xs 10 | FsSpacing.paddingContentsSm (10) | Spacing — padding/card/2xs 생성 |
+| VS 프로필 간격 · shot_compare_profile.dart | s-16 (Primitive 직접 연결) | FsSpacing.gapContents3xl (16) | 시안에 의미 토큰 연결 |
+| VS 글자 · shot_compare_profile.dart | light/s3 (36 · Light) | FsTypography.regularH3L18 (18 · Regular) — 크기 차이 큼 (남은 차이) | Typography — light/s3 생성 |
+| 비교 값 · contents/shot_compare_row.dart | bold/h1 (20 · Bold · 30) | FsTypography.boldH2 (18 · 26) | Typography — bold/h1 (묶음 A 와 같은 항목) |
+| 범례 제목 · club_stats_view.dart `_legend` | mid/h7 (행간 normal) | FsTypography.mediumH7L18 | Typography — mid/h7 행간 기준 확정 |
+| 표 구질 머리 · 표 값 · 단위 · shot_data_table.dart | mid/h7 · reg/h5 · reg/c3 (행간 100%) | mediumH7L14 · regularH5L16 · regularC3L13 (허브 전용 스타일) | Typography — 행간 100% 스타일 확정 |
+| 타일 높이 · contents/statistics_card.dart `_minHeight` | min-h 78 | 숫자 78 | Size — 통계 타일 최소 높이 |
+| 표 행 · 왼쪽 열 · shot_data_table.dart `_rowHeight` · `_categoryWidth` | 56 · 129 | 숫자 | Size — 표 행 높이 · 고정 열 폭 |
+| 이름 ▾ · shot_compare_profile.dart `_dropdown` | 아이콘 12 | 숫자 12 | Size — 아이콘 12 |
+| 그래프 · contents/club_stats_chart.dart | 높이 320 · 막대 24 (60~124) · 칸 54 · 점 r 3 · 선 1.4 / 2 · 점선 2/3 · 범례 막대 14 × 4 | 숫자 (차트 스펙) | Chart — 콤보 그래프 스펙 |
+
+프로필 72 · 프로필 칸 105 · VS 칸 41 은 시안 스펙 크기라 숫자로 둔다 (목록 아님).
+
+## 리포트 4차 묶음 C (lib/screens/report/ — 스코어카드 상세 · 공유하기)
+
+| 화면 · 파일 | 시안 값 | 지금 쓴 것 | 요청할 토큰 |
+|---|---|---|---|
+| 공유 카드 큰 점수 · scorecard_share_card.dart | bold/s2 (42 · Bold · 행간 1.3) | FsTypography.boldH2 (18) — 크기 차이 큼 (남은 차이) | Typography — bold/s2 생성 |
+| 공유 카드 BI 바 · scorecard_share_card.dart | gray/700 #3E454B (Primitive 직접 연결) | FsColors.badgeQ (같은 값, 의미 다름) | Color — 어두운 바탕 의미 토큰, 시안 연결 |
+| 공유 카드 BI 바 높이 · scorecard_share_card.dart | py 6 + 높이 48 고정 | 위아래 FsSpacing.paddingContentsXl (16) | Size — 바 높이 48 또는 시안 Hug 정리 |
+| 공유 카드 그림자 · scorecard_share_card.dart | 0 0 20 10 #162B4F 2% (raw) | 그리지 않음 (남은 차이) | Elevation — 카드 그림자 |
+| 상세 Top 간격 · scorecard_detail_header.dart | s-18 (Primitive 직접 연결) | FsSpacing.paddingGlobal (18) | 시안에 의미 토큰 연결 |
+| 상세 메타 세로선 · scorecard_detail_header.dart | 높이 9 · 선 0.5 #ADB9C2 (이미지) | gapContentsXl (10) · FsStroke.thin · borderTertiary | Size 9, 선 색 변수 연결 (묶음 리포트와 같은 항목) |
+| 상세 매장 줄 · scorecard_detail_header.dart | 높이 48 고정 | 위아래 paddingContentsLg (14) | Size 48 또는 시안 Hug 정리 |
+| 카드 사이 · 범례 위 · scorecard_detail_view.dart `_cards` | gap 24 (Main Frame) | FsSpacing.paddingContents3xl (24) | Spacing — gap 24 생성 또는 연결 확인 |
+| 랭킹 상자 · scorecard_detail_ranking.dart `_boxHeight` | h · max-h 360 | 숫자 360 | Size — 랭킹 상자 높이 |
+| 라운드분석 안내 문구 · scorecard_detail_view.dart | #ADB9C2 · 16 raw (변수 없음), 슬롯 높이 120 | contentsTertiary · regularH5 · 위아래 paddingScreenBottom (40) | 시안에 contents/tertiary · reg/h5 연결, Size 120 |
+| 미니맵 · scorecard_detail_hole.dart `_miniMapHeight` | 높이 248 | 숫자 248 | Size — 미니맵 높이 |
+| 홀 정보 줄 · scorecard_detail_hole.dart | padding s-12 (Primitive) · 결과 contents/brand | paddingContentsMd (12) · actionPrimary | 시안 의미 토큰 연결 · contents/brand 생성 (묶음 B 와 같은 항목) |
+
+아이콘 16(titleBack · titleForward) · 프로필 원 36 은 스펙 크기라 숫자로 둔다.
+
+## 리포트 4차 공유하기 편집형 (lib/screens/report/ — scorecard_share_edit_*)
+
+카드는 360 기준으로 그린 뒤 칸 폭(339)에 맞게 줄인다 — 아래 값은 360 기준 (시안 값 ÷ 0.9417).
+
+| 화면 · 파일 | 시안 값 | 지금 쓴 것 | 요청할 토큰 |
+|---|---|---|---|
+| 고른 칸 테두리 · 띠 바탕 · 합계 글자 · contents/share_background_item.dart · contents/share_layout_thumb.dart · scorecard_share_edit_card_b.dart | border/brand · contents/brand #22BB5F | FsColors.actionPrimary (같은 값) | Color — border/brand · contents/brand 생성 (묶음 B · C 와 같은 항목) |
+| 카드 A 아래 상자 · scorecard_share_edit_card_a.dart `_boxAlpha` | transparent/reportcard01 #101214 40% | contentsPrimary + 투명도 0.4 | Color — transparent/reportcard01 생성 |
+| 카드 dim · scorecard_share_edit_card.dart `ShareEditCardDim` | raw rgba — A #0D1322 0 → 14% → 50% (23.6% · 51.9% · 100%), B #0D1322 0 → 검정 90% (30.3% · 100%) | contentsPrimary + 투명도 (숫자 stop · alpha) | Color/Gradient — 카드 dim 그라데이션 토큰 + 시안 연결 |
+| 카드 큰 점수 · scorecard_share_edit_card_a.dart · _b.dart | bold/s2 (42 · 행간 1.3) | FsTypography.boldH2 (18) — 크기 차이 큼 (남은 차이) | Typography — bold/s2 생성 (묶음 C 와 같은 항목) |
+| 카드 B 띠 숫자 · scorecard_share_edit_card_b.dart `_holeText` | Medium 10 · 행간 normal (변수 없음) | FsTypography.regularC3L13 (Regular 10) | Typography — medium/c 10 생성 + 시안 연결 |
+| 카드 B 띠 칸 · scorecard_share_edit_card_b.dart `_cellWidth` · `_cellGap` · `_totalSize` | 칸 폭 14 · 칸 사이 3 · 합계 동그라미 20 (변수 없음) | 숫자 14 · 3 · 20 | Size · Spacing — 띠 칸 · 동그라미 |
+| 카드 A 상자 위치 · scorecard_share_edit_card_a.dart | 절대 좌표 left 9.42 · top 247.66 (339 기준, 변수 없음) | 좌우 paddingContentsSm (10) · 아래 paddingContentsLg (14) | 시안 오토 레이아웃 정리 + 여백 토큰 연결 |
+| 카드 B 점수 · 이름 위치 · scorecard_share_edit_card_b.dart | 절대 좌표 left 22.6 · top 271.27 · 244.83 (변수 없음) | 좌우 paddingContents3xl (24) · 띠 위 gapContents2xl (12) | 시안 오토 레이아웃 정리 + 여백 토큰 연결 |
+| 카드 로고 · scorecard_share_edit_card.dart `ShareEditCardHeader` | bi/logo 122 × 12 (360 기준) | 기존 biLogo.svg 132 × 16 (여백 포함, 글자 모양 같음) | Size — 로고 크기, 로고 에셋 한 벌로 정리 |
+| 배경 칸 · contents/share_background_item.dart `_itemSize` | 칸 폭 · 원 60, 바탕 Grey/50 (원시 색) | 숫자 60 · surfaceSecondary (같은 값) | Size — 60, 시안 의미 색 연결 |
+| 배경 아이콘 색 · assets/fs/share/*.svg | Key(backup) p1 · p2 · p3 · Grey(backup) b2 (원시 색) | SVG 원본 색 그대로 | 아이콘 색 의미 토큰 + 허브 아이콘 등록 (아래 허브 요청) |
+| 레이아웃 썸네일 · contents/share_layout_thumb.dart `_thumbSize` | 90 | 숫자 90 | Size — 썸네일 90 |
+| 썸네일 사이 · scorecard_share_edit_view.dart | gap/contents/card 10 | FsSpacing.gapContentsXl (10) | Spacing — gap/contents/card 생성 (clubDataCard 와 같은 항목) |
+| 고른 썸네일 덮개 · contents/share_layout_thumb.dart | 흰색 60% + #ECEFF1 0.5 (변수 미연결, B 칸만) | 그리지 않음 (남은 차이 — 의도 확인 필요) | 디자인 확인 후 Color 토큰 연결 |
+| 화면 프레임 폭 · 1738:10889 · 1738:11491 | 375 (기준 360) | 360 기준으로 그림 | 시안 프레임 360 으로 정리 |
+
+## 허브 요청 (공유하기 편집형)
+
+| 항목 | 내용 | 지금 |
+|---|---|---|
+| 아이콘 4종 | 캐릭터 (1738:11282, 아이콘 인스턴스가 아닌 프레임 `_1`) · 코스 (1738:11298 `main/30, course`) · 카메라 32 (1738:11395) · 앨범 (1738:11437) — 허브 Icons 에 없음 | 시안 SVG 를 assets/fs/share/share{Character · Course · Camera · Album}.svg 로 임시 이름 등록. 허브 이름이 정해지면 바꾼다 |
+| 카드 레이아웃 C–F | 썸네일(1738:12569 · 12573 · 12577 · 12581)만 있고 카드 시안 없음 — 시안 대기 | 고르면 카드는 A 로 그림 (사용자 결정 1) |
+| 코스 배경 사진 | 시안 없음 — 시안 대기 | courseImage null → 빈 바탕 (surfaceSecondary) |
+| 선택 칸 컴포넌트화 | 배경 아이콘 칸 (원 60 + 라벨, 선택 테두리) · 레이아웃 썸네일 (90, 선택 테두리) — 다른 화면에서도 쓰면 라이브러리 컴포넌트로 | 화면 부분으로 둠 (contents/share_background_item.dart · share_layout_thumb.dart) |
+
+## 리포트 4차 묶음 D (lib/screens/report/ — 리포트 스크린 탭 · 스코어카드 목록 · 기록 분석)
+
+| 화면 · 파일 | 시안 값 | 지금 쓴 것 | 요청할 토큰 |
+|---|---|---|---|
+| 핸디 숫자 · report_screen_handi.dart / 베스트 점수 · contents/best_score_card.dart | bold/s2 (42 · Bold · 행간 1.3) | FsTypography.boldH2 (18) — 크기 차이 큼 | Typography — bold/s2 |
+| 베스트 '타' · contents/best_score_card.dart | light/s3 (36 · Light) | FsTypography.regularH3L18 | Typography — light/s3 |
+| 평균 값 · contents/record_analysis_title.dart | bold/h1 (20 · 30) | FsTypography.boldH2 (18) | Typography — bold/h1 (4차 대기와 같음) |
+| 목록 이름 · 단위 · contents/record_count_row.dart / 기록 단위 · report_screen_handi.dart | reg/h5 (16 · 행간 100%) | FsTypography.regularH5 (행간 20) | Typography — reg/h5 행간 기준 확정 |
+| 평균 라벨 · 그림 위 라벨 · 베스트 날짜 | mid/h7 (행간 100%) | FsTypography.mediumH7L14 (허브 전용) | Typography — mid/h7 행간 기준 확정 |
+| 레이더 알약 글자 · contents/report_radar_chart.dart | bold/c2 · reg/c3 (10 · 행간 100%) | boldC2L13 · regularC3L13 | Typography — c2 · c3 행간 기준 확정 |
+| 값 ↔ 단위 · contents/record_count_row.dart | gap/contents/valueText 1 | FsStroke.default_ (1) | Spacing — gap/contents/valueText |
+| 칩 간격 · 타일 · 카드 간격 (기록 분석 · 스코어카드 목록 · 스크린 탭) | gap/contents/sort 10 · gap/contents/card 10 | FsSpacing.gapContentsXl (10) | Spacing — gap/contents/sort · card |
+| 베스트 카드 여백 · contents/best_score_card.dart | padding/card/xl 20 · card/lg 18 | paddingContents2xl (20) · paddingGlobal (18) | Spacing — padding/card/xl · lg |
+| 최고 기록 카드 · report_screen_handi.dart | padding/card/lg 18 | FsSpacing.paddingGlobal (18) | Spacing — padding/card/lg |
+| 그래프 제목 ↔ 그래프 · record_analysis_detail_view.dart | 기본 토큰 s-40 | FsSpacing.paddingContainerLastBottom (40) | 시안에 의미 토큰 연결 |
+| 최고 기록 세로선 · report_screen_handi.dart | 길이 24 | FsSpacing.paddingContents3xl (24) | Size — 구분선 길이 24 (4차 대기와 같음) |
+| 베스트 카드 테두리 · contents/best_score_card.dart | border/brand #22BB5F | FsColors.actionPrimary | Color — border/brand |
+| 빈 상태 핸디 숫자 · report_screen_handi.dart | contents/dimed #D0D7DC | FsColors.borderSecondary | Color — contents/dimed (4차 대기와 같음) |
+| 추이 면적 · contents/record_trend_chart.dart / 퍼트 3번째 조각 · contents/record_detail_section.dart | primary green/300 #A7E4BF | FsColors.actionPrimaryDisabled (#D3F1DF) | Color — 차트 초록 단계 |
+| 스코어 분포 '보기' 조각 · contents/record_detail_section.dart | #B4F6FF (변수 없음) | FsColors.scoreDown (#8CD6FF) — 더블보기와 같은 색이 됨 | Color — 스코어 보기 색 |
+| 레이더 알약 · contents/report_radar_chart.dart | #1FA856 (변수 없음) | FsColors.actionPrimary | Color — 또는 시안을 brand 로 정리 |
+| 레이더 내 면적 · contents/report_radar_chart.dart | #22BB5F 30% | actionPrimary + 투명도 0.3 | Opacity — 차트 면적 투명도 |
+| 빈 상태 흐림 · report_screen_view.dart · report_screen_handi.dart · scorecard_history_view.dart · scorecard_list_view.dart `dimOpacity` | opacity 50% | 숫자 0.5 | Opacity — 빈 상태 투명도 (4차 대기와 같음) |
+| 차트 스펙 — contents/record_trend_chart.dart · record_half_donut.dart · record_launch_fan.dart · report_radar_chart.dart · record_course_map.dart | 그래프 180 · 점 9 · 선 2 · 점 간격 742/9 · 반원 339×140 (r 130 · 64.5) · 공 24×35 · 부채꼴 r 150 · 38° · 레이더 r 90 · 알약 20 · 범례 점 8 · 그림 339×204 · 339×180 · 글자 자리 | 숫자 (차트 스펙) | Chart — 스펙 확정 |
+| 카드 크기 · contents/best_score_card.dart · contents/record_count_row.dart | 베스트 카드 184 × 188 이상 · 목록 폭 260 · 점 12 | 숫자 (컴포넌트 스펙) | Size — 시안 로컬 컴포넌트 스펙 |
+| 핸디 캐릭터 · report_screen_handi.dart | img 110 × 100, 사진 157.4 · -2.43° | 숫자 (이미지 배치) | 이미지 규격 확정 (변수 대상 아님) |
+| 핸디 숫자 줄 높이 · report_screen_handi.dart `_handiLineHeight` | bold/s2 42 × 행간 1.3 (54.6) | 숫자 (글자 boldH2 임시라 줄 높이만 스펙 고정) | Typography — bold/s2 생기면 SizedBox 제거 |
+| 비교 행 글자 칸 · contents/shot_compare_row.dart `_nameBoxHeight` · `_diffBoxHeight` | 시안 글자 레이어 고정 높이 19 · 13 (줄 높이 20 · 18 보다 작음 → 행 76) | 숫자 (시안 레이어 크기) | 시안 정리 — 글자 칸을 hug 로 바꾸면 제거 |
+
+## calendar (lib/components/calendar/ · lib/components/picker/) — 값이 같은 기존 토큰을 임시로 쓰고 `토큰 대기` 주석을 단 것
+
+| 컴포넌트 · 파일 | 시안 값 | 지금 쓴 것 | 요청할 토큰 |
+|---|---|---|---|
+| FsCalendarNumber · fs_calendar_number.dart `_brand` | contents/brand #22BB5F (Selected 원 · Today 글자) | FsColors.actionPrimary (#22BB5F) | Color — contents/brand 를 fs_tokens.dart 에 생성 (09_tokens 에는 있음) |
+| FsCalendarNumber · fs_calendar_number.dart `dot1Color` | functional/s1 #FF9D88 (매장 휴업일 점) | FsColors.scoreEagle — 의미가 다른 토큰 | Color — 휴무 점 의미 토큰 (예: calendar/rest-store) |
+| FsCalendarNumber · fs_calendar_number.dart `dot2Color` | functional/s4 #8CD6FF (프로 휴무일 점) | FsColors.scoreDown — 의미가 다른 토큰 | Color — 휴무 점 의미 토큰 (예: calendar/rest-pro) |
+| FsCalendarNumber · fs_calendar_number.dart `_dotSize` · `_restTop` | Rest 점 6 · top 35 | 숫자 6 · 35 | Size — 휴무 점 지름 · 위치 |
+| FsPickerMonth · fs_picker_month.dart `_arrow` | 갈 수 없는 화살표 gray/100 #ECEFF1 (contents/muted) | FsColors.borderPrimary (#ECEFF1, 의미는 테두리) | Color — contents/muted 를 fs_tokens.dart 에 생성 |
+| FsPickerMonth · fs_picker_month.dart `_arrowSize` | arrow/calendar 16 | 숫자 16 | Size — 아이콘 16 |
+| FsCalendar · fs_calendar.dart (헤더 ↔ 요일) | Calendar/Booking pt 20 (변수 연결 없음) | FsSpacing.gapContainerSm (20) | 시안에 spacing 변수 연결 |
+| (다음 작업) History · 범례 | contents/muted-alt #F6F8F9 · 범례 점 8 · 범례 gap 14 · History 겹침 -8 · venue 아이콘 12 | 아직 안 씀 | Color contents/muted-alt 생성 · Size · Spacing |
+
+셀 42 × 42 (calendarNumber) · 42 × 78 (calendarDayBooking) 은 라이브러리 스펙 크기라 숫자로 둔다 (목록 아님).
+
+## indicator (lib/components/indicator/)
+
+| 컴포넌트 · 파일 | 시안 값 | 지금 쓴 것 | 요청할 토큰 |
+|---|---|---|---|
+| FsCarouselDot · fs_carousel_dot.dart `_brand` | ActiveGreen contents/brand #22BB5F | FsColors.actionPrimary | Color — contents/brand 생성 |
+| FsCarouselDot · fs_carousel_dot.dart `_dimed` | DefaultNor · More contents/dimed #D0D7DC (라이브러리는 HEX 고정) | FsColors.borderSecondary (의미는 테두리) | Color — contents/dimed 생성 + 라이브러리 변수 연결 |
+| FsCarouselDot · fs_carousel_dot.dart `_dimOpacity` | DefaultDim 흰색 30% | contentsWhite + 투명도 0.3 | Color/Opacity — 흰 점 30% |
+| FsCarouselDot · fs_carousel_dot.dart `_moreSize` | DefaultMore 지름 4 | 숫자 4 | Size — 점 4 |
+
+점 6 · 그룹 54(5칸)는 라이브러리 스펙 크기라 숫자로 둔다.
+
+## thumbnailReport (lib/components/scorecard/fs_thumbnail_report.dart)
+
+| 위치 | 시안 값 | 지금 쓴 것 | 요청할 토큰 |
+|---|---|---|---|
+| 덮개 `_dimOpacity` | transparent/thumbnail-dim #10121433 | FsColors.contentsPrimary + 투명도 0.2 | Color — transparent/thumbnail-dim 생성 |
+| 글자 여백 | padding/card/sm 14 | FsSpacing.paddingContentsLg (14) | Spacing — padding/card/sm 생성 |
+| 자리표시 `_placeholderSize` | ios_1024 72 | 숫자 72 | Size — 썸네일 자리표시 72 |
+| 글자 그림자 | text-shadow 0 3.19 3.19 #0000004D | 뺌 (남은 차이) | Shadow — 글자 그림자 토큰 |
+
+126 × 126 은 라이브러리 스펙 크기라 숫자로 둔다.
+
+## clubDataCard (lib/components/scorecard/fs_club_data_card.dart)
+
+| 위치 | 시안 값 | 지금 쓴 것 | 요청할 토큰 |
+|---|---|---|---|
+| 값 색 `_brand` | contents/brand #22BB5F | FsColors.actionPrimary | Color — contents/brand 생성 |
+| 제목 ↔ 값 | gap/contents/card 10 | FsSpacing.gapContentsXl (10) | Spacing — gap/contents/card 생성 |
+| 위아래 여백 | padding/card/xl 20 | FsSpacing.paddingContents2xl (20) | Spacing — padding/card/xl 생성 |
+| 글자 칸 `_titleBox` · `_dataBox` | 높이 16 · 18 | 숫자 16 · 18 | Size — 또는 시안에서 글자 칸 hug 로 정리 |
+
+108 × 108 은 라이브러리 스펙 크기라 숫자로 둔다.
+
+## rankingListSingle (lib/components/scorecard/fs_ranking_list_single.dart)
+
+| 위치 | 시안 값 | 지금 쓴 것 | 요청할 토큰 |
+|---|---|---|---|
+| "me" 줄 글자색 `_brand` | #22BB5F (인스턴스 덮어쓰기, 변수 연결 없음) | FsColors.actionPrimary | Color — contents/brand 생성 + 시안 변수 연결 |
+| 순위 칸 `_rankWidth` | 폭 28 | 숫자 28 | Size — 순위 칸 폭 |
+| 닉네임 `_nicknameMaxWidth` | max-w 150 | 숫자 150 | Size — 닉네임 최대 폭 |
+| 행운 아이콘 `_iconSize` | 16 | 숫자 16 | Size — 아이콘 16 |
+| separatorDot `_dotSize` | 2 | 숫자 2 | Size — 구분 점 2 |

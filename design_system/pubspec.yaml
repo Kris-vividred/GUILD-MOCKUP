@@ -1,0 +1,53 @@
+name: design_system
+description: "2027 Friends Screen Library 퍼블 패키지 — 토큰 · Fs 컴포넌트 · 화면 뷰 (design-publish 규칙)"
+publish_to: 'none'
+version: 0.1.0
+
+environment:
+  sdk: ^3.11.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # 허브와 같게 flutter_svg 하나만 더한다 (03 folder-rules 8장)
+  flutter_svg: ^2.0.10
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  assets:
+    - assets/fs/appbar/
+    - assets/fs/arrow/
+    - assets/fs/icons/
+    - assets/fs/nav/
+    - assets/fs/scorecard/
+    - assets/fs/toggle/
+    - assets/fs/venue/
+    - assets/fs/row/
+    - assets/fs/thumbnail/
+    - assets/fs/profile/
+    - assets/fs/share/
+    - assets/images/popup/
+    - assets/images/img/
+    - assets/images/logo/
+    - assets/images/illust/
+    - assets/images/bg/
+    # 허브 FsContainer 가 'assets/icons/container/refresh_24.svg' 를 그대로 찾는다 (앱과 같은 경로)
+    - assets/icons/container/
+
+  # 허브 FsTypography.family = 'SpoqaHanSansNeo'. 앱 · 미리보기도 같은 family 로
+  # packages/design_system/fonts/… 를 등록한다 (패키지 폰트 공유 방식이라 lib/fonts 에 둔다).
+  fonts:
+    - family: SpoqaHanSansNeo
+      fonts:
+        - asset: lib/fonts/SpoqaHanSansNeo-Light.otf
+          weight: 300
+        - asset: lib/fonts/SpoqaHanSansNeo-Regular.otf
+          weight: 400
+        - asset: lib/fonts/SpoqaHanSansNeo-Medium.otf
+          weight: 500
+        - asset: lib/fonts/SpoqaHanSansNeo-Bold.otf
+          weight: 700

@@ -1,0 +1,45 @@
+/// design_system 배럴 — 한 줄 import 로 토큰 · 컴포넌트 · 화면 뷰를 쓴다.
+library;
+
+export 'assets.dart';
+export 'theme/fs_tokens.dart';
+export 'components/app_bar/fs_app_bar.dart';
+export 'components/bottom_sheet/fs_bottom_sheet.dart';
+export 'components/bottom_sheet/fs_bottom_sheet_header.dart';
+export 'components/bottom_sheet/fs_button_combination.dart';
+export 'components/bottom_sheet/contents/fs_check_list_content.dart';
+export 'components/bottom_sheet/contents/fs_info_text_content.dart';
+export 'components/button/fs_button.dart';
+export 'components/calendar/fs_calendar.dart';
+export 'components/calendar/fs_calendar_day_booking.dart';
+export 'components/calendar/fs_calendar_number.dart';
+export 'components/checkbox/fs_checkbox.dart';
+export 'components/chips/fs_chips.dart';
+export 'components/content/fs_container.dart';
+export 'components/divider/fs_divider.dart';
+export 'components/indicator/fs_carousel_dot.dart';
+export 'components/indicator/fs_indicator.dart';
+export 'components/label/fs_label.dart';
+export 'components/navigation/fs_bottom_navigation.dart';
+export 'components/picker/fs_picker_month.dart';
+export 'components/popup/fs_popup.dart';
+export 'components/popup/fs_popup_contents.dart';
+export 'components/popup/fs_popup_progress.dart';
+export 'components/scorecard/fs_club_data_card.dart';
+export 'components/scorecard/fs_ranking_list_single.dart';
+export 'components/scorecard/fs_report_table.dart';
+export 'components/scorecard/fs_scorecard.dart';
+export 'components/scorecard/fs_thumbnail_report.dart';
+export 'components/tab/fs_tab.dart';
+export 'components/textfield/fs_textfield.dart';
+export 'components/toast/fs_toast.dart';
+export 'components/toggle/fs_toggle.dart';
+
+// 화면 뷰 — 공용
+export 'screens/view_state.dart';
+
+// 화면 뷰 — bottom_sheet
+
+// 화면 뷰 — popup
+
+// 화면 뷰 — report
