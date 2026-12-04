@@ -47,6 +47,12 @@ class FsAssets {
   /// 도움말 ⓘ 16 — 허브 Icons help.svg (리포트 '나의 핸디' 옆)
   static const help = '$_fs/icons/help.svg';
 
+  /// 빈 알림 벨 28 — 시안 icon/bell-thin (iconmonstr, 허브 Icons 없음 · 결정 필요)
+  static const bellThin = '$_fs/icons/bellThin.svg';
+
+  /// 받는 알림 체크 14 — 시안 icon/check-mark-thin (iconmonstr, 허브 Icons 없음 · 결정 필요)
+  static const checkMarkThin = '$_fs/icons/checkMarkThin.svg';
+
   // scorecard
   static const filledDown = '$_fs/scorecard/filledDown.svg';
   static const me = '$_fs/scorecard/me.svg';

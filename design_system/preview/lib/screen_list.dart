@@ -83,11 +83,79 @@ final screenList = <ScreenEntry>[
         child: CommonHomeView(
           data: state == 'no_club' ? CommonSamples.noClub : CommonSamples.home,
           onBackTap: () => Navigator.of(context).maybePop(),
+          onAlarmTap: () =>
+              Navigator.of(context).pushNamed('/common/notification_list'),
         ),
       ),
     ),
   ),
+  ScreenEntry(
+    number: 'B3',
+    name: '알림 목록',
+    menu: 'common',
+    screen: 'notification_list',
+    viewName: 'NotificationListView',
+    nodeId: '18:2262',
+    states: const ['default', 'empty'],
+    golden:
+        'test/golden/screens/common/goldens/notification_list_view_default.png',
+    builder: (context, state) => _stage(
+      context,
+      NotificationListView(
+        data: state == 'empty'
+            ? CommonSamples.notificationListEmpty
+            : CommonSamples.notificationList,
+        viewState: viewStateOf(state),
+        onBackTap: () => Navigator.of(context).maybePop(),
+        onSettingTap: () =>
+            Navigator.of(context).pushNamed('/common/notification_setting'),
+      ),
+    ),
+  ),
+  ScreenEntry(
+    number: 'B3-1',
+    name: '알림 설정',
+    menu: 'common',
+    screen: 'notification_setting',
+    viewName: 'NotificationSettingView',
+    nodeId: '18:2311',
+    states: const ['default'],
+    golden:
+        'test/golden/screens/common/goldens/notification_setting_view_default.png',
+    builder: (context, _) => _stage(
+      context,
+      NotificationSettingView(
+        data: CommonSamples.notificationSetting,
+        onBackTap: () => Navigator.of(context).maybePop(),
+      ),
+    ),
+  ),
+  ScreenEntry(
+    number: 'B4',
+    name: '내 클럽 빈 상태',
+    menu: 'common',
+    screen: 'my_club_empty',
+    viewName: 'MyClubEmptyView',
+    nodeId: '18:2352',
+    states: const ['default', 'waiting'],
+    golden: 'test/golden/screens/common/goldens/my_club_empty_view_default.png',
+    builder: (context, state) => _stage(
+      context,
+      MyClubEmptyView(
+        data: state == 'waiting'
+            ? CommonSamples.myClubWaiting
+            : CommonSamples.myClubEmpty,
+        onBackTap: () => Navigator.of(context).maybePop(),
+        onAlarmTap: () =>
+            Navigator.of(context).pushNamed('/common/notification_list'),
+      ),
+    ),
+  ),
 ];
+
+/// 화면 뷰를 상태바 아래에 놓는 무대 (하단 inset 은 화면 뷰 규칙대로 비움).
+Widget _stage(BuildContext context, Widget view) =>
+    Scaffold(body: SafeArea(bottom: false, child: view));
 
 /// 바텀시트 화면 뷰를 보여 주는 무대 — 회색 바탕 아래쪽에 시트를 붙인다.
 /// 뒤로 가기는 미리보기 앱에서만 연결한다 (화면 뷰 안에는 이동 코드 없음).

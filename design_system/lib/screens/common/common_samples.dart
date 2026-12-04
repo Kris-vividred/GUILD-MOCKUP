@@ -1,5 +1,8 @@
 import 'common_home_view.dart';
 import 'contents/common_home_cards.dart';
+import 'my_club_empty_view.dart';
+import 'notification_list_view.dart';
+import 'notification_setting_view.dart';
 
 /// 공통 · 홈 시안 예시 값 — Wireframe 18:2035 · 18:2131 · 41:729 그대로.
 class CommonSamples {
@@ -100,6 +103,98 @@ class CommonSamples {
     nearbyTitleText: '주변 아지트 대회',
     nearbyRegionText: '경남',
     competitionList: [],
+    tabTextList: ['클럽', '랭킹', '발견', 'MY 클럽'],
+  );
+
+  /// B3_알림 목록 (18:2262 · 빈 상태 18:2241)
+  static const notificationList = NotificationListViewData(
+    titleText: '알림',
+    readAllText: '모두 읽음',
+    filterList: ['전체', '강남 버디클럽', '판교 이글스'],
+    sectionList: [
+      NotificationSectionData(
+        headerText: '이번 주',
+        notificationList: [
+          NotificationData(
+            clubName: '강남 버디클럽',
+            titleText: '대회 결과가 확정됐어요',
+            subText: '11월 주중 번개',
+            timeText: '어제',
+            isUnread: true,
+          ),
+          NotificationData(
+            clubName: '강남 버디클럽',
+            titleText: '주간 랭킹이 확정됐어요',
+            subText: '11월 1주차 강남 버디클럽 주간 랭킹을 확인해 보세요.',
+            timeText: '월요일',
+            isUnread: true,
+          ),
+          NotificationData(
+            clubName: '강남 버디클럽',
+            titleText: '강남 버디클럽 새 공지',
+            subText: '11월 월례회 안내',
+            timeText: '금요일',
+          ),
+        ],
+      ),
+      NotificationSectionData(
+        headerText: '지난 알림',
+        notificationList: [
+          NotificationData(
+            clubName: '강남 버디클럽',
+            titleText: '새 대회가 개설됐어요',
+            subText: '가을 정기전',
+            timeText: '10/31',
+          ),
+        ],
+      ),
+    ],
+    emptyText: '아직 알림이 없어요',
+  );
+
+  /// 빈 상태 시안은 칩이 '전체 · 강남 버디클럽' 둘
+  static const notificationListEmpty = NotificationListViewData(
+    titleText: '알림',
+    readAllText: '모두 읽음',
+    filterList: ['전체', '강남 버디클럽'],
+    sectionList: [],
+    emptyText: '아직 알림이 없어요',
+  );
+
+  /// B3-1_알림 설정 (18:2311)
+  static const notificationSetting = NotificationSettingViewData(
+    titleText: '알림 설정',
+    switchTitleText: '클럽 알림 받기',
+    switchDescriptionText: '모든 클럽 소식을 알림 목록으로 받아요',
+    isAlarmOn: true,
+    receiveTitleText: '받는 알림',
+    receiveList: [
+      '가입 신청이 왔을 때 (운영진 이상)',
+      '내 가입 신청이 승인·거절됐을 때',
+      '새 공지',
+      '대회가 개설됐을 때 · 마감이 다가올 때 · 결과가 확정됐을 때',
+      '주간·월간 랭킹 확정 · 전국 순위가 바뀌었을 때',
+      '마스터 변경·해산·강퇴',
+    ],
+    noteText: '지금은 모든 알림을 한 번에만 켜고 끌 수 있어요.',
+  );
+
+  /// B4_내 클럽 빈 상태 (18:2352)
+  static const myClubEmpty = MyClubEmptyViewData(
+    titleText: '내 클럽',
+    emptyTitleText: '아직 소속 클럽이 없어요',
+    emptyDescriptionText: '클럽에 가입하면 공지·대회·클럽 내 순위를 여기서 볼 수 있어요.',
+    exploreText: '클럽 둘러보기',
+    tabTextList: ['클럽', '랭킹', '발견', 'MY 클럽'],
+  );
+
+  /// B4-W_내 클럽 빈 상태 (가입 신청 대기) (41:694)
+  static const myClubWaiting = MyClubEmptyViewData(
+    titleText: '내 클럽',
+    emptyTitleText: '아직 소속 클럽이 없어요',
+    emptyDescriptionText: '클럽에 가입하면 공지·대회·클럽 내 순위를 여기서 볼 수 있어요.',
+    waitingText: '판교 이글스 · 승인 대기 중',
+    exploreText: '클럽 둘러보기',
     tabTextList: ['클럽', '랭킹', '발견', 'MY 클럽'],
   );
 }

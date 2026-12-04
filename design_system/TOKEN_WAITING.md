@@ -234,3 +234,8 @@
 | H1 · contents/club_bottom_navigation.dart | 뒤로 원 50 · 탭 바 58 · 탭 폭 56 · 아이콘 24 | 숫자 | Size — 클럽 앱 하단 탭 (허브 Bottom Navigation 변형 결정 필요) |
 | H1 · contents/common_home_cards.dart | 엠블럼 48 · 40, 시상대 카드 폭 110, 순위 원 20, 자리 표시 16 | 숫자 | Size — 엠블럼 · 카드 폭 |
 | H1 · contents/club_bottom_navigation.dart | 탭 라벨 bold/c2 행간 100% (높이 11) | FsTypography.boldC2L13 (행간 13) | Typography — bold/c2 행간 100% |
+| B3 · notification_list_view.dart | 안 읽음 점 gray/800 | FsRawColors.grey800 | Color — 안 읽음 표시 Semantic |
+| B3 · notification_list_view.dart | 안 읽음 행 바탕 gray/100 | FsColors.contentsMuted | 시안을 Semantic(action/secondary-alt 등)으로 정리 |
+| B3 · B3-1 · 빈 벨 · 체크 아이콘 | iconmonstr bell-thin 28 · check-mark-thin 14 | assets/fs/icons/bellThin.svg · checkMarkThin.svg | 허브 Icons 등록 또는 허브 아이콘으로 교체 (결정 필요) |
+| B3 · 알림 행 첫 줄 | 클럽명 칸 폭 65 고정(두 줄로 꺾임) | 한 줄 Wrap | 시안 의도 확인 (결정 필요) |
+| B3-1 · 받는 알림 4번째 줄 | 375 폭에서 한 줄 | 360 폭에서 두 줄 | 화면 폭 360 기준 차이 (남은 차이) |
