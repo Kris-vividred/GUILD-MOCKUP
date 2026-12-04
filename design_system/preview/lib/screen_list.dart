@@ -612,6 +612,9 @@ final screenList = <ScreenEntry>[
             ),
           ),
         ),
+        onTabTap: (i) {
+          if (i == 2) _replace(context, '/competition/competition_list');
+        },
         onNavBackTap: () => Navigator.of(context).maybePop(),
       ),
     ),
@@ -703,6 +706,45 @@ final screenList = <ScreenEntry>[
         data: ClubSamples.noticeDelete,
         onCancelTap: () => Navigator.of(context).maybePop(),
         onConfirmTap: () => Navigator.of(context).maybePop(),
+      ),
+    ),
+  ),
+  ScreenEntry(
+    number: 'D1',
+    name: '대회 목록',
+    menu: 'competition',
+    screen: 'competition_list',
+    viewName: 'CompetitionListView',
+    nodeId: '19:749',
+    states: const ['ongoing', 'ended'],
+    golden:
+        'test/golden/screens/competition/goldens/competition_list_view_ongoing.png',
+    builder: (context, state) => _stage(
+      context,
+      CompetitionListView(
+        data: state == 'ended'
+            ? CompetitionSamples.listEnded
+            : CompetitionSamples.listOngoing,
+        onBackTap: () => Navigator.of(context).maybePop(),
+        onAlarmTap: () =>
+            Navigator.of(context).pushNamed('/common/notification_list'),
+        onClubSwitchTap: () => _showSheet(
+          context,
+          (sheetContext) => ClubSwitchSheet(
+            data: ClubSamples.clubSwitch,
+            onCloseTap: () => Navigator.of(sheetContext).pop(),
+            onClubTap: (_) => Navigator.of(sheetContext).pop(),
+          ),
+        ),
+        onTabTap: (i) {
+          if (i == 0) _replace(context, '/club_home/club_home');
+        },
+        onFilterTap: (i) => _replace(
+          context,
+          i == 2
+              ? '/competition/competition_list?state=ended'
+              : '/competition/competition_list',
+        ),
       ),
     ),
   ),
