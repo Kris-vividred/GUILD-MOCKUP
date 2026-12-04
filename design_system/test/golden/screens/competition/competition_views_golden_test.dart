@@ -19,6 +19,18 @@ void main() {
       1005,
       const CompetitionListView(data: CompetitionSamples.listEnded),
     ),
+    (
+      'competition_detail_view_default',
+      '19:408',
+      858,
+      const CompetitionDetailView(data: CompetitionSamples.detail),
+    ),
+    (
+      'competition_result_view_default',
+      '19:486',
+      858,
+      const CompetitionResultView(data: CompetitionSamples.result),
+    ),
   ];
   for (final (name, node, frameHeight, view) in cases) {
     testWidgets('$name — $node', (tester) async {

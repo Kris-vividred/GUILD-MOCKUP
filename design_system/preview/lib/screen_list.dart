@@ -745,6 +745,47 @@ final screenList = <ScreenEntry>[
               ? '/competition/competition_list?state=ended'
               : '/competition/competition_list',
         ),
+        onCompetitionTap: (_) => Navigator.of(context).pushNamed(
+          state == 'ended'
+              ? '/competition/competition_result'
+              : '/competition/competition_detail',
+        ),
+      ),
+    ),
+  ),
+  ScreenEntry(
+    number: 'D2',
+    name: '대회 상세',
+    menu: 'competition',
+    screen: 'competition_detail',
+    viewName: 'CompetitionDetailView',
+    nodeId: '19:408',
+    states: const ['default'],
+    golden:
+        'test/golden/screens/competition/goldens/competition_detail_view_default.png',
+    builder: (context, _) => _stage(
+      context,
+      CompetitionDetailView(
+        data: CompetitionSamples.detail,
+        onBackTap: () => Navigator.of(context).maybePop(),
+      ),
+    ),
+  ),
+  ScreenEntry(
+    number: 'D3',
+    name: '대회 결과',
+    menu: 'competition',
+    screen: 'competition_result',
+    viewName: 'CompetitionResultView',
+    nodeId: '19:486',
+    states: const ['default'],
+    golden:
+        'test/golden/screens/competition/goldens/competition_result_view_default.png',
+    builder: (context, _) => _stage(
+      context,
+      CompetitionResultView(
+        data: CompetitionSamples.result,
+        onBackTap: () => Navigator.of(context).maybePop(),
       ),
     ),
   ),

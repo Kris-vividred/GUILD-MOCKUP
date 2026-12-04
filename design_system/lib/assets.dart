@@ -64,6 +64,12 @@ class FsAssets {
   /// iconmonstr trophy-3 · inbox-thin — 클럽 상세 이달의 멤버 · 대회 빈 상태 (토큰 대기)
   static const trophy3 = '$_fs/icons/trophy3.svg';
 
+  /// 시안 icon/award-12 (14) — 대회 리더보드 · 순위 이름 옆 훈장
+  static const award12 = '$_fs/icons/award12.svg';
+
+  /// 시안 icon/download-thin — D3 결과 CSV 내려받기 (운영진+)
+  static const downloadThin = '$_fs/icons/downloadThin.svg';
+
   /// 시안 icon/location-pin-thin (24) — B1 고정 공지 핀
   static const locationPinThin = '$_fs/icons/locationPinThin.svg';
 
