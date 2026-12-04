@@ -271,3 +271,20 @@
 | A1-1 · 시안 파란 메모 | 동작 설명 글 | 그리지 않음 | 남은 차이 |
 | A1-S · A1-1a/b/c · explore_sheets.dart | 시트 뒤 딤 | 골든에는 딤 없음 (미리보기는 시스템 바텀시트 딤) | 남은 차이 |
 | A1-1b · RegionInfoSheet | 지역 행 앞 동그라미 아이콘 | 그리지 않음 | 아이콘 정해지면 추가 (결정 필요) |
+
+### 탐색 · 클럽 상세 (A2 · A2-M · A2-R · A2-1 · A2-C)
+
+| 화면 · 파일 | 시안 값 | 지금 쓴 것 | 요청할 토큰 |
+|---|---|---|---|
+| A2 · 앱바 | 오른쪽 둘째 아이콘 appbarList (Instance Swap) | 허브 FsAppBar 에 `iconRight2nd` 변수 추가 (기본 appbarClose) | 허브 반영 확인 (결정 필요) |
+| A2 · 앱바 아이콘 | appbar/appbarShare · appbar/appbarList | assets/fs/appbar/appbarShare.svg (마스크 안쪽 선을 빼고 evenodd 채움) · appbarList.svg (line · dot 두 조각을 한 장으로) | 허브 Icons 원본 에셋 받기 — 공유 아이콘 선이 시안보다 조금 얇음 (남은 차이) |
+| A2 · 이달의 멤버 · 대회 빈 상태 | iconmonstr trophy-3 · inbox-thin | assets/fs/icons/trophy3.svg · inboxThin.svg | 허브 Icons 등록 또는 허브 아이콘으로 교체 (결정 필요) |
+| A2 · 클럽 이름 | bold/h1 (20 · lh 30) | FsTypography.boldH1 새로 추가 | 가이드 값 그대로 — 확인만 |
+| A2 · contents/club_detail_parts.dart InfoTable | 라벨 칸 80 | 숫자 80 | Size — 정보 표 라벨 폭 |
+| A2 · 보조 글자 | gray/600 #555F67 | FsColors.contentsSecondary (#6C7883) | H1 과 같은 요청 |
+| A2-M · 대회 '진행 중' 배지 | Code Connect 값 Grey900, 시안 렌더는 초록 | FsBadgeColor.brand (렌더 기준) | 시안 인스턴스 색 정리 (결정 필요) |
+| A2 · 소개 글 | '—'(em dash) | 골든 서체(Spoqa)에 글리프가 없어 빈칸으로 그려짐 (A1 판교 테크노 골프도 같음) | 문구를 '-' 로 바꿀지 (결정 필요) |
+| A2-R · A2-C 본문 | '소개 · 정보 표 … (축약)' 회색 상자 | 프로필만 그림 — 본문 칸은 비울 수 있게 함 | 남은 차이 (약속 승인 때 정함) |
+| A2-1 · 시트 | 제목 아래 본문 위 여백 20 | 허브 FsBottomSheet 기본 여백 | 남은 차이 (허브 시트 공통) |
+| A2-1 · A2-C | 시트 · 팝업 뒤 딤 | 골든에는 딤 없음 (미리보기는 시스템 딤) | 남은 차이 |
+| 허브 FsButton | 폭을 채울 때 글자 가운데 (justify-center) | Container alignment center 추가 — H1 · B4 · A1 골든도 글자가 가운데로 바뀜 | 허브 반영 확인 |

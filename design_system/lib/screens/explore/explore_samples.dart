@@ -1,4 +1,7 @@
+import 'club_detail_view.dart';
+import 'club_join_sheets.dart';
 import 'club_map_view.dart';
+import 'contents/club_detail_parts.dart';
 import 'contents/explore_parts.dart';
 import 'explore_list_view.dart';
 import 'explore_sheets.dart';
@@ -145,5 +148,101 @@ class ExploreSamples {
     titleText: '전국 아지트 없는 클럽 1개',
     descriptionText: '아지트 매장을 정하지 않아 지도에는 안 보이는 클럽이에요',
     clubList: [_dawn],
+  );
+
+  static const _bongeunsaInfoRows = [
+    InfoRowData(labelText: '아지트', valueText: 'ENC FS 매장'),
+    InfoRowData(labelText: '가입 방식', valueText: '누구나 바로 가입'),
+    InfoRowData(labelText: '마스터', valueText: '퇴근골퍼회장'),
+    InfoRowData(labelText: '누적 개최', valueText: '대회 n회'),
+    InfoRowData(labelText: '완주 연인원', valueText: 'n명'),
+  ];
+
+  /// 27:61 A2 클럽 상세 (가입 전)
+  static const clubDetailJoin = ClubDetailViewData(
+    clubName: '봉은사로 퇴근골프',
+    infoText: '서울 · 멤버 15/30',
+    rankBadgeList: ['이번 달 전국 4위', '이번 달 서울 동남 1위'],
+    introText: '서울 봉은사로 퇴근골프 — 아지트에서 함께 쳐요',
+    infoRowList: _bongeunsaInfoRows,
+    competitionTitleText: '최근 대회',
+    competitionEmptyText: '아직 개설한 대회가 없어요',
+    monthlyTitleText: '10월 이달의 멤버',
+    monthlyMemberName: '퇴근골퍼10',
+    monthlyRankText: '종합 1위',
+    bottomType: ClubDetailBottomType.join,
+    primaryText: '추가 가입',
+  );
+
+  /// 27:289 A2-M 클럽 상세 (가입한 클럽)
+  static const clubDetailMember = ClubDetailViewData(
+    clubName: '강남 버디클럽',
+    infoText: '경남 · 멤버 16/50',
+    rankBadgeList: ['이번 달 전국 1위'],
+    introText: '강남 아지트에서 매주 모이는 주중·주말 라운드 클럽',
+    infoRowList: [
+      InfoRowData(labelText: '아지트', valueText: '가야스크린골프'),
+      InfoRowData(labelText: '가입 방식', valueText: '누구나 바로 가입'),
+      InfoRowData(labelText: '마스터', valueText: '김마스터'),
+      InfoRowData(labelText: '평균 스코어', valueText: '78.5타 (최근 90일 클럽 대회)'),
+      InfoRowData(labelText: '누적 개최', valueText: '대회 n회'),
+      InfoRowData(labelText: '완주 연인원', valueText: 'n명'),
+    ],
+    competitionTitleText: '최근 대회',
+    competitionList: [
+      CompetitionRowData(
+        titleText: '11월 주중 번개',
+        subText: '11/9~11/10 · 완주 6명 · 스트로크',
+        statusText: '종료',
+      ),
+      CompetitionRowData(
+        titleText: '가을 정기전',
+        subText: '11/1~11/30 · 참가 10명 · 스트로크',
+        statusText: '진행 중',
+        isOngoing: true,
+      ),
+      CompetitionRowData(
+        titleText: '11월 월례회',
+        subText: '11/1~11/30 · 참가 15명 · 스트로크',
+        statusText: '진행 중',
+        isOngoing: true,
+      ),
+    ],
+    monthlyTitleText: '10월 이달의 멤버',
+    monthlyMemberName: '운영진박',
+    monthlyRankText: '종합 1위',
+    bottomType: ClubDetailBottomType.member,
+    primaryText: '내 클럽으로 가기',
+  );
+
+  /// 41:568 A2-R 클럽 상세 (가입 신청 직후) — 시안 본문은 축약 상자라 프로필만
+  static const clubDetailRequested = ClubDetailViewData(
+    clubName: '판교 이글스',
+    infoText: '경기 · 멤버 10/30',
+    bottomType: ClubDetailBottomType.requested,
+    primaryText: '승인 대기 중',
+    cancelRequestText: '신청 취소',
+    toastText: '가입 신청했어요. 승인되면 알려 드릴게요.',
+  );
+
+  /// 27:199 A2-1 가입 신청 확인 시트
+  static const joinConfirm = JoinConfirmSheetData(
+    titleText: '봉은사로 퇴근골프에 가입할까요?',
+    clubName: '봉은사로 퇴근골프',
+    infoText: '서울 · 멤버 15/30',
+    summaryRowList: [
+      InfoRowData(labelText: '지금 소속', valueText: '1개 클럽 (최대 10개)'),
+      InfoRowData(labelText: '대표 클럽', valueText: '강남 버디클럽 그대로'),
+    ],
+    noticeText: '대표 클럽은 그대로예요. 바꾸려면 가입한 뒤 클럽 설정에서 신청해 주세요.',
+    cancelText: '취소',
+    confirmText: '바로 가입',
+  );
+
+  /// 41:643 A2-C 가입 신청 취소 확인
+  static const cancelRequest = CancelRequestPopupData(
+    titleText: '가입 신청을 취소할까요?',
+    cancelText: '취소',
+    confirmText: '신청 취소',
   );
 }

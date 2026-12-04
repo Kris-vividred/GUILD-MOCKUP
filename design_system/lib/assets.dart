@@ -18,6 +18,10 @@ class FsAssets {
   /// 허브 Icons appbar/appbarBookmark (별) — 클럽 앱 하단 탭 '클럽' · 'MY 클럽'
   static const appbarBookmark = '$_fs/appbar/appbarBookmark.svg';
 
+  /// 허브 Icons appbar/appbarShare · appbarList — 클럽 상세 앱바 (시안 107:10702)
+  static const appbarShare = '$_fs/appbar/appbarShare.svg';
+  static const appbarList = '$_fs/appbar/appbarList.svg';
+
   // main
   /// 허브 Icons main/alert (color=Solid, 16) — 클럽 앱 헤더 벨
   static const alertSolid = '$_fs/main/alertSolid.svg';
@@ -56,6 +60,10 @@ class FsAssets {
   static const refresh = '$_fs/icons/refresh.svg';
   static const userMaleThin = '$_fs/icons/userMaleThin.svg';
   static const shop3 = '$_fs/icons/shop3.svg';
+
+  /// iconmonstr trophy-3 · inbox-thin — 클럽 상세 이달의 멤버 · 대회 빈 상태 (토큰 대기)
+  static const trophy3 = '$_fs/icons/trophy3.svg';
+  static const inboxThin = '$_fs/icons/inboxThin.svg';
 
   // scorecard
   static const filledDown = '$_fs/scorecard/filledDown.svg';

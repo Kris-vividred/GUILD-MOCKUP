@@ -258,6 +258,11 @@ final screenList = <ScreenEntry>[
             onStoreTap: (_) => Navigator.of(sheetContext).pop(),
           ),
         ),
+        onStoreClubTap: (_) => Navigator.of(
+          context,
+        ).pushNamed('/explore/club_detail?state=member'),
+        onPopularClubTap: (_) =>
+            Navigator.of(context).pushNamed('/explore/club_detail'),
         onNavBackTap: () => Navigator.of(context).maybePop(),
       ),
     ),
@@ -380,6 +385,94 @@ final screenList = <ScreenEntry>[
       sheet: NoAgitClubSheet(
         data: ExploreSamples.noAgitClub,
         onCloseTap: () => Navigator.of(context).maybePop(),
+      ),
+    ),
+  ),
+  ScreenEntry(
+    number: 'A2',
+    name: '클럽 상세',
+    menu: 'explore',
+    screen: 'club_detail',
+    viewName: 'ClubDetailView',
+    nodeId: '27:61',
+    states: const ['join', 'member', 'requested'],
+    golden: 'test/golden/screens/explore/goldens/club_detail_view_join.png',
+    builder: (context, state) => _stage(
+      context,
+      ClubDetailView(
+        data: switch (state) {
+          'member' => ExploreSamples.clubDetailMember,
+          'requested' => ExploreSamples.clubDetailRequested,
+          _ => ExploreSamples.clubDetailJoin,
+        },
+        onBackTap: () => Navigator.of(context).maybePop(),
+        onPrimaryTap: switch (state) {
+          'member' => () => Navigator.of(
+            context,
+          ).pushNamed('/common/common_home'),
+          'requested' => null,
+          _ => () => _showSheet(
+            context,
+            (sheetContext) => JoinConfirmSheet(
+              data: ExploreSamples.joinConfirm,
+              onCloseTap: () => Navigator.of(sheetContext).pop(),
+              onCancelTap: () => Navigator.of(sheetContext).pop(),
+              onConfirmTap: () {
+                Navigator.of(sheetContext).pop();
+                _replace(context, '/explore/club_detail?state=requested');
+              },
+            ),
+          ),
+        },
+        onCancelRequestTap: () => showDialog<void>(
+          context: context,
+          builder: (dialogContext) => Center(
+            child: CancelRequestPopup(
+              data: ExploreSamples.cancelRequest,
+              onCancelTap: () => Navigator.of(dialogContext).pop(),
+              onConfirmTap: () {
+                Navigator.of(dialogContext).pop();
+                _replace(context, '/explore/club_detail');
+              },
+            ),
+          ),
+        ),
+      ),
+    ),
+  ),
+  ScreenEntry(
+    number: 'A2-1',
+    name: '가입 신청 확인 시트',
+    menu: 'explore',
+    screen: 'join_confirm',
+    viewName: 'JoinConfirmSheet',
+    nodeId: '27:199',
+    states: const ['default'],
+    golden:
+        'test/golden/screens/explore/goldens/join_confirm_sheet_default.png',
+    builder: (context, _) => SheetStage(
+      sheet: JoinConfirmSheet(
+        data: ExploreSamples.joinConfirm,
+        onCloseTap: () => Navigator.of(context).maybePop(),
+        onCancelTap: () => Navigator.of(context).maybePop(),
+      ),
+    ),
+  ),
+  ScreenEntry(
+    number: 'A2-C',
+    name: '가입 신청 취소 확인',
+    menu: 'explore',
+    screen: 'cancel_request',
+    viewName: 'CancelRequestPopup',
+    nodeId: '41:643',
+    states: const ['default'],
+    golden:
+        'test/golden/screens/explore/goldens/cancel_request_popup_default.png',
+    builder: (context, _) => PopupStage(
+      popup: CancelRequestPopup(
+        data: ExploreSamples.cancelRequest,
+        onCancelTap: () => Navigator.of(context).maybePop(),
+        onConfirmTap: () => Navigator.of(context).maybePop(),
       ),
     ),
   ),

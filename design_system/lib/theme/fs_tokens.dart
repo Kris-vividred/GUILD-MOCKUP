@@ -180,6 +180,15 @@ class FsTypography {
 
   FsTypography._();
 
+  /// 가이드 bold/h1 — 클럽 상세 클럽 이름 (20, lh 30)
+  static const boldH1 = TextStyle(
+    fontFamily: family,
+    fontSize: 20,
+    fontWeight: FontWeight.w700,
+    height: 30 / 20,
+    letterSpacing: -0.3,
+  );
+
   static const boldH2 = TextStyle(
     fontFamily: family,
     fontSize: 18,

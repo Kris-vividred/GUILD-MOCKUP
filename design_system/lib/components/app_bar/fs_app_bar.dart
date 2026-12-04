@@ -41,6 +41,7 @@ class FsAppBar extends StatelessWidget {
     this.monthText = '12월',
     this.placeholderText = 'Placeholder text',
     this.iconRight1st = 'assets/fs/appbar/appbarSetting.svg',
+    this.iconRight2nd = 'assets/fs/appbar/appbarClose.svg',
     // ── 개발 추가 ──
     this.iconRight1stColor,
     this.onIconLeft,
@@ -72,6 +73,10 @@ class FsAppBar extends StatelessWidget {
   /// 디자인 콘솔 `iconRight1st` (Instance Swap) — 오른쪽 첫 아이콘 에셋 경로.
   /// 기본은 appbarSetting. 클럽 앱 헤더는 main/alert(벨).
   final String iconRight1st;
+
+  /// 디자인 콘솔 `iconRight2nd` (Instance Swap) — 오른쪽 둘째 아이콘 에셋 경로.
+  /// 기본은 appbarClose. 클럽 상세는 appbarList.
+  final String iconRight2nd;
 
   /// 개발 추가 — 오른쪽 첫 아이콘 색. null 이면 앱바 글자색.
   final Color? iconRight1stColor;
@@ -322,10 +327,7 @@ class FsAppBar extends StatelessWidget {
                   ],
                   if (hasIconRight2nd) ...[
                     if (hasIconRight1st) const SizedBox(width: 20),
-                    _iconButton(
-                      _svg('assets/fs/appbar/appbarClose.svg', fg),
-                      onIconRight2nd,
-                    ),
+                    _iconButton(_svg(iconRight2nd, fg), onIconRight2nd),
                   ],
                   if (hasBtnText) ...[
                     if (hasIconRight1st || hasIconRight2nd)

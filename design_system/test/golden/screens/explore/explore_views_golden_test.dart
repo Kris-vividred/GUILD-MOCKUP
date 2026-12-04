@@ -55,6 +55,41 @@ void main() {
       852,
       _sheet(const NoAgitClubSheet(data: ExploreSamples.noAgitClub)),
     ),
+    (
+      'club_detail_view_join',
+      '27:61',
+      852,
+      const ClubDetailView(data: ExploreSamples.clubDetailJoin),
+    ),
+    (
+      'club_detail_view_member',
+      '27:289',
+      852,
+      const ClubDetailView(data: ExploreSamples.clubDetailMember),
+    ),
+    (
+      'club_detail_view_requested',
+      '41:568',
+      852,
+      const ClubDetailView(data: ExploreSamples.clubDetailRequested),
+    ),
+    (
+      'join_confirm_sheet_default',
+      '27:199',
+      852,
+      _sheet(const JoinConfirmSheet(data: ExploreSamples.joinConfirm)),
+    ),
+    (
+      'cancel_request_popup_default',
+      '41:643',
+      852,
+      const Scaffold(
+        backgroundColor: FsColors.surfaceSecondary,
+        body: Center(
+          child: CancelRequestPopup(data: ExploreSamples.cancelRequest),
+        ),
+      ),
+    ),
   ];
   for (final (name, node, frameHeight, view) in cases) {
     testWidgets('$name — $node', (tester) async {

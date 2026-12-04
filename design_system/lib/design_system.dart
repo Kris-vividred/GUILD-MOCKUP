@@ -55,7 +55,10 @@ export 'screens/ranking/region_top_view.dart';
 export 'screens/ranking/score_criteria_popup.dart';
 
 // 화면 뷰 — explore (탐색 · 가입)
+export 'screens/explore/club_detail_view.dart';
+export 'screens/explore/club_join_sheets.dart';
 export 'screens/explore/club_map_view.dart';
+export 'screens/explore/contents/club_detail_parts.dart';
 export 'screens/explore/contents/explore_parts.dart';
 export 'screens/explore/explore_list_view.dart';
 export 'screens/explore/explore_samples.dart';

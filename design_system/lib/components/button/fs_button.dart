@@ -117,6 +117,8 @@ class FsButton extends StatelessWidget {
       behavior: HitTestBehavior.opaque,
       child: Container(
         height: _height,
+        // 폭을 채울 때(Expanded · 고정 칸) 글자를 가운데에 둔다 — 콘솔 justify-center
+        alignment: Alignment.center,
         // lg 는 콘솔 pt-padding-4xs(2) 로 글자가 1px 아래
         padding: EdgeInsets.only(
           left: isWithIcon ? 12 : 24,
