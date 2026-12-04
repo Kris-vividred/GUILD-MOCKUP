@@ -1,0 +1,47 @@
+# design_system 미리보기 앱(Flutter Web)을 GitHub Pages 로 올린다.
+# 주소: https://kris-vividred.github.io/GUILD-MOCKUP/
+# 빌드 결과(build/web)는 커밋하지 않고 Pages 아티팩트로만 올린다.
+name: Pages
+
+on:
+  push:
+    branches: [main, design/guild-publish]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: design_system/preview
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.41.4
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter build web --release --no-web-resources-cdn --base-href /GUILD-MOCKUP/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: design_system/preview/build/web
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
