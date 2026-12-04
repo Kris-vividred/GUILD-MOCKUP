@@ -63,6 +63,9 @@ class FsAssets {
 
   /// iconmonstr trophy-3 · inbox-thin — 클럽 상세 이달의 멤버 · 대회 빈 상태 (토큰 대기)
   static const trophy3 = '$_fs/icons/trophy3.svg';
+
+  /// 시안 icon/location-pin-thin (24) — B1 고정 공지 핀
+  static const locationPinThin = '$_fs/icons/locationPinThin.svg';
   static const inboxThin = '$_fs/icons/inboxThin.svg';
 
   /// iconmonstr — A3 엠블럼 틀 · 심볼 · 정원 −/+ (시안 28:112, 토큰 대기)

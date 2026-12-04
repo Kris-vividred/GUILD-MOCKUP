@@ -1,0 +1,35 @@
+import 'package:design_system/design_system.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../../golden_helper.dart';
+
+/// 크기 = 시안 프레임 높이 − 상태바 40, 폭 360.
+void main() {
+  final cases = <(String, String, double, Widget)>[
+    (
+      'club_home_view_default',
+      '18:130',
+      1263,
+      const ClubHomeView(data: ClubSamples.home),
+    ),
+    (
+      'club_notice_popup_default',
+      '18:220',
+      812,
+      const Scaffold(
+        backgroundColor: FsColors.surfaceSecondary,
+        body: Center(child: ClubNoticePopup(data: ClubSamples.notice)),
+      ),
+    ),
+  ];
+  for (final (name, node, frameHeight, view) in cases) {
+    testWidgets('$name — $node', (tester) async {
+      await pumpScreen(tester, view, size: Size(360, frameHeight - 40));
+      await expectLater(
+        find.byWidget(view),
+        matchesGoldenFile('goldens/$name.png'),
+      );
+    });
+  }
+}

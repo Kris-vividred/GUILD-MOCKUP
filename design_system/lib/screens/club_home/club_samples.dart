@@ -1,0 +1,111 @@
+import 'club_home_view.dart';
+import 'club_notice_popup.dart';
+
+/// 내 클럽 메뉴 샘플 — 시안 문구 그대로 (골든 · 미리보기용).
+class ClubSamples {
+  ClubSamples._();
+
+  static const _monthlyNotice =
+      '이번 달 월례회는 아지트에서 한 달 내내 열려요.\n'
+      '1인 3회까지 치고 베스트 1개가 들어가요.\n'
+      '시상: 메달리스트·롱기스트·니어리스트';
+
+  /// 18:130 B1 내 클럽 홈 (운영진)
+  static const home = ClubHomeViewData(
+    clubName: '강남 버디클럽',
+    primaryBadgeText: '대표',
+    tabTextList: ['홈', '랭킹', '대회', '멤버'],
+    isStaff: true,
+    noticeTitleText: '공지',
+    writeNoticeText: '공지 쓰기',
+    noticeList: [
+      ClubNoticeData(
+        titleText: '11월 월례회 안내',
+        bodyText: _monthlyNotice,
+        metaText: '김마스터 · 11/6',
+        isPinned: true,
+      ),
+      ClubNoticeData(
+        titleText: '가을 정기전 참가 안내',
+        bodyText: '가을 정기전은 어느 매장에서 쳐도 돼요.\n레이크 코스 18홀, 스트로크.',
+        metaText: '운영진박 · 11/8',
+      ),
+    ],
+    competitionTitleText: '진행 중 대회',
+    openCompetitionText: '대회 개설',
+    leaderboardText: '리더보드',
+    competitionList: [
+      ClubCompetitionData(
+        titleText: '가을 정기전',
+        infoText: '18홀 · 스트로크 · D-18',
+        statusText: '참가 10명 · 9위',
+      ),
+      ClubCompetitionData(
+        titleText: '11월 월례회',
+        infoText: '18홀 · 스트로크 · D-18',
+        statusText: '참가 15명 · 9위',
+        badgeText: '아지트',
+      ),
+    ],
+    monthlyTitleText: '10월 이달의 멤버',
+    monthlyMemberName: '운영진박',
+    monthlyRankText: '월간 종합 1위',
+    activityTitleText: '활동',
+    activitySubText: '클럽 소식이 자동으로 올라와요',
+    activityList: [
+      ClubActivityData(text: '11월 주중 번개 결과가 확정됐어요', dateText: '어제'),
+      ClubActivityData(text: '새 공지: 가을 정기전 참가 안내', dateText: '일요일'),
+      ClubActivityData(text: '퍼팅요정님이 베스트 스코어를 새로 썼어요', dateText: '토요일'),
+    ],
+    navTextList: ['클럽', '랭킹', '탐색', 'MY 클럽'],
+  );
+
+  /// B1 일반 멤버 — 운영진 동작(공지 쓰기 · … · 대회 개설) 숨김
+  static const homeMember = ClubHomeViewData(
+    clubName: '강남 버디클럽',
+    primaryBadgeText: '대표',
+    tabTextList: ['홈', '랭킹', '대회', '멤버'],
+    noticeTitleText: '공지',
+    writeNoticeText: '공지 쓰기',
+    noticeList: [
+      ClubNoticeData(
+        titleText: '11월 월례회 안내',
+        bodyText: _monthlyNotice,
+        metaText: '김마스터 · 11/6',
+        isPinned: true,
+      ),
+      ClubNoticeData(
+        titleText: '가을 정기전 참가 안내',
+        bodyText: '가을 정기전은 어느 매장에서 쳐도 돼요.\n레이크 코스 18홀, 스트로크.',
+        metaText: '운영진박 · 11/8',
+      ),
+    ],
+    competitionTitleText: '진행 중 대회',
+    openCompetitionText: '대회 개설',
+    leaderboardText: '리더보드',
+    competitionList: [
+      ClubCompetitionData(
+        titleText: '가을 정기전',
+        infoText: '18홀 · 스트로크 · D-18',
+        statusText: '참가 10명 · 7위',
+      ),
+    ],
+    monthlyTitleText: '10월 이달의 멤버',
+    monthlyMemberName: '운영진박',
+    monthlyRankText: '월간 종합 1위',
+    activityTitleText: '활동',
+    activitySubText: '클럽 소식이 자동으로 올라와요',
+    activityList: [
+      ClubActivityData(text: '11월 주중 번개 결과가 확정됐어요', dateText: '어제'),
+    ],
+    navTextList: ['클럽', '랭킹', '탐색', 'MY 클럽'],
+  );
+
+  /// 18:220 B1-N 공지 보기
+  static const notice = ClubNoticePopupData(
+    titleText: '11월 월례회 안내',
+    bodyText: _monthlyNotice,
+    reportText: '신고',
+    closeText: '닫기',
+  );
+}

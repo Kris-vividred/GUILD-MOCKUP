@@ -91,6 +91,8 @@ final screenList = <ScreenEntry>[
               Navigator.of(context).pushNamed('/common/notification_list'),
           onViewAllTap: () =>
               Navigator.of(context).pushNamed('/ranking/ranking'),
+          onPrimaryClubTap: () =>
+              Navigator.of(context).pushNamed('/club_home/club_home'),
         ),
       ),
     ),
@@ -556,6 +558,54 @@ final screenList = <ScreenEntry>[
             : ClubCreateState.default_,
         onBackTap: () => Navigator.of(context).maybePop(),
         onBrowseTap: () => _replace(context, '/explore/explore_list'),
+      ),
+    ),
+  ),
+  ScreenEntry(
+    number: 'B1',
+    name: '내 클럽 홈',
+    menu: 'club_home',
+    screen: 'club_home',
+    viewName: 'ClubHomeView',
+    nodeId: '18:130',
+    states: const ['default', 'member'],
+    golden: 'test/golden/screens/club_home/goldens/club_home_view_default.png',
+    builder: (context, state) => _stage(
+      context,
+      ClubHomeView(
+        data: state == 'member' ? ClubSamples.homeMember : ClubSamples.home,
+        onBackTap: () => Navigator.of(context).maybePop(),
+        onAlarmTap: () =>
+            Navigator.of(context).pushNamed('/common/notification_list'),
+        onNoticeTap: (_) => showDialog<void>(
+          context: context,
+          builder: (dialogContext) => Center(
+            child: ClubNoticePopup(
+              data: ClubSamples.notice,
+              onReportTap: () => Navigator.of(dialogContext).pop(),
+              onCloseTap: () => Navigator.of(dialogContext).pop(),
+            ),
+          ),
+        ),
+        onNavBackTap: () => Navigator.of(context).maybePop(),
+      ),
+    ),
+  ),
+  ScreenEntry(
+    number: 'B1-N',
+    name: '공지 보기',
+    menu: 'club_home',
+    screen: 'club_notice',
+    viewName: 'ClubNoticePopup',
+    nodeId: '18:220',
+    states: const ['default'],
+    golden:
+        'test/golden/screens/club_home/goldens/club_notice_popup_default.png',
+    builder: (context, _) => PopupStage(
+      popup: ClubNoticePopup(
+        data: ClubSamples.notice,
+        onReportTap: () => Navigator.of(context).maybePop(),
+        onCloseTap: () => Navigator.of(context).maybePop(),
       ),
     ),
   ),
