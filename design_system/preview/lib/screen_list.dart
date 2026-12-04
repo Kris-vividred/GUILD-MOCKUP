@@ -613,6 +613,7 @@ final screenList = <ScreenEntry>[
           ),
         ),
         onTabTap: (i) {
+          if (i == 1) _replace(context, '/club_ranking/club_ranking');
           if (i == 2) _replace(context, '/competition/competition_list');
         },
         onNavBackTap: () => Navigator.of(context).maybePop(),
@@ -738,6 +739,7 @@ final screenList = <ScreenEntry>[
         ),
         onTabTap: (i) {
           if (i == 0) _replace(context, '/club_home/club_home');
+          if (i == 1) _replace(context, '/club_ranking/club_ranking');
         },
         onFilterTap: (i) => _replace(
           context,
@@ -967,6 +969,93 @@ final screenList = <ScreenEntry>[
         onBackTap: () => Navigator.of(context).maybePop(),
         onEditTap: () => Navigator.of(context).maybePop(),
         onConfirmTap: () => _replace(context, '/competition/competition_list'),
+      ),
+    ),
+  ),
+  ScreenEntry(
+    number: 'C1',
+    name: '내부 랭킹',
+    menu: 'club_ranking',
+    screen: 'club_ranking',
+    viewName: 'ClubRankingView',
+    nodeId: '20:153',
+    // total — C1 종합 · best — C2 20:308 부문별 · history — C1-H 37:1357 지난 달 확정
+    states: const ['total', 'best', 'history'],
+    golden:
+        'test/golden/screens/club_ranking/goldens/club_ranking_view_total.png',
+    builder: (context, state) => _stage(
+      context,
+      ClubRankingView(
+        data: switch (state) {
+          'best' => ClubRankingSamples.best,
+          'history' => ClubRankingSamples.history,
+          _ => ClubRankingSamples.total,
+        },
+        onBackTap: () => Navigator.of(context).maybePop(),
+        onDownloadTap: () =>
+            Navigator.of(context).pushNamed('/club_ranking/ranking_export'),
+        onTabTap: (i) {
+          if (i == 0) _replace(context, '/club_home/club_home');
+          if (i == 2) _replace(context, '/competition/competition_list');
+        },
+        onCategoryTap: (i) => _replace(
+          context,
+          i == 0
+              ? '/club_ranking/club_ranking'
+              : '/club_ranking/club_ranking?state=best',
+        ),
+        onPastRankingTap: () => _showSheet(
+          context,
+          (sheetContext) => RankingPeriodSheet(
+            data: ClubRankingSamples.periodSheet,
+            onCloseTap: () => Navigator.of(sheetContext).pop(),
+            onPeriodTap: (i) {
+              Navigator.of(sheetContext).pop();
+              _replace(
+                context,
+                i == 0
+                    ? '/club_ranking/club_ranking'
+                    : '/club_ranking/club_ranking?state=history',
+              );
+            },
+          ),
+        ),
+      ),
+    ),
+  ),
+  ScreenEntry(
+    number: 'C-P',
+    name: '기간 고르기 시트',
+    menu: 'club_ranking',
+    screen: 'ranking_period',
+    viewName: 'RankingPeriodSheet',
+    nodeId: '20:487',
+    states: const ['default'],
+    golden:
+        'test/golden/screens/club_ranking/goldens/ranking_period_sheet_default.png',
+    builder: (context, _) => SheetStage(
+      sheet: RankingPeriodSheet(
+        data: ClubRankingSamples.periodSheet,
+        onCloseTap: () => Navigator.of(context).maybePop(),
+      ),
+    ),
+  ),
+  ScreenEntry(
+    number: 'C4',
+    name: 'CSV로 저장',
+    menu: 'club_ranking',
+    screen: 'ranking_export',
+    viewName: 'RankingExportView',
+    nodeId: '20:556',
+    states: const ['default'],
+    golden:
+        'test/golden/screens/club_ranking/goldens/ranking_export_view_default.png',
+    builder: (context, _) => _stage(
+      context,
+      RankingExportView(
+        data: ClubRankingSamples.export,
+        onBackTap: () => Navigator.of(context).maybePop(),
+        onSaveTap: () => Navigator.of(context).maybePop(),
       ),
     ),
   ),

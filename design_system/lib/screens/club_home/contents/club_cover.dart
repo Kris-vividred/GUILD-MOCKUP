@@ -15,6 +15,8 @@ class ClubCover extends StatelessWidget {
     this.primaryBadgeText,
     this.onBackTap,
     this.onClubSwitchTap,
+    this.hasDownload = false,
+    this.onDownloadTap,
     this.onAlarmTap,
     this.onSettingTap,
   });
@@ -25,6 +27,10 @@ class ClubCover extends StatelessWidget {
   final String? primaryBadgeText;
   final VoidCallback? onBackTap;
   final VoidCallback? onClubSwitchTap;
+
+  /// C1 운영진 이상 — 알림 왼쪽 CSV 저장 아이콘 (시안 20:10)
+  final bool hasDownload;
+  final VoidCallback? onDownloadTap;
   final VoidCallback? onAlarmTap;
   final VoidCallback? onSettingTap;
 
@@ -49,32 +55,63 @@ class ClubCover extends StatelessWidget {
             onIconRight2nd: onSettingTap,
           ),
           Positioned.fill(
-            child: Center(
-              child: GestureDetector(
-                onTap: onClubSwitchTap,
-                behavior: HitTestBehavior.opaque,
+            // C1 운영진 — 제목이 왼쪽(뒤로 아이콘 옆)으로 붙고 뒤에 CSV 아이콘
+            left: hasDownload ? 50 : 0,
+            child: Align(
+              alignment: hasDownload ? Alignment.centerLeft : Alignment.center,
+              child: SizedBox(
+                // 앱바 높이 60 안에서 가운데
+                height: 60,
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text(
-                      clubName,
-                      style: FsTypography.boldH4.copyWith(
-                        color: FsColors.contentsPrimary,
+                    GestureDetector(
+                      onTap: onClubSwitchTap,
+                      behavior: HitTestBehavior.opaque,
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            clubName,
+                            style: FsTypography.boldH4.copyWith(
+                              color: FsColors.contentsPrimary,
+                            ),
+                          ),
+                          const SizedBox(width: FsSpacing.gapContentsXs),
+                          SvgPicture.asset(
+                            FsAssets.sortBlackMore,
+                            colorFilter: const ColorFilter.mode(
+                              FsColors.contentsPrimary,
+                              BlendMode.srcIn,
+                            ),
+                          ),
+                          if (primaryBadgeText != null) ...[
+                            const SizedBox(width: FsSpacing.gapContentsSm),
+                            FsBadge(
+                              color: FsBadgeColor.brand,
+                              text: primaryBadgeText!,
+                            ),
+                          ],
+                        ],
                       ),
                     ),
-                    const SizedBox(width: FsSpacing.gapContentsXs),
-                    SvgPicture.asset(
-                      FsAssets.sortBlackMore,
-                      colorFilter: const ColorFilter.mode(
-                        FsColors.contentsPrimary,
-                        BlendMode.srcIn,
-                      ),
-                    ),
-                    if (primaryBadgeText != null) ...[
-                      const SizedBox(width: FsSpacing.gapContentsSm),
-                      FsBadge(
-                        color: FsBadgeColor.brand,
-                        text: primaryBadgeText!,
+                    if (hasDownload) ...[
+                      // 시안 icon · CSV 24 — 배지 뒤 18
+                      const SizedBox(width: 18),
+                      GestureDetector(
+                        onTap: onDownloadTap,
+                        behavior: HitTestBehavior.opaque,
+                        child: SizedBox(
+                          width: 24,
+                          height: 24,
+                          child: Center(
+                            child: SvgPicture.asset(
+                              FsAssets.downloadThin,
+                              width: 20,
+                              height: 20,
+                            ),
+                          ),
+                        ),
                       ),
                     ],
                   ],
