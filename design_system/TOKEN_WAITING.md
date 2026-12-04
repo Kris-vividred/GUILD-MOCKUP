@@ -239,3 +239,17 @@
 | B3 · B3-1 · 빈 벨 · 체크 아이콘 | iconmonstr bell-thin 28 · check-mark-thin 14 | assets/fs/icons/bellThin.svg · checkMarkThin.svg | 허브 Icons 등록 또는 허브 아이콘으로 교체 (결정 필요) |
 | B3 · 알림 행 첫 줄 | 클럽명 칸 폭 65 고정(두 줄로 꺾임) | 한 줄 Wrap | 시안 의도 확인 (결정 필요) |
 | B3-1 · 받는 알림 4번째 줄 | 375 폭에서 한 줄 | 360 폭에서 두 줄 | 화면 폭 360 기준 차이 (남은 차이) |
+
+## 클럽(길드) · 랭킹 (lib/screens/ranking/)
+
+| 화면 · 파일 | 시안 값 | 지금 쓴 것 | 요청할 토큰 |
+|---|---|---|---|
+| C3-1 · region_top_view.dart _Tile | 지역 1위 타일 테두리 gray/400 #87929C · 엠블럼 자리 점선 gray/400 | FsRawColors.grey400 | Color — 보조 테두리 Semantic (border/tertiary #ADB9C2 와 다름) |
+| C3-1 · region_top_view.dart _Tile | 내 지역 타일 테두리 gray/800 | FsRawColors.grey800 | Color — 강조 테두리 Semantic (H1 시상대와 같은 요청) |
+| C3-1 · region_top_view.dart _MyRegionCard | 바탕 primary-green/50 #F4FCF7 · 테두리 contents/brand-muted #D3F1DF | FsRawColors.green50 · FsColors.actionPrimaryDisabled | Color — 브랜드 옅은 바탕 · 테두리 Semantic |
+| C3-1 · region_top_view.dart _TileMap | 타일 62 × 52 (375 폭 기준 5열) | 폭은 나눠 쓰고 높이 52 숫자 | Size — 타일 높이, 360 폭 기준 타일 폭 (남은 차이) |
+| C3-1 · 타일 지도 | 허브에 맞는 컴포넌트 없음 | 화면 부분(_TileMap)으로 그림 | 허브 컴포넌트로 올릴지 (결정 필요) |
+| H2 · contents/ranking_parts.dart RankRow | 순위 칸 22 · 등락 칸 26 · 엠블럼 32, 순위 원 22 | 숫자 | Size — 순위 행 칸 폭 · 엠블럼 |
+| H2 · 빈 상태 시계 아이콘 | iconmonstr clock-thin 28 | assets/fs/icons/clockThin.svg | 허브 Icons 등록 또는 허브 아이콘으로 교체 (결정 필요) |
+| H2 · 시안 파란 메모 | '… 총 30행' 설명 글 | 그리지 않음 — 샘플 행만 | 남은 차이 |
+| H2 · 우리 클럽 고정 바 | 본문 맨 끝에 놓임 | 스크롤 밖 아래에 고정 | 시안 의도(고정 바) 대로 — 짧은 목록에서 위쪽에 빈 칸이 생김 (남은 차이) |

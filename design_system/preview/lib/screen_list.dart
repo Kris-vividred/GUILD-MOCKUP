@@ -85,6 +85,8 @@ final screenList = <ScreenEntry>[
           onBackTap: () => Navigator.of(context).maybePop(),
           onAlarmTap: () =>
               Navigator.of(context).pushNamed('/common/notification_list'),
+          onViewAllTap: () =>
+              Navigator.of(context).pushNamed('/ranking/ranking'),
         ),
       ),
     ),
@@ -151,7 +153,100 @@ final screenList = <ScreenEntry>[
       ),
     ),
   ),
+  ScreenEntry(
+    number: 'H2',
+    name: '랭킹',
+    menu: 'ranking',
+    screen: 'ranking',
+    viewName: 'RankingView',
+    nodeId: '19:1073',
+    states: const ['monthly', 'yearly', 'region', 'region_preparing'],
+    golden:
+        'test/golden/screens/ranking/goldens/ranking_view_national_monthly.png',
+    builder: (context, state) => _stage(
+      context,
+      RankingView(
+        data: switch (state) {
+          'yearly' => RankingSamples.nationalYearly,
+          'region' => RankingSamples.regionRanking,
+          'region_preparing' => RankingSamples.regionPreparing,
+          _ => RankingSamples.nationalMonthly,
+        },
+        viewState: state == 'region_preparing'
+            ? ViewState.empty
+            : ViewState.loaded,
+        onBackTap: () => Navigator.of(context).maybePop(),
+        onAlarmTap: () =>
+            Navigator.of(context).pushNamed('/common/notification_list'),
+        onTabTap: (i) => _replace(context, switch (i) {
+          1 => '/ranking/ranking?state=region',
+          2 => '/ranking/region_top',
+          _ => '/ranking/ranking',
+        }),
+        onPeriodTap: (i) => _replace(
+          context,
+          i == 1 ? '/ranking/ranking?state=yearly' : '/ranking/ranking',
+        ),
+        onCriteriaTap: () => _showScoreCriteria(context),
+      ),
+    ),
+  ),
+  ScreenEntry(
+    number: 'C3-1',
+    name: '지역 1위 모음',
+    menu: 'ranking',
+    screen: 'region_top',
+    viewName: 'RegionTopView',
+    nodeId: '19:1494',
+    states: const ['default'],
+    golden: 'test/golden/screens/ranking/goldens/region_top_view_default.png',
+    builder: (context, _) => _stage(
+      context,
+      RegionTopView(
+        data: RankingSamples.regionTop,
+        onBackTap: () => Navigator.of(context).maybePop(),
+        onAlarmTap: () =>
+            Navigator.of(context).pushNamed('/common/notification_list'),
+        onTabTap: (i) => _replace(
+          context,
+          i == 1 ? '/ranking/ranking?state=region' : '/ranking/ranking',
+        ),
+      ),
+    ),
+  ),
+  ScreenEntry(
+    number: 'H2-D',
+    name: '점수 기준 다이얼로그',
+    menu: 'ranking',
+    screen: 'score_criteria',
+    viewName: 'ScoreCriteriaPopup',
+    nodeId: '19:1644',
+    states: const ['default'],
+    golden:
+        'test/golden/screens/ranking/goldens/score_criteria_popup_default.png',
+    builder: (context, _) => PopupStage(
+      popup: ScoreCriteriaPopup(
+        data: RankingSamples.scoreCriteria,
+        onConfirm: () => Navigator.of(context).maybePop(),
+      ),
+    ),
+  ),
 ];
+
+/// 탭 · 칩 이동 — 같은 메뉴 안에서는 쌓지 않고 바꾼다.
+void _replace(BuildContext context, String route) =>
+    Navigator.of(context).pushReplacementNamed(route);
+
+/// H2-D — 랭킹 위에 띄운다.
+void _showScoreCriteria(BuildContext context) => showDialog<void>(
+  context: context,
+  builder: (dialogContext) => Center(
+    child: ScoreCriteriaPopup(
+      data: RankingSamples.scoreCriteria,
+      onConfirm: () => Navigator.of(dialogContext).pop(),
+    ),
+  ),
+);
 
 /// 화면 뷰를 상태바 아래에 놓는 무대 (하단 inset 은 화면 뷰 규칙대로 비움).
 Widget _stage(BuildContext context, Widget view) =>

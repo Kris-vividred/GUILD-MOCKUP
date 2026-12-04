@@ -70,6 +70,8 @@ class FsRawColors {
   static const grey700 = Color(0xFF3E454B); // 매치 ALL SQUARED 원
   static const grey800 = Color(0xFF272C30); // 다크 바탕 · 퍼트 글자
   static const toastBackground = Color(0xCC555F67); // 토스트 #555F67 80%
+  static const grey400 = Color(0xFF87929C); // 지역 1위 타일 테두리 (토큰 대기)
+  static const green50 = Color(0xFFF4FCF7); // 내 지역 카드 바탕 (토큰 대기)
 }
 
 /// radius/*
