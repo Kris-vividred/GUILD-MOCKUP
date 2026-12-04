@@ -1285,6 +1285,8 @@ final screenList = <ScreenEntry>[
             ? SettingsSamples.settingMember
             : SettingsSamples.setting,
         onBackTap: () => Navigator.of(context).maybePop(),
+        onLeaveTap: () =>
+            Navigator.of(context).pushNamed('/settings/club_leave'),
         onRowTap: (row) {
           final route = switch (row.titleText) {
             '알림 설정' => '/common/notification_setting',
@@ -1293,7 +1295,9 @@ final screenList = <ScreenEntry>[
             '가입 신청 관리' => '/member/join_request',
             '클럽 정보' => '/settings/club_info_edit',
             '아지트' => '/settings/base_store',
-            '마스터 넘기기' => '/member/member_list',
+            '마스터 넘기기' => '/settings/master_transfer',
+            '클럽 해산' => '/settings/dissolve_blocked',
+            '대표 클럽' => '/settings/primary_club',
             _ => null,
           };
           if (route != null) Navigator.of(context).pushNamed(route);
@@ -1351,6 +1355,78 @@ final screenList = <ScreenEntry>[
       context,
       JoinSettingView(
         data: SettingsSamples.joinSetting,
+        onBackTap: () => Navigator.of(context).maybePop(),
+      ),
+    ),
+  ),
+  ScreenEntry(
+    number: 'F1-T',
+    name: '마스터 넘기기 시트',
+    menu: 'settings',
+    screen: 'master_transfer',
+    viewName: 'MasterTransferSheet',
+    nodeId: '19:946',
+    states: const ['default'],
+    golden:
+        'test/golden/screens/settings/goldens/master_transfer_sheet_default.png',
+    builder: (context, _) => SheetStage(
+      sheet: MasterTransferSheet(
+        data: SettingsSamples.transfer,
+        onCloseTap: () => Navigator.of(context).maybePop(),
+        onMemberTap: (_) =>
+            Navigator.of(context).pushNamed('/member/member_transfer'),
+      ),
+    ),
+  ),
+  ScreenEntry(
+    number: 'F6',
+    name: '클럽 해산 확인 · 막힘',
+    menu: 'settings',
+    screen: 'dissolve_blocked',
+    viewName: 'DissolveBlockedView',
+    nodeId: '19:977',
+    states: const ['default'],
+    golden:
+        'test/golden/screens/settings/goldens/dissolve_blocked_view_default.png',
+    builder: (context, _) => _stage(
+      context,
+      DissolveBlockedView(
+        data: SettingsSamples.dissolveBlocked,
+        onBackTap: () => Navigator.of(context).maybePop(),
+      ),
+    ),
+  ),
+  ScreenEntry(
+    number: 'F1-L',
+    name: '클럽 탈퇴 확인',
+    menu: 'settings',
+    screen: 'club_leave',
+    viewName: 'MemberConfirmPopup',
+    nodeId: '19:1007',
+    states: const ['default'],
+    golden: 'test/golden/screens/settings/goldens/club_leave_popup_default.png',
+    builder: (context, _) => PopupStage(
+      popup: MemberConfirmPopup(
+        data: SettingsSamples.leave,
+        onCancelTap: () => Navigator.of(context).maybePop(),
+        onConfirmTap: () => Navigator.of(context).maybePop(),
+      ),
+    ),
+  ),
+  ScreenEntry(
+    number: 'F4',
+    name: '대표 클럽 바꾸기',
+    menu: 'settings',
+    screen: 'primary_club',
+    viewName: 'PrimaryClubView',
+    nodeId: '19:1052',
+    states: const ['default'],
+    golden:
+        'test/golden/screens/settings/goldens/primary_club_view_default.png',
+    builder: (context, _) => _stage(
+      context,
+      PrimaryClubView(
+        data: SettingsSamples.primaryClub,
         onBackTap: () => Navigator.of(context).maybePop(),
       ),
     ),

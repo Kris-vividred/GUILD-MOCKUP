@@ -90,6 +90,9 @@ class FsAssets {
   static const trashCanThin = '$_fs/icons/trashCanThin.svg';
   static const logOut8 = '$_fs/icons/logOut8.svg';
 
+  /// 시안 icon/warning-thin (16) — F6 해산 막힘 배너
+  static const warningThin = '$_fs/icons/warningThin.svg';
+
   /// iconmonstr — A3 엠블럼 틀 · 심볼 · 정원 −/+ (시안 28:112, 토큰 대기)
   static const emblemCircle = '$_fs/icons/emblem/circleLined.svg';
   static const emblemShield = '$_fs/icons/emblem/shield1Thin.svg';

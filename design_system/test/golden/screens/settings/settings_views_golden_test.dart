@@ -37,6 +37,39 @@ void main() {
       852,
       const JoinSettingView(data: SettingsSamples.joinSetting),
     ),
+    (
+      'master_transfer_sheet_default',
+      '19:946',
+      852,
+      const Scaffold(
+        backgroundColor: FsColors.surfaceSecondary,
+        body: Align(
+          alignment: Alignment.bottomCenter,
+          child: MasterTransferSheet(data: SettingsSamples.transfer),
+        ),
+      ),
+    ),
+    (
+      'dissolve_blocked_view_default',
+      '19:977',
+      852,
+      const DissolveBlockedView(data: SettingsSamples.dissolveBlocked),
+    ),
+    (
+      'club_leave_popup_default',
+      '19:1007',
+      852,
+      const Scaffold(
+        backgroundColor: FsColors.surfaceSecondary,
+        body: Center(child: MemberConfirmPopup(data: SettingsSamples.leave)),
+      ),
+    ),
+    (
+      'primary_club_view_default',
+      '19:1052',
+      852,
+      const PrimaryClubView(data: SettingsSamples.primaryClub),
+    ),
   ];
   for (final (name, node, frameHeight, view) in cases) {
     testWidgets('$name — $node', (tester) async {

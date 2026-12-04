@@ -1,9 +1,13 @@
 import '../../assets.dart';
+import '../member/member_overlays.dart';
 import 'base_store_view.dart';
 import 'club_info_edit_view.dart';
 import 'club_setting_view.dart';
 import 'contents/setting_parts.dart';
+import 'dissolve_blocked_view.dart';
 import 'join_setting_view.dart';
+import 'primary_club_view.dart';
+import 'settings_overlays.dart';
 
 /// 클럽 설정 미리보기 · 골든 데모 값 — 시안 문구 그대로.
 class SettingsSamples {
@@ -207,5 +211,43 @@ class SettingsSamples {
     capacityText: '50명',
     capacityNoticeText: '정원은 현재 인원보다 적게 정할 수 없어요.',
     saveText: '저장',
+  );
+
+  /// 19:946 F1-T 마스터 넘기기 시트
+  static const transfer = MasterTransferSheetData(
+    titleText: '누구에게 마스터를 넘길까요?',
+    memberList: [
+      TransferMemberData(name: '운영진박', infoText: '운영진 · 이번 달 15라운드'),
+      TransferMemberData(name: '새벽골퍼', infoText: '멤버 · 이번 달 7라운드'),
+      TransferMemberData(name: '백돌이탈출', infoText: '멤버 · 이번 달 3라운드'),
+    ],
+  );
+
+  /// 19:977 F6 클럽 해산 확인 — 막힘
+  static const dissolveBlocked = DissolveBlockedViewData(
+    titleText: '강남 버디클럽 설정',
+    warningText: '진행 중인 대회가 끝나야 해산할 수 있어요',
+  );
+
+  /// 19:1007 F1-L 클럽 탈퇴 확인
+  static const leave = MemberConfirmPopupData(
+    titleText: '강남 버디클럽에서 탈퇴할까요?',
+    descriptionText: '탈퇴하면 90일 동안 이 클럽에 다시 가입할 수 없어요.',
+    cancelText: '취소',
+    confirmText: '탈퇴하기',
+  );
+
+  /// 19:1052 F4 대표 클럽 바꾸기
+  static const primaryClub = PrimaryClubViewData(
+    titleText: '대표 클럽',
+    guideText: '대표 클럽에 내 일반 라운드와 활동 점수가 쌓여요. 2차 클럽 리그도 대표 클럽으로 나가요.',
+    currentLabelText: '지금 대표 클럽',
+    currentClubName: '강남 버디클럽',
+    currentBadgeText: '대표',
+    optionLabelText: '바꿀 클럽 선택',
+    optionList: [PrimaryClubOptionData(clubName: '판교 이글스', roleText: '멤버')],
+    effectText: '12월 1일부터 바뀌어요. 11월 기록은 강남 버디클럽에 그대로 남아요.',
+    noticeText: '대표 클럽 변경은 한 달에 한 번 신청할 수 있어요.',
+    submitText: '변경 신청',
   );
 }
