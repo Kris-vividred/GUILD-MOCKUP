@@ -6,14 +6,16 @@ import '../../components/popup/fs_popup.dart';
 class MemberConfirmPopupData {
   const MemberConfirmPopupData({
     required this.titleText,
-    required this.descriptionText,
+    this.descriptionText,
     required this.cancelText,
     required this.confirmText,
   });
 
   /// '새벽골퍼님을 강퇴할까요?'
   final String titleText;
-  final String descriptionText;
+
+  /// null — 제목만 있는 확인창 (F4-C)
+  final String? descriptionText;
   final String cancelText;
 
   /// '강퇴하기' · '마스터 넘기기' · '임명하기' · '해임하기'

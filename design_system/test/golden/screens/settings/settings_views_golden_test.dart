@@ -70,6 +70,41 @@ void main() {
       852,
       const PrimaryClubView(data: SettingsSamples.primaryClub),
     ),
+    (
+      'club_setting_view_saved',
+      '44:113',
+      852,
+      const ClubSettingView(data: SettingsSamples.settingSaved),
+    ),
+    (
+      'club_info_edit_view_saved',
+      '44:206',
+      1023,
+      ClubInfoEditView(data: SettingsSamples.infoEditSaved),
+    ),
+    (
+      'primary_club_view_reserved',
+      '44:396',
+      852,
+      const PrimaryClubView(data: SettingsSamples.primaryClubReserved),
+    ),
+    (
+      'primary_club_cancel_popup_default',
+      '44:435',
+      852,
+      const Scaffold(
+        backgroundColor: FsColors.surfaceSecondary,
+        body: Center(
+          child: MemberConfirmPopup(data: SettingsSamples.primaryClubCancel),
+        ),
+      ),
+    ),
+    (
+      'club_setting_view_reserved',
+      '44:468',
+      852,
+      const ClubSettingView(data: SettingsSamples.settingReserved),
+    ),
   ];
   for (final (name, node, frameHeight, view) in cases) {
     testWidgets('$name — $node', (tester) async {

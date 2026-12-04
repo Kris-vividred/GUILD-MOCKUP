@@ -1287,21 +1287,7 @@ final screenList = <ScreenEntry>[
         onBackTap: () => Navigator.of(context).maybePop(),
         onLeaveTap: () =>
             Navigator.of(context).pushNamed('/settings/club_leave'),
-        onRowTap: (row) {
-          final route = switch (row.titleText) {
-            '알림 설정' => '/common/notification_setting',
-            '공지 관리' => '/club_home/notice_write',
-            '가입 방식·초대 코드·정원' => '/settings/join_setting',
-            '가입 신청 관리' => '/member/join_request',
-            '클럽 정보' => '/settings/club_info_edit',
-            '아지트' => '/settings/base_store',
-            '마스터 넘기기' => '/settings/master_transfer',
-            '클럽 해산' => '/settings/dissolve_blocked',
-            '대표 클럽' => '/settings/primary_club',
-            _ => null,
-          };
-          if (route != null) Navigator.of(context).pushNamed(route);
-        },
+        onRowTap: (row) => _openSettingRow(context, row),
       ),
     ),
   ),
@@ -1320,7 +1306,7 @@ final screenList = <ScreenEntry>[
       ClubInfoEditView(
         data: SettingsSamples.infoEdit,
         onBackTap: () => Navigator.of(context).maybePop(),
-        onSaveTap: () => Navigator.of(context).maybePop(),
+        onSaveTap: () => _replace(context, '/settings/club_info_edit_saved'),
       ),
     ),
   ),
@@ -1428,6 +1414,143 @@ final screenList = <ScreenEntry>[
       PrimaryClubView(
         data: SettingsSamples.primaryClub,
         onBackTap: () => Navigator.of(context).maybePop(),
+        onSubmitTap: () => _replace(context, '/settings/primary_club_reserved'),
+      ),
+    ),
+  ),
+  ScreenEntry(
+    number: 'E2-N',
+    name: '가입 신청 · 새 신청',
+    menu: 'member',
+    screen: 'join_request_new',
+    viewName: 'JoinRequestView',
+    nodeId: '44:71',
+    states: const ['default'],
+    golden: 'test/golden/screens/member/goldens/join_request_view_new.png',
+    builder: (context, _) => _stage(
+      context,
+      JoinRequestView(
+        data: MemberSamples.joinRequestNew,
+        onBackTap: () => Navigator.of(context).maybePop(),
+      ),
+    ),
+  ),
+  ScreenEntry(
+    number: 'E1-1-P',
+    name: '대표 클럽으로 정하기 확인',
+    menu: 'member',
+    screen: 'set_primary',
+    viewName: 'MemberConfirmPopup',
+    nodeId: '44:498',
+    states: const ['default'],
+    golden: 'test/golden/screens/member/goldens/set_primary_popup_default.png',
+    builder: (context, _) => PopupStage(
+      popup: MemberConfirmPopup(
+        data: MemberSamples.setPrimary,
+        onCancelTap: () => Navigator.of(context).maybePop(),
+        onConfirmTap: () =>
+            _replace(context, '/settings/club_setting_reserved'),
+      ),
+    ),
+  ),
+  ScreenEntry(
+    number: 'F3-S',
+    name: '클럽 설정 · 가입 방식 저장 뒤',
+    menu: 'settings',
+    screen: 'club_setting_saved',
+    viewName: 'ClubSettingView',
+    nodeId: '44:113',
+    states: const ['default'],
+    golden: 'test/golden/screens/settings/goldens/club_setting_view_saved.png',
+    builder: (context, _) => _stage(
+      context,
+      ClubSettingView(
+        data: SettingsSamples.settingSaved,
+        onBackTap: () => Navigator.of(context).maybePop(),
+        onLeaveTap: () =>
+            Navigator.of(context).pushNamed('/settings/club_leave'),
+        onRowTap: (row) => _openSettingRow(context, row),
+      ),
+    ),
+  ),
+  ScreenEntry(
+    number: 'F1-I-S',
+    name: '클럽 정보 저장 뒤',
+    menu: 'settings',
+    screen: 'club_info_edit_saved',
+    viewName: 'ClubInfoEditView',
+    nodeId: '44:206',
+    states: const ['default'],
+    golden:
+        'test/golden/screens/settings/goldens/club_info_edit_view_saved.png',
+    builder: (context, _) => _stage(
+      context,
+      ClubInfoEditView(
+        data: SettingsSamples.infoEditSaved,
+        onBackTap: () => Navigator.of(context).maybePop(),
+      ),
+    ),
+  ),
+  ScreenEntry(
+    number: 'F4-R',
+    name: '대표 클럽 · 변경 신청 뒤',
+    menu: 'settings',
+    screen: 'primary_club_reserved',
+    viewName: 'PrimaryClubView',
+    nodeId: '44:396',
+    states: const ['default'],
+    golden:
+        'test/golden/screens/settings/goldens/primary_club_view_reserved.png',
+    builder: (context, _) => _stage(
+      context,
+      PrimaryClubView(
+        data: SettingsSamples.primaryClubReserved,
+        onBackTap: () => Navigator.of(context).maybePop(),
+        onReservedCancelTap: () =>
+            Navigator.of(context).pushNamed('/settings/primary_club_cancel'),
+      ),
+    ),
+  ),
+  ScreenEntry(
+    number: 'F4-C',
+    name: '대표 클럽 변경 신청 취소 확인',
+    menu: 'settings',
+    screen: 'primary_club_cancel',
+    viewName: 'MemberConfirmPopup',
+    nodeId: '44:435',
+    states: const ['default'],
+    golden:
+        'test/golden/screens/settings/goldens/primary_club_cancel_popup_default.png',
+    builder: (context, _) => PopupStage(
+      popup: MemberConfirmPopup(
+        data: SettingsSamples.primaryClubCancel,
+        onCancelTap: () => Navigator.of(context).maybePop(),
+        onConfirmTap: () => Navigator.of(context).maybePop(),
+      ),
+    ),
+  ),
+  ScreenEntry(
+    number: 'F1-R',
+    name: '클럽 설정 · 대표 클럽 신청 뒤',
+    menu: 'settings',
+    screen: 'club_setting_reserved',
+    viewName: 'ClubSettingView',
+    nodeId: '44:468',
+    states: const ['default'],
+    golden:
+        'test/golden/screens/settings/goldens/club_setting_view_reserved.png',
+    builder: (context, _) => _stage(
+      context,
+      ClubSettingView(
+        data: SettingsSamples.settingReserved,
+        onBackTap: () => Navigator.of(context).maybePop(),
+        onLeaveTap: () =>
+            Navigator.of(context).pushNamed('/settings/club_leave'),
+        onRowTap: (row) => Navigator.of(context).pushNamed(
+          row.titleText == '대표 클럽'
+              ? '/settings/primary_club_reserved'
+              : '/common/notification_setting',
+        ),
       ),
     ),
   ),
@@ -1692,4 +1815,21 @@ class _InviteCodeDemoState extends State<_InviteCodeDemo> {
       onPrimaryTap: () => Navigator.of(widget.sheetContext).pop(),
     );
   }
+}
+
+/// F1 클럽 설정 줄을 누르면 가는 곳.
+void _openSettingRow(BuildContext context, SettingRowData row) {
+  final route = switch (row.titleText) {
+    '알림 설정' => '/common/notification_setting',
+    '공지 관리' => '/club_home/notice_write',
+    '가입 방식·초대 코드·정원' => '/settings/join_setting',
+    '가입 신청 관리' => '/member/join_request',
+    '클럽 정보' => '/settings/club_info_edit',
+    '아지트' => '/settings/base_store',
+    '마스터 넘기기' => '/settings/master_transfer',
+    '클럽 해산' => '/settings/dissolve_blocked',
+    '대표 클럽' => '/settings/primary_club',
+    _ => null,
+  };
+  if (route != null) Navigator.of(context).pushNamed(route);
 }

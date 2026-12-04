@@ -96,6 +96,36 @@ class ClubInfoEditViewData {
   final String regionText;
   final String saveText;
   final String? toastText;
+
+  /// 같은 값에 토스트만 바꾼 복사본 — F1-I-S 저장 뒤.
+  ClubInfoEditViewData withToast(String? toastText) => ClubInfoEditViewData(
+    titleText: titleText,
+    guideText: guideText,
+    emblemText: emblemText,
+    emblemDescText: emblemDescText,
+    frameTitleText: frameTitleText,
+    frameIconList: frameIconList,
+    selectedFrameIndex: selectedFrameIndex,
+    symbolTitleText: symbolTitleText,
+    symbolSubText: symbolSubText,
+    symbolTextChipText: symbolTextChipText,
+    symbolList: symbolList,
+    selectedSymbolIndex: selectedSymbolIndex,
+    backgroundColorTitleText: backgroundColorTitleText,
+    backgroundColorSubText: backgroundColorSubText,
+    colorNameList: colorNameList,
+    selectedBackgroundIndex: selectedBackgroundIndex,
+    symbolColorTitleText: symbolColorTitleText,
+    selectedSymbolColorIndex: selectedSymbolColorIndex,
+    nameTitleText: nameTitleText,
+    nameValueText: nameValueText,
+    introTitleText: introTitleText,
+    introValueText: introValueText,
+    regionTitleText: regionTitleText,
+    regionText: regionText,
+    saveText: saveText,
+    toastText: toastText,
+  );
 }
 
 /// F1-I 클럽 정보 수정 — 시안 19:225.

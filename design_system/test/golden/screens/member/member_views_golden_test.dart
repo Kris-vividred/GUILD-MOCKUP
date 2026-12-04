@@ -116,6 +116,21 @@ void main() {
         ),
       ),
     ),
+    (
+      'join_request_view_new',
+      '44:71',
+      852,
+      const JoinRequestView(data: MemberSamples.joinRequestNew),
+    ),
+    (
+      'set_primary_popup_default',
+      '44:498',
+      852,
+      const Scaffold(
+        backgroundColor: FsColors.surfaceSecondary,
+        body: Center(child: MemberConfirmPopup(data: MemberSamples.setPrimary)),
+      ),
+    ),
   ];
   for (final (name, node, frameHeight, view) in cases) {
     testWidgets('$name — $node', (tester) async {

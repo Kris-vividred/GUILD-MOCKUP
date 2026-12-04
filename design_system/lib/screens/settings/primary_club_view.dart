@@ -28,14 +28,14 @@ class PrimaryClubViewData {
     required this.currentLabelText,
     required this.currentClubName,
     required this.currentBadgeText,
-    this.reservedBadgeText,
+    this.reservedText,
+    this.reservedCancelText,
     required this.optionLabelText,
     required this.optionList,
     this.selectedOptionIndex,
     required this.effectText,
     required this.noticeText,
     required this.submitText,
-    this.isSubmitted = false,
     this.toastText,
   });
 
@@ -50,8 +50,12 @@ class PrimaryClubViewData {
   final String currentClubName;
   final String currentBadgeText;
 
-  /// F4-R 신청 뒤 — 바꿀 클럽 옆 '12월부터 대표'
-  final String? reservedBadgeText;
+  /// F4-R 신청 뒤 — 변경 신청 상자 '12월 1일부터 판교 이글스'.
+  /// 값이 있으면 고르기 · 안내 · 아래 버튼 대신 이 상자만 보인다.
+  final String? reservedText;
+
+  /// 상자 오른쪽 '신청 취소'
+  final String? reservedCancelText;
 
   /// '바꿀 클럽 선택'
   final String optionLabelText;
@@ -66,15 +70,12 @@ class PrimaryClubViewData {
   /// '대표 클럽 변경은 한 달에 한 번 신청할 수 있어요.'
   final String noticeText;
 
-  /// '변경 신청' · F4-R '신청 취소'
+  /// '변경 신청'
   final String submitText;
-
-  /// F4-R — 신청을 마친 상태 (선 버튼)
-  final bool isSubmitted;
   final String? toastText;
 }
 
-/// F4 대표 클럽 바꾸기 — 시안 19:1052.
+/// F4 대표 클럽 바꾸기 — 시안 19:1052 · F4-R 변경 신청 후 44:396.
 class PrimaryClubView extends StatelessWidget {
   const PrimaryClubView({
     super.key,
@@ -82,6 +83,7 @@ class PrimaryClubView extends StatelessWidget {
     this.onBackTap,
     this.onOptionTap,
     this.onSubmitTap,
+    this.onReservedCancelTap,
   });
 
   final PrimaryClubViewData data;
@@ -89,12 +91,16 @@ class PrimaryClubView extends StatelessWidget {
   final ValueChanged<int>? onOptionTap;
   final VoidCallback? onSubmitTap;
 
+  /// F4-R '신청 취소' — F4-C 확인창으로 간다.
+  final VoidCallback? onReservedCancelTap;
+
   @override
   Widget build(BuildContext context) {
     final secondary = FsTypography.mediumC1.copyWith(
       color: FsColors.contentsSecondary,
     );
     final selected = data.selectedOptionIndex;
+    final isReserved = data.reservedText != null;
     final children = <Widget>[
       Text(
         data.guideText,
@@ -119,58 +125,58 @@ class PrimaryClubView extends StatelessWidget {
         ],
       ),
       const FsDivider(type: FsDividerType.thin),
-      Text(data.optionLabelText, style: secondary),
-      for (var i = 0; i < data.optionList.length; i++)
-        GestureDetector(
-          onTap: onOptionTap == null ? null : () => onOptionTap!(i),
-          behavior: HitTestBehavior.opaque,
-          child: Row(
-            children: [
-              FsRadio(
-                state: i == selected ? FsCheckState.on : FsCheckState.off,
-              ),
-              const SizedBox(width: FsSpacing.gapContents2xl),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        Text(
-                          data.optionList[i].clubName,
-                          style:
-                              (i == selected
-                                      ? FsTypography.boldH6
-                                      : FsTypography.regularH8)
-                                  .copyWith(color: FsColors.contentsPrimary),
-                        ),
-                        if (i == selected &&
-                            data.reservedBadgeText != null) ...[
-                          const SizedBox(width: FsSpacing.gapContentsMd),
-                          FsBadge(
-                            color: FsBadgeColor.grey300,
-                            text: data.reservedBadgeText!,
+      if (isReserved)
+        _ReservedBox(
+          text: data.reservedText!,
+          cancelText: data.reservedCancelText ?? '',
+          onCancelTap: onReservedCancelTap,
+        )
+      else ...[
+        Text(data.optionLabelText, style: secondary),
+        for (var i = 0; i < data.optionList.length; i++)
+          GestureDetector(
+            onTap: onOptionTap == null ? null : () => onOptionTap!(i),
+            behavior: HitTestBehavior.opaque,
+            child: Row(
+              children: [
+                FsRadio(
+                  state: i == selected ? FsCheckState.on : FsCheckState.off,
+                ),
+                const SizedBox(width: FsSpacing.gapContents2xl),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Text(
+                            data.optionList[i].clubName,
+                            style:
+                                (i == selected
+                                        ? FsTypography.boldH6
+                                        : FsTypography.regularH8)
+                                    .copyWith(color: FsColors.contentsPrimary),
                           ),
                         ],
-                      ],
-                    ),
-                    const SizedBox(height: FsSpacing.gapContentsXs),
-                    Text(data.optionList[i].roleText, style: secondary),
-                  ],
+                      ),
+                      const SizedBox(height: FsSpacing.gapContentsXs),
+                      Text(data.optionList[i].roleText, style: secondary),
+                    ],
+                  ),
                 ),
-              ),
-              const SizedBox(width: FsSpacing.gapContents2xl),
-              const CirclePlaceholder(size: 32, text: '엠'),
-            ],
+                const SizedBox(width: FsSpacing.gapContents2xl),
+                const CirclePlaceholder(size: 32, text: '엠'),
+              ],
+            ),
+          ),
+        Text(
+          data.effectText,
+          style: FsTypography.regularH11.copyWith(
+            color: FsColors.contentsPrimary,
           ),
         ),
-      Text(
-        data.effectText,
-        style: FsTypography.regularH11.copyWith(
-          color: FsColors.contentsPrimary,
-        ),
-      ),
-      Text(data.noticeText, style: secondary),
+        Text(data.noticeText, style: secondary),
+      ],
     ];
 
     return Material(
@@ -201,33 +207,80 @@ class PrimaryClubView extends StatelessWidget {
                   ),
                 ),
               ),
-              CompetitionBottomBar(
-                child: data.isSubmitted
-                    ? FsButton(
-                        size: FsButtonSize.sm,
-                        type: FsButtonType.line,
-                        btnText: data.submitText,
-                        onTap: onSubmitTap,
-                      )
-                    : FsButton(
-                        size: FsButtonSize.sm,
-                        // 시안: 고르기 전에는 회색(꺼짐) 버튼
-                        color: selected == null
-                            ? FsButtonColor.grey
-                            : FsButtonColor.primary,
-                        btnText: data.submitText,
-                        onTap: selected == null ? null : onSubmitTap,
-                      ),
-              ),
+              if (!isReserved)
+                CompetitionBottomBar(
+                  child: FsButton(
+                    size: FsButtonSize.sm,
+                    // 시안: 고르기 전에는 회색(꺼짐) 버튼
+                    color: selected == null
+                        ? FsButtonColor.grey
+                        : FsButtonColor.primary,
+                    btnText: data.submitText,
+                    onTap: selected == null ? null : onSubmitTap,
+                  ),
+                ),
             ],
           ),
           if (data.toastText != null)
             Positioned(
               left: FsSpacing.paddingContentsMd,
               right: FsSpacing.paddingContentsMd,
-              bottom: FsSpacing.paddingScreenBottom + 70,
+              // 아래 버튼이 있으면 그 위, 없으면 화면 아래 40
+              bottom: FsSpacing.paddingScreenBottom + (isReserved ? 0 : 70),
               child: FsToast(textNotice: data.toastText!),
             ),
+        ],
+      ),
+    );
+  }
+}
+
+/// F4-R 변경 신청 상자 — gray/50 바탕 · gray/200 테두리 1 · 안쪽 12 ·
+/// 둥글기 md (시안 44:427).
+class _ReservedBox extends StatelessWidget {
+  const _ReservedBox({
+    required this.text,
+    required this.cancelText,
+    this.onCancelTap,
+  });
+
+  final String text;
+  final String cancelText;
+  final VoidCallback? onCancelTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(FsSpacing.paddingContentsMd),
+      decoration: BoxDecoration(
+        color: FsColors.surfaceSecondary,
+        border: Border.all(
+          color: FsColors.borderSecondary,
+          width: FsStroke.default_,
+        ),
+        borderRadius: BorderRadius.circular(FsRadius.md),
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(
+              text,
+              style: FsTypography.boldH6.copyWith(
+                color: FsColors.contentsPrimary,
+              ),
+            ),
+          ),
+          const SizedBox(width: FsSpacing.gapContentsLg),
+          GestureDetector(
+            onTap: onCancelTap,
+            behavior: HitTestBehavior.opaque,
+            child: Text(
+              cancelText,
+              style: FsTypography.regularH11.copyWith(
+                color: FsColors.contentsSecondary,
+              ),
+            ),
+          ),
         ],
       ),
     );

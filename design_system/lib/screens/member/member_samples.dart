@@ -214,6 +214,39 @@ class MemberSamples {
     approveText: '승인',
   );
 
+  /// 44:71 E2-N 새 가입 신청이 들어온 뒤 — 3건
+  static const joinRequestNew = JoinRequestViewData(
+    titleText: '가입 신청 3건',
+    noticeText: '지금 멤버 10/30명 · 20명 더 받을 수 있어요',
+    cardList: [
+      JoinRequestCardData(
+        name: '신입골퍼',
+        statText: '누적 5라운드 · 평균 79.4타 · 11/9 신청',
+        metaText: '소속 클럽 없음 · 주 활동 지역 경기',
+      ),
+      JoinRequestCardData(
+        name: '분당새내기',
+        statText: '누적 3라운드 · 평균 85.3타 · 11/10 신청',
+        metaText: '소속 클럽 없음 · 주 활동 지역 경기',
+      ),
+      JoinRequestCardData(
+        name: '재가입대기',
+        statText: '누적 3라운드 · 평균 78타 · 11/12 신청',
+        metaText: '소속 클럽 없음 · 주 활동 지역 경남',
+      ),
+    ],
+    rejectText: '거절',
+    approveText: '승인',
+  );
+
+  /// 44:498 E1-1-P 이 클럽을 대표 클럽으로 정하기 확인
+  static const setPrimary = MemberConfirmPopupData(
+    titleText: '이 클럽을 대표 클럽으로 정할까요?',
+    descriptionText: '다음 달 1일부터 바뀌어요. 대표 클럽은 한 달에 한 번 바꿀 수 있어요.',
+    cancelText: '취소',
+    confirmText: '대표 클럽으로 정하기',
+  );
+
   /// 18:1779 E3-K 강퇴 확인
   static const kick = MemberConfirmPopupData(
     titleText: '새벽골퍼님을 강퇴할까요?',
