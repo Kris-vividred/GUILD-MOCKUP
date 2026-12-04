@@ -31,6 +31,20 @@ void main() {
       858,
       const CompetitionResultView(data: CompetitionSamples.result),
     ),
+    (
+      'competition_create_view_default',
+      '19:611',
+      1448,
+      const CompetitionCreateView(data: CompetitionSamples.create),
+    ),
+    (
+      'competition_create_confirm_view_default',
+      '19:655',
+      858,
+      const CompetitionCreateConfirmView(
+        data: CompetitionSamples.createConfirm,
+      ),
+    ),
   ];
   for (final (name, node, frameHeight, view) in cases) {
     testWidgets('$name — $node', (tester) async {

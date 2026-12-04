@@ -59,6 +59,8 @@ export 'screens/explore/club_create_view.dart';
 export 'screens/explore/club_detail_view.dart';
 export 'screens/club_home/club_home_view.dart';
 export 'screens/club_home/contents/club_cover.dart';
+export 'screens/competition/competition_create_confirm_view.dart';
+export 'screens/competition/competition_create_view.dart';
 export 'screens/competition/competition_detail_view.dart';
 export 'screens/competition/competition_list_view.dart';
 export 'screens/competition/competition_result_view.dart';

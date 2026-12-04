@@ -23,6 +23,8 @@ flutter:
     - assets/fs/arrow/
     - assets/fs/icons/
     - assets/fs/icons/emblem/
+    # 허브 FsTextfield 가 'assets/fs/input/' 에서 화살표를 찾는다 (시안 arrow/filled Down)
+    - assets/fs/input/
     - assets/fs/main/
     - assets/fs/nav/
     - assets/fs/scorecard/

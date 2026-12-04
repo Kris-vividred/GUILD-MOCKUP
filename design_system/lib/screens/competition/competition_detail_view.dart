@@ -105,7 +105,7 @@ class CompetitionDetailView extends StatelessWidget {
             ),
         ],
       ),
-      _InfoCard(rowList: data.infoRowList),
+      CompetitionInfoCard(rowList: data.infoRowList),
       CompetitionSectionTitle(
         titleText: data.leaderboardTitleText,
         subText: data.leaderboardSubText,
@@ -160,22 +160,7 @@ class CompetitionDetailView extends StatelessWidget {
             ),
           ),
           if (myRank != null)
-            Container(
-              padding: const EdgeInsets.fromLTRB(
-                FsSpacing.paddingContentsXl,
-                FsSpacing.paddingContentsMd,
-                FsSpacing.paddingContentsXl,
-                FsSpacing.paddingContentsXl,
-              ),
-              decoration: const BoxDecoration(
-                color: FsColors.backgroundPrimary,
-                border: Border(
-                  top: BorderSide(
-                    color: FsColors.borderSecondary,
-                    width: FsStroke.default_,
-                  ),
-                ),
-              ),
+            CompetitionBottomBar(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -246,58 +231,6 @@ class LeaderboardRow extends StatelessWidget {
           Text(data.playCountText, style: record),
           const SizedBox(width: FsSpacing.gapContentsSm),
           Text(data.scoreText, style: record),
-        ],
-      ),
-    );
-  }
-}
-
-/// 대회 정보 카드 — 라벨 72 · 값 (시안 19:368).
-class _InfoCard extends StatelessWidget {
-  const _InfoCard({required this.rowList});
-
-  final List<InfoRowData> rowList;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(FsSpacing.paddingContentsMd),
-      decoration: BoxDecoration(
-        border: Border.all(
-          color: FsColors.borderSecondary,
-          width: FsStroke.default_,
-        ),
-        borderRadius: BorderRadius.circular(FsRadius.md),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          for (var i = 0; i < rowList.length; i++) ...[
-            if (i > 0) const SizedBox(height: FsSpacing.gapContentsLg),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                SizedBox(
-                  width: 72,
-                  child: Text(
-                    rowList[i].labelText,
-                    style: FsTypography.mediumC1.copyWith(
-                      color: FsColors.contentsSecondary,
-                    ),
-                  ),
-                ),
-                const SizedBox(width: FsSpacing.gapContents2xl),
-                Expanded(
-                  child: Text(
-                    rowList[i].valueText,
-                    style: FsTypography.regularH8.copyWith(
-                      color: FsColors.contentsPrimary,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ],
         ],
       ),
     );

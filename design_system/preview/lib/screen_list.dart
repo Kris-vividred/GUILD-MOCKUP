@@ -745,6 +745,8 @@ final screenList = <ScreenEntry>[
               ? '/competition/competition_list?state=ended'
               : '/competition/competition_list',
         ),
+        onOpenTap: () =>
+            Navigator.of(context).pushNamed('/competition/competition_create'),
         onCompetitionTap: (_) => Navigator.of(context).pushNamed(
           state == 'ended'
               ? '/competition/competition_result'
@@ -786,6 +788,48 @@ final screenList = <ScreenEntry>[
       CompetitionResultView(
         data: CompetitionSamples.result,
         onBackTap: () => Navigator.of(context).maybePop(),
+      ),
+    ),
+  ),
+  ScreenEntry(
+    number: 'D4',
+    name: '대회 개설',
+    menu: 'competition',
+    screen: 'competition_create',
+    viewName: 'CompetitionCreateView',
+    nodeId: '19:611',
+    states: const ['default'],
+    golden:
+        'test/golden/screens/competition/goldens/competition_create_view_default.png',
+    builder: (context, _) => _stage(
+      context,
+      CompetitionCreateView(
+        data: CompetitionSamples.create,
+        onBackTap: () => Navigator.of(context).maybePop(),
+        // 시안 상태는 '다음' 비활성 — 다 채운 상태가 오면 D5로 넘어간다
+        onNextTap: () => Navigator.of(
+          context,
+        ).pushNamed('/competition/competition_create_confirm'),
+      ),
+    ),
+  ),
+  ScreenEntry(
+    number: 'D5',
+    name: '대회 개설 확인',
+    menu: 'competition',
+    screen: 'competition_create_confirm',
+    viewName: 'CompetitionCreateConfirmView',
+    nodeId: '19:655',
+    states: const ['default'],
+    golden:
+        'test/golden/screens/competition/goldens/competition_create_confirm_view_default.png',
+    builder: (context, _) => _stage(
+      context,
+      CompetitionCreateConfirmView(
+        data: CompetitionSamples.createConfirm,
+        onBackTap: () => Navigator.of(context).maybePop(),
+        onEditTap: () => Navigator.of(context).maybePop(),
+        onConfirmTap: () => _replace(context, '/competition/competition_list'),
       ),
     ),
   ),

@@ -1,4 +1,6 @@
 import '../explore/contents/club_detail_parts.dart' show InfoRowData;
+import 'competition_create_confirm_view.dart';
+import 'competition_create_view.dart';
 import 'competition_detail_view.dart';
 import 'competition_list_view.dart';
 import 'competition_result_view.dart';
@@ -197,5 +199,69 @@ class CompetitionSamples {
         isMine: true,
       ),
     ],
+  );
+
+  /// 19:611 D4 대회 개설 — 아지트 매장 고름 · '다음' 비활성
+  static const create = CompetitionCreateViewData(
+    titleText: '대회 개설',
+    quotaText: '이번 달 일반 대회 2/4회 · 아지트 대회 1/4회 개설했어요',
+    nameTitleText: '대회 이름',
+    nameSubText: '목록에서 잘리지 않게 짧게 지어 주세요',
+    namePlaceholderText: '11월 월례회',
+    nameCountText: '0/20',
+    periodTitleText: '기간',
+    periodSubText: '같은 달 안에서 1일~4주까지 정할 수 있어요',
+    startDateText: '11/13 (금)',
+    endDateText: '11/19 (목)',
+    courseTitleText: '코스',
+    courseText: '레이크 코스',
+    holeList: ['9홀', '18홀'],
+    selectedHoleIndex: 1,
+    modeTitleText: '경기 방식',
+    modeList: ['스트로크', '신페리오'],
+    selectedModeIndex: 1,
+    envTitleText: '환경',
+    envList: [
+      CompetitionOptionData(labelText: '바람', valueText: '바람 없음'),
+      CompetitionOptionData(labelText: '그린 난이도', valueText: '쉬움'),
+      CompetitionOptionData(labelText: '멀리건', valueText: '없음'),
+    ],
+    playCountTitleText: '참가 횟수',
+    playCountSubText: '베스트 1개만 반영돼요',
+    playCountText: '3회',
+    storeTitleText: '매장 지정',
+    storeSubText: '정한 매장에서 친 라운드만 인정해요',
+    storeList: [
+      CompetitionStoreData(nameText: '가야스크린골프', badgeText: '아지트'),
+      CompetitionStoreData(nameText: '다른 매장 선택'),
+      CompetitionStoreData(nameText: '모든 매장'),
+    ],
+    selectedStoreIndex: 0,
+    storeGuideText: '아지트 대회라 일반 대회 횟수는 그대로예요.\n개설하면 이번 달 아지트 대회는 2/4회가 돼요.',
+    storeNoticeText: '참가하는 사람은 입장할 때 동의하고 이 클럽 멤버가 돼요',
+    awardTitleText: '시상',
+    awardList: ['메달리스트', '롱기스트', '니어리스트'],
+    targetTitleText: '참가 대상',
+    targetText: '클럽 멤버 + 입장하며 가입한 참가자',
+    targetNoticeText: '참가 대상은 바꿀 수 없어요. 멤버가 아닌 사람의 라운드는 집계에서 빠져요.',
+    nextText: '다음',
+  );
+
+  /// 19:655 D5 대회 개설 확인
+  static const createConfirm = CompetitionCreateConfirmViewData(
+    titleText: '대회 개설',
+    headlineText: '[강남 버디클럽] 테스트',
+    questionText: '이대로 대회를 개설할까요?',
+    infoRowList: [
+      InfoRowData(labelText: '대회 이름', valueText: '[강남 버디클럽] 테스트'),
+      InfoRowData(labelText: '기간', valueText: '11/13 ~ 11/19 (7일)'),
+      InfoRowData(labelText: '코스', valueText: '레이크 코스 18홀 · 신페리오'),
+      InfoRowData(labelText: '참가 횟수', valueText: '1인 3회'),
+      InfoRowData(labelText: '매장', valueText: '모든 매장'),
+    ],
+    alarmText: '개설하면 멤버 16명에게 알림이 가요.\n이번 달 일반 대회는 3/4회가 돼요.',
+    noticeText: '대회가 시작되기 전까지는 개설자와 마스터가 수정할 수 있어요.\n시작 전에 취소하면 개설 횟수에서 빠져요.',
+    editText: '수정',
+    confirmText: '대회 개설',
   );
 }
