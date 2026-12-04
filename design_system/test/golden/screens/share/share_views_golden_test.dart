@@ -20,6 +20,12 @@ void main() {
       _sheet(const ReportSheet(data: ShareSamples.report)),
     ),
     (
+      'report_sheet_notice',
+      '36:819',
+      852,
+      _sheet(const ReportSheet(data: ShareSamples.reportNotice)),
+    ),
+    (
       'share_sheet_default',
       '28:8',
       852,

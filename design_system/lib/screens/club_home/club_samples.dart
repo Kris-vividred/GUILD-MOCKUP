@@ -1,6 +1,7 @@
 import 'club_home_view.dart';
 import 'club_notice_popup.dart';
 import 'club_switch_sheet.dart';
+import 'notice_delete_popup.dart';
 import 'notice_write_view.dart';
 
 /// 내 클럽 메뉴 샘플 — 시안 문구 그대로 (골든 · 미리보기용).
@@ -151,5 +152,12 @@ class ClubSamples {
       ),
     ],
     openMenuIndex: 0,
+  );
+
+  /// 36:938 F5-D 공지 지우기 확인
+  static const noticeDelete = NoticeDeletePopupData(
+    titleText: '이 공지를 삭제할까요?',
+    cancelText: '취소',
+    confirmText: '삭제',
   );
 }

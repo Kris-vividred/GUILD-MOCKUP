@@ -18,6 +18,18 @@ class ShareSamples {
     confirmText: '신고하기',
   );
 
+  /// 36:819 G1-N 신고하기 — 공지 대상 (G1 시트 · 대상 줄만 다름)
+  static const reportNotice = ReportSheetData(
+    titleText: '신고하기',
+    targetText: '대상: “11월 월례회 안내” (공지)',
+    questionText: '신고 이유를 골라 주세요',
+    reasonList: ['욕설·비하', '광고·도배', '사칭', '기타'],
+    inputPlaceholderText: '한 줄로 알려 주세요 (선택)',
+    noticeText: '신고한 사실은 상대에게 알리지 않아요.',
+    cancelText: '취소',
+    confirmText: '신고하기',
+  );
+
   /// 28:8 G2 공유 시트
   static const share = ShareSheetData(
     titleText: '공유하기',

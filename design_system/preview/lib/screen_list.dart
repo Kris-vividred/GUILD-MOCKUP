@@ -598,7 +598,16 @@ final screenList = <ScreenEntry>[
           builder: (dialogContext) => Center(
             child: ClubNoticePopup(
               data: ClubSamples.notice,
-              onReportTap: () => Navigator.of(dialogContext).pop(),
+              onReportTap: () {
+                Navigator.of(dialogContext).pop();
+                _showSheet(
+                  context,
+                  (sheetContext) => _ReportSheetDemo(
+                    data: ShareSamples.reportNotice,
+                    onClose: () => Navigator.of(sheetContext).pop(),
+                  ),
+                );
+              },
               onCloseTap: () => Navigator.of(dialogContext).pop(),
             ),
           ),
@@ -658,6 +667,42 @@ final screenList = <ScreenEntry>[
         data: ClubSamples.noticeWrite,
         onBackTap: () => Navigator.of(context).maybePop(),
         onPostTap: () => Navigator.of(context).maybePop(),
+        onMenuItemTap: (_, m) {
+          // 마지막 칸 '삭제' → F5-D
+          if (m !=
+              ClubSamples.noticeWrite.pastNoticeList[0].menuTextList.length -
+                  1) {
+            return;
+          }
+          showDialog<void>(
+            context: context,
+            builder: (dialogContext) => Center(
+              child: NoticeDeletePopup(
+                data: ClubSamples.noticeDelete,
+                onCancelTap: () => Navigator.of(dialogContext).pop(),
+                onConfirmTap: () => Navigator.of(dialogContext).pop(),
+              ),
+            ),
+          );
+        },
+      ),
+    ),
+  ),
+  ScreenEntry(
+    number: 'F5-D',
+    name: '공지 지우기 확인',
+    menu: 'club_home',
+    screen: 'notice_delete',
+    viewName: 'NoticeDeletePopup',
+    nodeId: '36:938',
+    states: const ['default'],
+    golden:
+        'test/golden/screens/club_home/goldens/notice_delete_popup_default.png',
+    builder: (context, _) => PopupStage(
+      popup: NoticeDeletePopup(
+        data: ClubSamples.noticeDelete,
+        onCancelTap: () => Navigator.of(context).maybePop(),
+        onConfirmTap: () => Navigator.of(context).maybePop(),
       ),
     ),
   ),
@@ -672,6 +717,22 @@ final screenList = <ScreenEntry>[
     golden: 'test/golden/screens/share/goldens/report_sheet_default.png',
     builder: (context, _) => SheetStage(
       sheet: _ReportSheetDemo(onClose: () => Navigator.of(context).maybePop()),
+    ),
+  ),
+  ScreenEntry(
+    number: 'G1-N',
+    name: '신고하기 — 공지 대상',
+    menu: 'share',
+    screen: 'report_notice',
+    viewName: 'ReportSheet',
+    nodeId: '36:819',
+    states: const ['default'],
+    golden: 'test/golden/screens/share/goldens/report_sheet_notice.png',
+    builder: (context, _) => SheetStage(
+      sheet: _ReportSheetDemo(
+        data: ShareSamples.reportNotice,
+        onClose: () => Navigator.of(context).maybePop(),
+      ),
     ),
   ),
   ScreenEntry(
@@ -729,9 +790,13 @@ void _showScoreCriteria(BuildContext context) => showDialog<void>(
 
 /// G1 신고 시트 — 이유를 누르면 라디오가 켜지게 미리보기에서만 상태를 든다.
 class _ReportSheetDemo extends StatefulWidget {
-  const _ReportSheetDemo({required this.onClose});
+  const _ReportSheetDemo({
+    required this.onClose,
+    this.data = ShareSamples.report,
+  });
 
   final VoidCallback onClose;
+  final ReportSheetData data;
 
   @override
   State<_ReportSheetDemo> createState() => _ReportSheetDemoState();
@@ -742,7 +807,7 @@ class _ReportSheetDemoState extends State<_ReportSheetDemo> {
 
   @override
   Widget build(BuildContext context) {
-    const d = ShareSamples.report;
+    final d = widget.data;
     return ReportSheet(
       data: ReportSheetData(
         titleText: d.titleText,

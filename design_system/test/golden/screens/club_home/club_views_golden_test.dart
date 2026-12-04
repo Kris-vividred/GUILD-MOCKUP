@@ -40,6 +40,15 @@ void main() {
       860,
       const NoticeWriteView(data: ClubSamples.noticeWrite),
     ),
+    (
+      'notice_delete_popup_default',
+      '36:938',
+      860,
+      const Scaffold(
+        backgroundColor: FsColors.surfaceSecondary,
+        body: Center(child: NoticeDeletePopup(data: ClubSamples.noticeDelete)),
+      ),
+    ),
   ];
   for (final (name, node, frameHeight, view) in cases) {
     testWidgets('$name — $node', (tester) async {

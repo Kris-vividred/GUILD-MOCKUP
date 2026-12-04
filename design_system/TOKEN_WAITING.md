@@ -368,3 +368,14 @@
 | F5 · '…' 메뉴 | 흰 카드 · radius 10 · 그림자 0 4 7 6% · 칸 아이콘 User Icon 12 · 글자 gray/800 | 숫자 radius · 그림자 · 시안 아이콘 받아 userSolid12 · FsRawColors.grey800 | Radius 10 · Shadow — 메뉴 · 메뉴 아이콘 정하기 |
 | F5 · '…' 메뉴 자리 | 목록 사이에 끼워 그림 (아래 줄이 밀림) | 열린 줄 아래에 끼워 그림 — 실제 앱은 겹쳐 뜨는 메뉴로 | 남은 차이 |
 | F5 · 메뉴 주석 | '고정 안 된 공지는 수정 · 홈 맨 위에 고정 · 삭제' | 샘플 menuTextList 로 반영 · 주석은 그리지 않음 | — |
+
+## 클럽(길드) · 공지 신고 · 공지 지우기 (G1-N · F5-D)
+
+| 화면 · 파일 | 시안 값 | 지금 쓴 것 | 요청할 토큰 |
+|---|---|---|---|
+| G1-N · share_sheets.dart ReportSheet | G1 과 같은 시트 · 대상 줄만 '“11월 월례회 안내” (공지)' | G1 ReportSheet 그대로 · 샘플 reportNotice 만 추가 | — |
+| G1-N (G1 공통) · 시트 간격 | contents 위 20 · 아래 30 · 묶음 사이 18 | 허브 시트 기본 여백 · 묶음 사이 10 (G1 과 같음) | 허브 시트 contents 여백 (A4 · B2 와 같은 결정) |
+| G1-N (G1 공통) · 한 줄 입력 | 아래 글자 수 '0/60' | 허브 FsInputDefault hasFoot false — 글자 수 없음 | 남은 차이 (G1 도 같음) |
+| G1-N (G1 공통) · 아래 버튼 | 취소 = 흰 바탕 얇은 테두리 · 신고하기 = 이유 고르기 전 연초록(primary-disabled) | 허브 FsBottomSheet 두 버튼 (취소 회색 · 신고하기 초록) — 허브 시트에 버튼 disabled 없음 | 허브 시트 버튼 disabled · 취소 버튼 모양 (결정 필요) |
+| F5-D · notice_delete_popup.dart | 제목만 있는 확인창 · 취소 · 삭제 | FsPopup (A2-C 와 같은 틀) | — |
+| F5-D · 배경 | F5 위 딤 | 골든은 회색 무대 · 미리보기는 F5 '…' → 삭제 → 팝업 | 남은 차이 |
