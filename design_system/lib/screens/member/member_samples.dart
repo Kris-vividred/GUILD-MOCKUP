@@ -1,0 +1,214 @@
+import 'contents/member_parts.dart';
+import 'join_request_view.dart';
+import 'member_list_view.dart';
+import 'member_sheets.dart';
+
+/// 멤버 미리보기 · 골든 데모 값 — 시안 문구 그대로.
+class MemberSamples {
+  MemberSamples._();
+
+  static const _tabTextList = ['홈', '랭킹', '대회', '멤버'];
+
+  static const _staffRow = MemberRowData(
+    initialText: '운',
+    name: '운영진박',
+    subText: '이번 달 15라운드',
+    finishText: '대회 완주 14회',
+    finishBadgeText: '10회',
+  );
+
+  static const _memberRowList = [
+    MemberRowData(
+      initialText: '새',
+      name: '새벽골퍼',
+      subText: '이번 달 7라운드',
+      finishText: '대회 완주 9회',
+    ),
+    MemberRowData(initialText: '백', name: '백돌이탈출', subText: '이번 달 3라운드'),
+  ];
+
+  /// 18:1281 E1 멤버 목록 — 운영진 이상 (마스터 본인)
+  static const list = MemberListViewData(
+    clubName: '강남 버디클럽',
+    primaryBadgeText: '대표',
+    isStaff: true,
+    tabTextList: _tabTextList,
+    countText: '멤버 16/50',
+    inviteText: '초대 코드 공유',
+    searchPlaceholderText: '닉네임으로 찾기',
+    groupList: [
+      MemberGroupData(
+        titleText: '마스터',
+        rowList: [
+          MemberRowData(
+            initialText: '김',
+            name: '김마스터 (나)',
+            subText: '이번 달 7라운드',
+            finishText: '대회 완주 52회',
+            finishBadgeText: '50회',
+          ),
+        ],
+      ),
+      MemberGroupData(titleText: '운영진 1/3', rowList: [_staffRow]),
+      MemberGroupData(
+        titleText: '멤버 14',
+        rowList: [
+          ..._memberRowList,
+          MemberRowData(
+            initialText: '버',
+            name: '버디헌터',
+            subText: '이번 달 2라운드',
+            finishText: '대회 완주 3회',
+          ),
+        ],
+      ),
+    ],
+  );
+
+  /// 36:555 E1 멤버 목록 — 일반 멤버 보기 (초대 · '…' 없음)
+  static const listMember = MemberListViewData(
+    clubName: '강남 버디클럽',
+    primaryBadgeText: '대표',
+    tabTextList: _tabTextList,
+    countText: '멤버 16/50',
+    searchPlaceholderText: '닉네임으로 찾기',
+    groupList: [
+      MemberGroupData(
+        titleText: '마스터',
+        rowList: [
+          MemberRowData(
+            initialText: '김',
+            name: '김마스터',
+            subText: '이번 달 7라운드',
+            finishText: '대회 완주 52회',
+            finishBadgeText: '50회',
+          ),
+        ],
+      ),
+      MemberGroupData(titleText: '운영진 1/3', rowList: [_staffRow]),
+      MemberGroupData(
+        titleText: '멤버 14',
+        rowList: [
+          ..._memberRowList,
+          MemberRowData(
+            initialText: '버',
+            name: '버디헌터 (나)',
+            subText: '이번 달 2라운드',
+            finishText: '대회 완주 3회',
+          ),
+        ],
+      ),
+    ],
+  );
+
+  /// 18:1506 E1-1 멤버 상세 — 마스터가 운영진박을 열었을 때
+  static const detail = MemberDetailSheetData(
+    titleText: '멤버 상세',
+    initialText: '운',
+    name: '운영진박',
+    roleBadgeText: '엠',
+    profileBadgeList: ['운영진', '대표 클럽'],
+    joinText: '가입 6개월째',
+    monthText: '11월',
+    monthLabelText: '이번 달 활동 멤버',
+    statList: [
+      MemberStatData(labelText: '완주 라운드', valueText: '15회'),
+      MemberStatData(labelText: '종합 순위', valueText: '1위', subText: '16명 중'),
+      MemberStatData(labelText: '가장 잘한 부문', valueText: '베스트 1위'),
+    ],
+    shareText: '우리 클럽 141.5점 중 운영진박님이 20점(14%)을 모았어요',
+    shareRatio: 0.14,
+    shareBadgeText: '이번 달 주간 1위 2회',
+    weekTitleText: '주차별 내역',
+    weekMonthText: '11월',
+    categoryList: ['종합', '베스트 스코어', '클럽 대회', '대회 스코어', '활동'],
+    weekList: [
+      MemberWeekData(
+        weekText: '1주차',
+        dateText: '11/1~11/1',
+        badgeText: '주간 1위',
+        rankText: '1위 / 2명',
+      ),
+      MemberWeekData(
+        weekText: '2주차',
+        dateText: '11/2~11/8',
+        badgeText: '주간 1위',
+        rankText: '1위 / 15명',
+      ),
+      MemberWeekData(
+        weekText: '3주차',
+        dateText: '11/9~11/15',
+        badgeText: '주간 1위',
+        rankText: '1위 / 15명',
+      ),
+    ],
+    weekNoteText: '종합은 주차별 순위만 보여 줘요. 월간 순위는 그달 라운드로 다시 계산해요.',
+    competitionTitleText: '클럽 대회',
+    finishText: '완주 14회',
+    finishBadgeText: '10회',
+    medalText: '메달  메달리스트 2 · 롱기스트 1 · 니어리스트 3',
+    competitionList: [
+      MemberCompetitionData(
+        titleText: '11월 주중 번개',
+        infoText: '11/11 · 종료',
+        resultText: '76타 2위/6명',
+      ),
+      MemberCompetitionData(
+        titleText: '가을 정기전',
+        infoText: '12/1 · 진행 중',
+        resultText: '65타 1위/10명',
+      ),
+      MemberCompetitionData(
+        titleText: '11월 월례회',
+        infoText: '12/1 · 진행 중',
+        resultText: '65타 1위/15명',
+      ),
+    ],
+    recordTitleText: '기록',
+    recordSubText: '클럽 대회 18홀 n라운드',
+    recordList: [
+      MemberRecordData(labelText: '베스트', valueText: 'n타'),
+      MemberRecordData(labelText: '90일 평균', valueText: 'n타'),
+    ],
+    honorTitleText: '명예',
+    honorBadgeList: ['이달의 멤버 n회'],
+    staffTitleText: '운영진만 보여요',
+    staffText: '가입 경로(아지트 대회 가입) · 마지막 완주(클럽 대회)',
+    masterActionList: ['운영진 해임', '마스터 넘기기'],
+    masterDangerText: '강퇴하기',
+    reportText: '신고하기',
+  );
+
+  /// 18:1656 E3 멤버 관리 — 마스터가 새벽골퍼를 열었을 때
+  static const manage = MemberManageSheetData(
+    titleText: '멤버 관리',
+    name: '새벽골퍼',
+    infoText: '멤버 · 가입 6개월째 · 이번 달 7라운드',
+    actionList: [
+      MemberActionData(iconText: '방패', text: '운영진으로 임명 (1/3)'),
+      MemberActionData(iconText: '리본', text: '마스터 넘기기'),
+      MemberActionData(iconText: '강퇴', text: '강퇴하기', isBold: true),
+    ],
+    noticeText: '누르면 확인창이 한 번 더 떠요.',
+  );
+
+  /// 18:1947 E2 가입 신청
+  static const joinRequest = JoinRequestViewData(
+    titleText: '가입 신청 2건',
+    noticeText: '지금 멤버 10/30명 · 20명 더 받을 수 있어요',
+    cardList: [
+      JoinRequestCardData(
+        name: '신입골퍼',
+        statText: '누적 5라운드 · 평균 79.4타 · 11/9 신청',
+        metaText: '소속 클럽 없음 · 주 활동 지역 경기',
+      ),
+      JoinRequestCardData(
+        name: '분당새내기',
+        statText: '누적 3라운드 · 평균 85.3타 · 11/10 신청',
+        metaText: '소속 클럽 없음 · 주 활동 지역 경기',
+      ),
+    ],
+    rejectText: '거절',
+    approveText: '승인',
+  );
+}

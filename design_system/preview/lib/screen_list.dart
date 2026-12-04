@@ -620,6 +620,7 @@ final screenList = <ScreenEntry>[
         onTabTap: (i) {
           if (i == 1) _replace(context, '/club_ranking/club_ranking');
           if (i == 2) _replace(context, '/competition/competition_list');
+          if (i == 3) _replace(context, '/member/member_list');
         },
         onNavBackTap: () => Navigator.of(context).maybePop(),
       ),
@@ -759,6 +760,7 @@ final screenList = <ScreenEntry>[
         onTabTap: (i) {
           if (i == 0) _replace(context, '/club_home/club_home');
           if (i == 1) _replace(context, '/club_ranking/club_ranking');
+          if (i == 3) _replace(context, '/member/member_list');
         },
         onFilterTap: (i) => _replace(
           context,
@@ -1015,6 +1017,7 @@ final screenList = <ScreenEntry>[
         onTabTap: (i) {
           if (i == 0) _replace(context, '/club_home/club_home');
           if (i == 2) _replace(context, '/competition/competition_list');
+          if (i == 3) _replace(context, '/member/member_list');
         },
         onCategoryTap: (i) => _replace(
           context,
@@ -1074,6 +1077,87 @@ final screenList = <ScreenEntry>[
         data: ClubRankingSamples.export,
         onBackTap: () => Navigator.of(context).maybePop(),
         onSaveTap: () => Navigator.of(context).maybePop(),
+      ),
+    ),
+  ),
+  ScreenEntry(
+    number: 'E1',
+    name: '멤버 목록',
+    menu: 'member',
+    screen: 'member_list',
+    viewName: 'MemberListView',
+    nodeId: '18:1281',
+    // default — 운영진 이상 · member — 36:555 일반 멤버 보기
+    states: const ['default', 'member'],
+    golden: 'test/golden/screens/member/goldens/member_list_view_staff.png',
+    builder: (context, state) => _stage(
+      context,
+      MemberListView(
+        data: state == 'member' ? MemberSamples.listMember : MemberSamples.list,
+        onBackTap: () => Navigator.of(context).maybePop(),
+        onTabTap: (i) {
+          if (i == 0) _replace(context, '/club_home/club_home');
+          if (i == 1) _replace(context, '/club_ranking/club_ranking');
+          if (i == 2) _replace(context, '/competition/competition_list');
+        },
+        onRowTap: (_) =>
+            Navigator.of(context).pushNamed('/member/member_detail'),
+        onMoreTap: (_) =>
+            Navigator.of(context).pushNamed('/member/member_manage'),
+      ),
+    ),
+  ),
+  ScreenEntry(
+    number: 'E1-1',
+    name: '멤버 상세 시트',
+    menu: 'member',
+    screen: 'member_detail',
+    viewName: 'MemberDetailSheet',
+    nodeId: '18:1506',
+    states: const ['default'],
+    golden:
+        'test/golden/screens/member/goldens/member_detail_sheet_default.png',
+    builder: (context, _) => SheetStage(
+      sheet: MemberDetailSheet(
+        data: MemberSamples.detail,
+        onCloseTap: () => Navigator.of(context).maybePop(),
+        onCompetitionTap: (_) =>
+            Navigator.of(context).pushNamed('/competition/competition_detail'),
+        onReportTap: () => Navigator.of(context).pushNamed('/share/report'),
+      ),
+    ),
+  ),
+  ScreenEntry(
+    number: 'E2',
+    name: '가입 신청',
+    menu: 'member',
+    screen: 'join_request',
+    viewName: 'JoinRequestView',
+    nodeId: '18:1947',
+    states: const ['default'],
+    golden: 'test/golden/screens/member/goldens/join_request_view_default.png',
+    builder: (context, _) => _stage(
+      context,
+      JoinRequestView(
+        data: MemberSamples.joinRequest,
+        onBackTap: () => Navigator.of(context).maybePop(),
+      ),
+    ),
+  ),
+  ScreenEntry(
+    number: 'E3',
+    name: '멤버 관리 시트',
+    menu: 'member',
+    screen: 'member_manage',
+    viewName: 'MemberManageSheet',
+    nodeId: '18:1656',
+    states: const ['default'],
+    golden:
+        'test/golden/screens/member/goldens/member_manage_sheet_default.png',
+    builder: (context, _) => SheetStage(
+      sheet: MemberManageSheet(
+        data: MemberSamples.manage,
+        onCloseTap: () => Navigator.of(context).maybePop(),
       ),
     ),
   ),
