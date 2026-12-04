@@ -574,6 +574,8 @@ final screenList = <ScreenEntry>[
     builder: (context, state) => _stage(
       context,
       ClubHomeView(
+        onSettingTap: () =>
+            Navigator.of(context).pushNamed('/settings/club_setting'),
         data: switch (state) {
           'member' => ClubSamples.homeMember,
           'posted' => ClubSamples.homePosted,
@@ -740,6 +742,8 @@ final screenList = <ScreenEntry>[
     builder: (context, state) => _stage(
       context,
       CompetitionListView(
+        onSettingTap: () =>
+            Navigator.of(context).pushNamed('/settings/club_setting'),
         data: switch (state) {
           'ended' => CompetitionSamples.listEnded,
           'upcoming' => CompetitionSamples.listUpcoming,
@@ -1006,6 +1010,8 @@ final screenList = <ScreenEntry>[
     builder: (context, state) => _stage(
       context,
       ClubRankingView(
+        onSettingTap: () =>
+            Navigator.of(context).pushNamed('/settings/club_setting'),
         data: switch (state) {
           'best' => ClubRankingSamples.best,
           'history' => ClubRankingSamples.history,
@@ -1093,6 +1099,8 @@ final screenList = <ScreenEntry>[
     builder: (context, state) => _stage(
       context,
       MemberListView(
+        onSettingTap: () =>
+            Navigator.of(context).pushNamed('/settings/club_setting'),
         data: state == 'member' ? MemberSamples.listMember : MemberSamples.list,
         onBackTap: () => Navigator.of(context).maybePop(),
         onTabTap: (i) {
@@ -1257,6 +1265,93 @@ final screenList = <ScreenEntry>[
       sheet: _ReportSheetDemo(
         data: MemberSamples.report,
         onClose: () => Navigator.of(context).maybePop(),
+      ),
+    ),
+  ),
+  ScreenEntry(
+    number: 'F1',
+    name: '클럽 설정',
+    menu: 'settings',
+    screen: 'club_setting',
+    viewName: 'ClubSettingView',
+    nodeId: '19:82',
+    // default — 마스터 · member — 36:681 일반 멤버 보기
+    states: const ['default', 'member'],
+    golden: 'test/golden/screens/settings/goldens/club_setting_view_master.png',
+    builder: (context, state) => _stage(
+      context,
+      ClubSettingView(
+        data: state == 'member'
+            ? SettingsSamples.settingMember
+            : SettingsSamples.setting,
+        onBackTap: () => Navigator.of(context).maybePop(),
+        onRowTap: (row) {
+          final route = switch (row.titleText) {
+            '알림 설정' => '/common/notification_setting',
+            '공지 관리' => '/club_home/notice_write',
+            '가입 방식·초대 코드·정원' => '/settings/join_setting',
+            '가입 신청 관리' => '/member/join_request',
+            '클럽 정보' => '/settings/club_info_edit',
+            '아지트' => '/settings/base_store',
+            '마스터 넘기기' => '/member/member_list',
+            _ => null,
+          };
+          if (route != null) Navigator.of(context).pushNamed(route);
+        },
+      ),
+    ),
+  ),
+  ScreenEntry(
+    number: 'F1-I',
+    name: '클럽 정보 수정',
+    menu: 'settings',
+    screen: 'club_info_edit',
+    viewName: 'ClubInfoEditView',
+    nodeId: '19:225',
+    states: const ['default'],
+    golden:
+        'test/golden/screens/settings/goldens/club_info_edit_view_default.png',
+    builder: (context, _) => _stage(
+      context,
+      ClubInfoEditView(
+        data: SettingsSamples.infoEdit,
+        onBackTap: () => Navigator.of(context).maybePop(),
+        onSaveTap: () => Navigator.of(context).maybePop(),
+      ),
+    ),
+  ),
+  ScreenEntry(
+    number: 'F2',
+    name: '아지트',
+    menu: 'settings',
+    screen: 'base_store',
+    viewName: 'BaseStoreView',
+    nodeId: '19:263',
+    states: const ['default'],
+    golden: 'test/golden/screens/settings/goldens/base_store_view_default.png',
+    builder: (context, _) => _stage(
+      context,
+      BaseStoreView(
+        data: SettingsSamples.baseStore,
+        onBackTap: () => Navigator.of(context).maybePop(),
+      ),
+    ),
+  ),
+  ScreenEntry(
+    number: 'F3',
+    name: '가입 방식 · 초대 코드 · 정원',
+    menu: 'settings',
+    screen: 'join_setting',
+    viewName: 'JoinSettingView',
+    nodeId: '19:324',
+    states: const ['default'],
+    golden:
+        'test/golden/screens/settings/goldens/join_setting_view_default.png',
+    builder: (context, _) => _stage(
+      context,
+      JoinSettingView(
+        data: SettingsSamples.joinSetting,
+        onBackTap: () => Navigator.of(context).maybePop(),
       ),
     ),
   ),

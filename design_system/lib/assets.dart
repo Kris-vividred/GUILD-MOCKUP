@@ -83,6 +83,13 @@ class FsAssets {
   static const userSolid12 = '$_fs/icons/userSolid12.svg';
   static const inboxThin = '$_fs/icons/inboxThin.svg';
 
+  /// iconmonstr — F1 클럽 설정 행 아이콘 (시안 19:82, 토큰 대기)
+  static const megaphone1 = '$_fs/icons/megaphone1.svg';
+  static const signInThin = '$_fs/icons/signInThin.svg';
+  static const taskListLined = '$_fs/icons/taskListLined.svg';
+  static const trashCanThin = '$_fs/icons/trashCanThin.svg';
+  static const logOut8 = '$_fs/icons/logOut8.svg';
+
   /// iconmonstr — A3 엠블럼 틀 · 심볼 · 정원 −/+ (시안 28:112, 토큰 대기)
   static const emblemCircle = '$_fs/icons/emblem/circleLined.svg';
   static const emblemShield = '$_fs/icons/emblem/shield1Thin.svg';
@@ -95,6 +102,9 @@ class FsAssets {
   static const emblemFlag = '$_fs/icons/emblem/flagThin.svg';
   static const emblemAward = '$_fs/icons/emblem/award6.svg';
   static const emblemCrown = '$_fs/icons/emblem/crownThin.svg';
+
+  /// F1-I 틀 '톱니' — A3 시안 '리본'(award6) 자리에 들어간다 (시안 19:123)
+  static const emblemGear = '$_fs/icons/emblem/gearThin.svg';
   static const emblemGolfBall = '$_fs/icons/emblem/golf1.svg';
   static const emblemGolfClub = '$_fs/icons/emblem/golf2.svg';
   static const plusThin = '$_fs/icons/emblem/plusThin.svg';
