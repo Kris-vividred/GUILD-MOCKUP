@@ -22,6 +22,24 @@ void main() {
         body: Center(child: ClubNoticePopup(data: ClubSamples.notice)),
       ),
     ),
+    (
+      'club_switch_sheet_default',
+      '18:339',
+      812,
+      const Scaffold(
+        backgroundColor: FsColors.surfaceSecondary,
+        body: Align(
+          alignment: Alignment.bottomCenter,
+          child: ClubSwitchSheet(data: ClubSamples.clubSwitch),
+        ),
+      ),
+    ),
+    (
+      'notice_write_view_default',
+      '18:394',
+      860,
+      const NoticeWriteView(data: ClubSamples.noticeWrite),
+    ),
   ];
   for (final (name, node, frameHeight, view) in cases) {
     testWidgets('$name — $node', (tester) async {

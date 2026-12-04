@@ -66,6 +66,9 @@ class FsAssets {
 
   /// 시안 icon/location-pin-thin (24) — B1 고정 공지 핀
   static const locationPinThin = '$_fs/icons/locationPinThin.svg';
+
+  /// 시안 '…' 메뉴 칸 아이콘 (User Icon 12) — F5 공지 메뉴 (자리 표시로 보임)
+  static const userSolid12 = '$_fs/icons/userSolid12.svg';
   static const inboxThin = '$_fs/icons/inboxThin.svg';
 
   /// iconmonstr — A3 엠블럼 틀 · 심볼 · 정원 −/+ (시안 28:112, 토큰 대기)

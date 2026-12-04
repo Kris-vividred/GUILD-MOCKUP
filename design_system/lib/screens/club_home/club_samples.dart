@@ -1,5 +1,7 @@
 import 'club_home_view.dart';
 import 'club_notice_popup.dart';
+import 'club_switch_sheet.dart';
+import 'notice_write_view.dart';
 
 /// 내 클럽 메뉴 샘플 — 시안 문구 그대로 (골든 · 미리보기용).
 class ClubSamples {
@@ -107,5 +109,47 @@ class ClubSamples {
     bodyText: _monthlyNotice,
     reportText: '신고',
     closeText: '닫기',
+  );
+
+  /// 18:339 B2 클럽 전환 시트
+  static const clubSwitch = ClubSwitchSheetData(
+    titleText: '내 클럽 2/10',
+    clubList: [
+      SwitchClubData(
+        clubName: '강남 버디클럽',
+        subText: '멤버 · 새 소식 2',
+        primaryBadgeText: '대표',
+      ),
+      SwitchClubData(clubName: '판교 이글스', subText: '멤버'),
+    ],
+    selectedIndex: 0,
+    changePrimaryText: '대표 클럽 바꾸기',
+    exploreText: '다른 클럽 둘러보기',
+    inviteCodeText: '초대 코드 입력',
+  );
+
+  /// 18:394 F5 공지 쓰기 — 고정 공지 '…' 메뉴 열림
+  static const noticeWrite = NoticeWriteViewData(
+    titleText: '공지 쓰기',
+    postText: '올리기',
+    titlePlaceholderText: '제목',
+    bodyPlaceholderText: '멤버에게 꼭 알려야 할 내용을 적어 주세요',
+    maxLength: 500,
+    pinText: '홈 맨 위에 고정',
+    alertText: '올리면 멤버에게 “새 공지” 알림이 가요.',
+    pastTitleText: '지난 공지',
+    pastNoticeList: [
+      PastNoticeData(
+        titleText: '11월 월례회 안내',
+        metaText: '11/6 · 김마스터',
+        menuTextList: ['수정', '고정 해제', '삭제'],
+      ),
+      PastNoticeData(
+        titleText: '가을 정기전 참가 안내',
+        metaText: '11/8 · 운영진박',
+        menuTextList: ['수정', '홈 맨 위에 고정', '삭제'],
+      ),
+    ],
+    openMenuIndex: 0,
   );
 }

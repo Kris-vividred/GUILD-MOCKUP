@@ -60,6 +60,8 @@ export 'screens/explore/club_detail_view.dart';
 export 'screens/club_home/club_home_view.dart';
 export 'screens/club_home/club_notice_popup.dart';
 export 'screens/club_home/club_samples.dart';
+export 'screens/club_home/club_switch_sheet.dart';
+export 'screens/club_home/notice_write_view.dart';
 export 'screens/explore/club_join_sheets.dart';
 export 'screens/explore/invite_code_sheet.dart';
 export 'screens/explore/club_map_view.dart';

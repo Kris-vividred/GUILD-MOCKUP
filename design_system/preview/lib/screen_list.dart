@@ -577,6 +577,22 @@ final screenList = <ScreenEntry>[
         onBackTap: () => Navigator.of(context).maybePop(),
         onAlarmTap: () =>
             Navigator.of(context).pushNamed('/common/notification_list'),
+        onClubSwitchTap: () => _showSheet(
+          context,
+          (sheetContext) => ClubSwitchSheet(
+            data: ClubSamples.clubSwitch,
+            onCloseTap: () => Navigator.of(sheetContext).pop(),
+            onClubTap: (_) => Navigator.of(sheetContext).pop(),
+            onExploreTap: () {
+              Navigator.of(sheetContext).pop();
+              Navigator.of(context).pushNamed('/explore/explore_list');
+            },
+          ),
+        ),
+        onWriteNoticeTap: () =>
+            Navigator.of(context).pushNamed('/club_home/notice_write'),
+        onNoticeMenuTap: (_) =>
+            Navigator.of(context).pushNamed('/club_home/notice_write'),
         onNoticeTap: (_) => showDialog<void>(
           context: context,
           builder: (dialogContext) => Center(
@@ -606,6 +622,42 @@ final screenList = <ScreenEntry>[
         data: ClubSamples.notice,
         onReportTap: () => Navigator.of(context).maybePop(),
         onCloseTap: () => Navigator.of(context).maybePop(),
+      ),
+    ),
+  ),
+  ScreenEntry(
+    number: 'B2',
+    name: '클럽 전환 시트',
+    menu: 'club_home',
+    screen: 'club_switch',
+    viewName: 'ClubSwitchSheet',
+    nodeId: '18:339',
+    states: const ['default'],
+    golden:
+        'test/golden/screens/club_home/goldens/club_switch_sheet_default.png',
+    builder: (context, _) => SheetStage(
+      sheet: ClubSwitchSheet(
+        data: ClubSamples.clubSwitch,
+        onCloseTap: () => Navigator.of(context).maybePop(),
+      ),
+    ),
+  ),
+  ScreenEntry(
+    number: 'F5',
+    name: '공지 쓰기 · 공지 관리',
+    menu: 'club_home',
+    screen: 'notice_write',
+    viewName: 'NoticeWriteView',
+    nodeId: '18:394',
+    states: const ['default'],
+    golden:
+        'test/golden/screens/club_home/goldens/notice_write_view_default.png',
+    builder: (context, _) => _stage(
+      context,
+      NoticeWriteView(
+        data: ClubSamples.noticeWrite,
+        onBackTap: () => Navigator.of(context).maybePop(),
+        onPostTap: () => Navigator.of(context).maybePop(),
       ),
     ),
   ),
