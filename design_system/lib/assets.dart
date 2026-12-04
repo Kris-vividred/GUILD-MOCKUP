@@ -15,6 +15,26 @@ class FsAssets {
   static const appbarClose = '$_fs/appbar/appbarClose.svg';
   static const appbarSetting = '$_fs/appbar/appbarSetting.svg';
 
+  /// 허브 Icons appbar/appbarBookmark (별) — 클럽 앱 하단 탭 '클럽' · 'MY 클럽'
+  static const appbarBookmark = '$_fs/appbar/appbarBookmark.svg';
+
+  /// 허브 Icons appbar/appbarShare · appbarList — 클럽 상세 앱바 (시안 107:10702)
+  static const appbarShare = '$_fs/appbar/appbarShare.svg';
+  static const appbarList = '$_fs/appbar/appbarList.svg';
+
+  // main
+  /// 허브 Icons main/alert (color=Solid, 16) — 클럽 앱 헤더 벨
+  static const alertSolid = '$_fs/main/alertSolid.svg';
+
+  /// 허브 Icons main/club (color=Color) — 클럽 앱 하단 탭 '랭킹'
+  static const clubColor = '$_fs/main/clubColor.svg';
+
+  // nav
+  static const pinDefault = '$_fs/nav/pinDefault.svg';
+
+  /// 클럽 앱 하단 탭 왼쪽 뒤로 (시안 iconArea — 허브 이름 없음, 결정 필요)
+  static const navArrowBack = '$_fs/nav/navArrowBack.svg';
+
   // arrow
   static const titleForward = '$_fs/arrow/titleForward.svg';
 
@@ -30,6 +50,68 @@ class FsAssets {
 
   /// 도움말 ⓘ 16 — 허브 Icons help.svg (리포트 '나의 핸디' 옆)
   static const help = '$_fs/icons/help.svg';
+
+  /// 빈 알림 벨 28 — 시안 icon/bell-thin (iconmonstr, 허브 Icons 없음 · 결정 필요)
+  static const bellThin = '$_fs/icons/bellThin.svg';
+
+  /// 받는 알림 체크 14 — 시안 icon/check-mark-thin (iconmonstr, 허브 Icons 없음 · 결정 필요)
+  static const checkMarkThin = '$_fs/icons/checkMarkThin.svg';
+  static const clockThin = '$_fs/icons/clockThin.svg';
+  static const refresh = '$_fs/icons/refresh.svg';
+  static const userMaleThin = '$_fs/icons/userMaleThin.svg';
+  static const shop3 = '$_fs/icons/shop3.svg';
+
+  /// iconmonstr trophy-3 · inbox-thin — 클럽 상세 이달의 멤버 · 대회 빈 상태 (토큰 대기)
+  static const trophy3 = '$_fs/icons/trophy3.svg';
+
+  /// 시안 icon/award-12 (14) — 대회 리더보드 · 순위 이름 옆 훈장
+  static const award12 = '$_fs/icons/award12.svg';
+
+  /// 시안 icon/pencil-thin (20) — D4-P 날짜 직접 입력
+  static const pencilThin = '$_fs/icons/pencilThin.svg';
+
+  /// 시안 icon/download-thin — D3 결과 CSV 내려받기 (운영진+)
+  static const downloadThin = '$_fs/icons/downloadThin.svg';
+
+  /// 빈 목록 42 — 시안 empty/list (D2-U 리더보드 빈 상태, 허브 아이콘 대기)
+  static const emptyList = '$_fs/icons/emptyList.svg';
+
+  /// 시안 icon/location-pin-thin (24) — B1 고정 공지 핀
+  static const locationPinThin = '$_fs/icons/locationPinThin.svg';
+
+  /// 시안 '…' 메뉴 칸 아이콘 (User Icon 12) — F5 공지 메뉴 (자리 표시로 보임)
+  static const userSolid12 = '$_fs/icons/userSolid12.svg';
+  static const inboxThin = '$_fs/icons/inboxThin.svg';
+
+  /// iconmonstr — F1 클럽 설정 행 아이콘 (시안 19:82, 토큰 대기)
+  static const megaphone1 = '$_fs/icons/megaphone1.svg';
+  static const signInThin = '$_fs/icons/signInThin.svg';
+  static const taskListLined = '$_fs/icons/taskListLined.svg';
+  static const trashCanThin = '$_fs/icons/trashCanThin.svg';
+  static const logOut8 = '$_fs/icons/logOut8.svg';
+
+  /// 시안 icon/warning-thin (16) — F6 해산 막힘 배너
+  static const warningThin = '$_fs/icons/warningThin.svg';
+
+  /// iconmonstr — A3 엠블럼 틀 · 심볼 · 정원 −/+ (시안 28:112, 토큰 대기)
+  static const emblemCircle = '$_fs/icons/emblem/circleLined.svg';
+  static const emblemShield = '$_fs/icons/emblem/shield1Thin.svg';
+  static const emblemStar = '$_fs/icons/emblem/starThin.svg';
+  static const emblemHexagon = '$_fs/icons/emblem/hexagonLined.svg';
+  static const emblemRhombus = '$_fs/icons/emblem/rhombusLined.svg';
+  static const emblemSquare = '$_fs/icons/emblem/squareLined.svg';
+  static const emblemPentagon = '$_fs/icons/emblem/pentagonLined.svg';
+  static const emblemOctagon = '$_fs/icons/emblem/octagonLined.svg';
+  static const emblemFlag = '$_fs/icons/emblem/flagThin.svg';
+  static const emblemAward = '$_fs/icons/emblem/award6.svg';
+  static const emblemCrown = '$_fs/icons/emblem/crownThin.svg';
+
+  /// F1-I 틀 '톱니' — A3 시안 '리본'(award6) 자리에 들어간다 (시안 19:123)
+  static const emblemGear = '$_fs/icons/emblem/gearThin.svg';
+  static const emblemGolfBall = '$_fs/icons/emblem/golf1.svg';
+  static const emblemGolfClub = '$_fs/icons/emblem/golf2.svg';
+  static const plusThin = '$_fs/icons/emblem/plusThin.svg';
+  static const minusThin = '$_fs/icons/emblem/minusThin.svg';
 
   // scorecard
   static const filledDown = '$_fs/scorecard/filledDown.svg';
