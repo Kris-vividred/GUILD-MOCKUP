@@ -30,6 +30,22 @@ class CommonSamples {
     ),
   ];
 
+  static const _updateList = [
+    '삼성동 굿샷회가 6계단 올라 7위가 됐어요',
+    '구로 퇴근길 버디가 처음 10위 안에 들었어요 (10위)',
+    '강남 버디클럽이 2개월째 1위를 지키고 있어요',
+  ];
+
+  static const _competitionList = [
+    CompetitionCardData(
+      nameText: '11월 월례회',
+      hostText: '강남 버디클럽 · 가야스크린골프',
+      statusText: '진행 중',
+      dDayText: 'D-18',
+      myClubBadgeText: '내 클럽',
+    ),
+  ];
+
   static const home = CommonHomeViewData(
     titleText: '클럽',
     primaryClub: PrimaryClubData(
@@ -52,22 +68,42 @@ class CommonSamples {
     regionBasisText: '대표 클럽 아지트 기준',
     regionDescriptionText: '경남 지역 순위는 클럽이 5개가 되면 생겨요 (지금 1개)',
     updateTitleText: '이번 갱신에서는',
-    updateList: [
-      '삼성동 굿샷회가 6계단 올라 7위가 됐어요',
-      '구로 퇴근길 버디가 처음 10위 안에 들었어요 (10위)',
-      '강남 버디클럽이 2개월째 1위를 지키고 있어요',
-    ],
+    updateList: _updateList,
     nearbyTitleText: '주변 아지트 대회',
     nearbyRegionText: '경남',
-    competitionList: [
-      CompetitionCardData(
-        nameText: '11월 월례회',
-        hostText: '강남 버디클럽 · 가야스크린골프',
-        statusText: '진행 중',
-        dDayText: 'D-18',
-        myClubBadgeText: '내 클럽',
-      ),
-    ],
+    competitionList: _competitionList,
+    tabTextList: ['클럽', '랭킹', '발견', 'MY 클럽'],
+  );
+
+  /// H1-N_공통 홈 (새 공지) (41:729) — 공지 줄 · 알림 배지만 다르다
+  static const newNotice = CommonHomeViewData(
+    titleText: '클럽',
+    primaryClub: PrimaryClubData(
+      clubName: '강남 버디클럽',
+      primaryBadgeText: '대표',
+      summaryText: '11월 전국 1위 · 진행 중 대회 2개',
+      noticeText: '새 공지 · 테스트 공지(지울 예정)',
+      hasNewNotice: true,
+    ),
+    alarmBadgeText: '3',
+    startTitleText: '클럽 시작하기',
+    startDescriptionText: '자주 가는 마음골프 투에서 모이는 클럽이에요',
+    startClubText: '+ 클럽 만들기',
+    inviteCodeText: '초대 코드 입력',
+    rankingTitleText: '11월 전국 랭킹',
+    baseTimeText: '11월 12일 15:40 기준',
+    viewAllText: '전체 보기',
+    podiumList: _podiumList,
+    podiumIndex: 0,
+    podiumCount: 3,
+    regionTitleText: '경남 지역 1위',
+    regionBasisText: '대표 클럽 아지트 기준',
+    regionDescriptionText: '경남 지역 순위는 클럽이 5개가 되면 생겨요 (지금 1개)',
+    updateTitleText: '이번 갱신에서는',
+    updateList: _updateList,
+    nearbyTitleText: '주변 아지트 대회',
+    nearbyRegionText: '경남',
+    competitionList: _competitionList,
     tabTextList: ['클럽', '랭킹', '발견', 'MY 클럽'],
   );
 

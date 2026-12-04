@@ -327,3 +327,12 @@
 | A4-L · 아래 버튼 | '이미 가입한 클럽이에요 · 홈으로' (가입한 클럽 상태만 그림) | 시안 그대로 · 아직 가입 안 한 클럽의 버튼 문구는 시안 없음 | 문구 정하기 (결정 필요) |
 | A4 · 입력란 | 코드 'GNBD-4821' 이 placeholder 색 | FsInputDefault placeholder 로 둠 | 남은 차이 |
 | A4-L · 미리보기 카드 | gray/200 테두리 · 엠블럼 44 | borderSecondary · EmblemPlaceholder(44) — G2 카드와 같은 생김 | 공통 카드로 묶을지 |
+
+## 클럽(길드) · 공통 홈 새 공지 (H1-N · lib/screens/common/)
+
+| 화면 · 파일 | 시안 값 | 지금 쓴 것 | 요청할 토큰 |
+|---|---|---|---|
+| H1-N · 알림 배지 '3' | 헤더 밖 절대 위치로 겹친 FsBadge (81:4219) | 앱바 위 Stack · Positioned top 8 · right 10 (숫자) | 허브 FsAppBar 에 아이콘 배지 슬롯 (결정 필요) |
+| H1-N · 공지 줄 | bold/c0 · gray/900 | boldC0L12 · contentsPrimary (hasNewNotice) | — |
+| H1-N · 프레임 아래쪽 | 'H1과 같은 틀' 축약 상자 | H1 기본 화면 그대로 그림 (골든 높이 922) | 남은 차이 |
+| B4-W | 41:694 | 07bda90 (B4 묶음) 에서 이미 반영 — 이번 묶음 변경 없음 | — |

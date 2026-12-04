@@ -75,13 +75,17 @@ final screenList = <ScreenEntry>[
     screen: 'common_home',
     viewName: 'CommonHomeView',
     nodeId: '18:2035',
-    states: const ['default', 'no_club'],
+    states: const ['default', 'no_club', 'new_notice'],
     golden: 'test/golden/screens/common/goldens/common_home_view_default.png',
     builder: (context, state) => Scaffold(
       body: SafeArea(
         bottom: false,
         child: CommonHomeView(
-          data: state == 'no_club' ? CommonSamples.noClub : CommonSamples.home,
+          data: switch (state) {
+            'no_club' => CommonSamples.noClub,
+            'new_notice' => CommonSamples.newNotice,
+            _ => CommonSamples.home,
+          },
           onBackTap: () => Navigator.of(context).maybePop(),
           onAlarmTap: () =>
               Navigator.of(context).pushNamed('/common/notification_list'),

@@ -10,6 +10,8 @@ void main() {
   final cases = <(String, String, CommonHomeViewData, double)>[
     ('default', '18:2035', CommonSamples.home, 922),
     ('no_club', '18:2131', CommonSamples.noClub, 1070),
+    // H1-N 프레임은 아래를 줄여 그렸다 — 'H1과 같은 틀' 이라 기본 높이로
+    ('new_notice', '41:729', CommonSamples.newNotice, 922),
   ];
   for (final (state, node, data, height) in cases) {
     testWidgets('CommonHomeView $state — $node', (tester) async {

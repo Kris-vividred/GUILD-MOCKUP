@@ -190,9 +190,13 @@ class PrimaryClubCard extends StatelessWidget {
                   club.noticeText,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: FsTypography.mediumC1.copyWith(
-                    color: FsColors.contentsSecondary,
-                  ),
+                  style: club.hasNewNotice
+                      ? FsTypography.boldC0L12.copyWith(
+                          color: FsColors.contentsPrimary,
+                        )
+                      : FsTypography.mediumC1.copyWith(
+                          color: FsColors.contentsSecondary,
+                        ),
                 ),
               ),
             ],

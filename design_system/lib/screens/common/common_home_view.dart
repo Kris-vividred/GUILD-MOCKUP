@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../assets.dart';
 import '../../components/app_bar/fs_app_bar.dart';
+import '../../components/chips/fs_chips.dart';
 import '../../components/indicator/fs_indicator.dart';
 import '../../theme/fs_tokens.dart';
 import 'contents/club_bottom_navigation.dart';
@@ -14,12 +15,16 @@ class PrimaryClubData {
     required this.primaryBadgeText,
     required this.summaryText,
     required this.noticeText,
+    this.hasNewNotice = false,
   });
 
   final String clubName;
   final String primaryBadgeText;
   final String summaryText;
   final String noticeText;
+
+  /// H1-N — 새 공지가 있으면 공지 줄을 굵고 진하게 (시안 41:750)
+  final bool hasNewNotice;
 }
 
 /// 시상대 카드 한 장.
@@ -90,9 +95,13 @@ class CommonHomeViewData {
     required this.competitionList,
     required this.tabTextList,
     this.navSelectedIndex = 0,
+    this.alarmBadgeText,
   });
 
   final String titleText;
+
+  /// H1-N — 알림 아이콘 위 숫자 배지 (시안 81:4219). null 이면 숨김.
+  final String? alarmBadgeText;
   final PrimaryClubData? primaryClub;
 
   // 소속 없음 카드 (H1_공통 홈 (소속 없음))
@@ -170,14 +179,27 @@ class CommonHomeView extends StatelessWidget {
       color: FsColors.backgroundPrimary,
       child: Column(
         children: [
-          FsAppBar(
-            state: FsAppBarState.center,
-            titleText: data.titleText,
-            hasIconRight2nd: false,
-            iconRight1st: FsAssets.alertSolid,
-            iconRight1stColor: FsColors.contentsTertiary,
-            onIconLeft: onBackTap,
-            onIconRight1st: onAlarmTap,
+          Stack(
+            children: [
+              FsAppBar(
+                state: FsAppBarState.center,
+                titleText: data.titleText,
+                hasIconRight2nd: false,
+                iconRight1st: FsAssets.alertSolid,
+                iconRight1stColor: FsColors.contentsTertiary,
+                onIconLeft: onBackTap,
+                onIconRight1st: onAlarmTap,
+              ),
+              if (data.alarmBadgeText != null)
+                Positioned(
+                  // 시안 81:4219 — 알림 아이콘 오른쪽 위에 겹침 (토큰 대기)
+                  top: 8,
+                  right: 10,
+                  child: IgnorePointer(
+                    child: FsBadge(text: data.alarmBadgeText!),
+                  ),
+                ),
+            ],
           ),
           Expanded(
             child: Stack(
